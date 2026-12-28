@@ -1,0 +1,29 @@
+# General Development .gitignore Template (HellsKitchen OS)
+# OS & editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Logs & temporary files
+logs/
+*.log
+tmp/
+temp/
+*.tmp
+*.bak
+
+# Local environment & secrets (always keep .env.example!)
+# NOTE: .gitignore does NOT protect files already tracked by Git!
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json

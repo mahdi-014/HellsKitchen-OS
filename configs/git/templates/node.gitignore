@@ -1,0 +1,30 @@
+# Node.js / Web Project .gitignore Template (HellsKitchen OS)
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build & framework outputs
+dist/
+build/
+out/
+.next/
+.nuxt/
+.svelte-kit/
+.astro/
+.vite/
+.turbo/
+*.tsbuildinfo
+
+# Logs & coverage
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+coverage/
+
+# Local environment & secrets (always keep .env.example!)
+.env
+.env.*
+!.env.example
+*.pem
+*.key

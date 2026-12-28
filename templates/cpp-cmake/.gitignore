@@ -1,0 +1,9 @@
+build/
+build-debug/
+build-release/
+compile_commands.json
+*.o
+.cache/
+.env
+.env.*
+!.env.example

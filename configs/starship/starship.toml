@@ -1,0 +1,81 @@
+# HellsKitchen OS — Minimal Two-Line Starship Prompt
+# Palette: Graphite Focus + Blue Glass (pure Unicode/ASCII — no Nerd Font required)
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = false
+command_timeout = 500
+
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_status\
+$python\
+$nodejs\
+$cmd_duration\
+$line_break\
+$character"""
+
+# Hide user@host during ordinary local sessions; show on SSH or root.
+[username]
+show_always = false
+style_user = 'bold #F5C96A'
+style_root = 'bold #FF6B6B'
+format = '[$user]($style)'
+
+[hostname]
+ssh_only = true
+style = 'bold #F5C96A'
+format = '[@$hostname]($style) '
+
+[directory]
+style = 'bold #64A8FF'
+truncation_length = 4
+truncate_to_repo = true
+read_only = ' [ro]'
+read_only_style = '#FF6B6B'
+format = '[$path]($style)[$read_only]($read_only_style) '
+
+[git_branch]
+symbol = 'git:'
+style = '#B4BEFE'
+format = '[$symbol$branch]($style) '
+
+[git_status]
+style = '#F5C96A'
+conflicted = '[=$count](#FF6B6B) '
+ahead = '[+$count](#76D7A4) '
+behind = '[-$count](#FF6B6B) '
+diverged = '[+$ahead_count/-$behind_count](#F5C96A) '
+untracked = '[?$count](#8E8E93) '
+stashed = '[*$count](#B4BEFE) '
+modified = '[!$count](#F5C96A) '
+staged = '[+$count](#76D7A4) '
+renamed = '[>$count](#B4BEFE) '
+deleted = '[x$count](#FF6B6B) '
+format = '([$all_status$ahead_behind]($style))'
+
+[python]
+symbol = 'py '
+style = '#76D7A4'
+detect_extensions = ['py']
+detect_files = ['pyproject.toml', 'requirements.txt', '.python-version', 'Pipfile']
+format = '[${symbol}${pyenv_prefix}(${version} )(\($virtualenv\) )]($style)'
+
+[nodejs]
+symbol = 'node '
+style = '#76D7A4'
+detect_files = ['package.json', '.node-version', '.nvmrc']
+detect_extensions = ['js', 'ts', 'mjs', 'cjs', 'jsx', 'tsx']
+format = '[${symbol}($version )]($style)'
+
+[cmd_duration]
+min_time = 2000
+style = '#F5C96A'
+format = '[took $duration]($style) '
+
+[character]
+success_symbol = '[❯](bold #76D7A4)'
+error_symbol = '[❯](bold #FF6B6B)'
+vimcmd_symbol = '[❮](bold #64A8FF)'

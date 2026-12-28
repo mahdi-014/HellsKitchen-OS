@@ -1,0 +1,111 @@
+/* HellsKitchen OS — Phase 19A: Targeted GTK3 Window Controls ONLY
+ * Layout: :minimize,maximize,close (Yellow -> Green -> Red on RIGHT)
+ * Scope:  headerbar/titlebar button.titlebutton ONLY (no tab close, no dialogs, no global buttons).
+ * Compatible with: GTK 3.24.52 (Ubuntu 26.04.1 LTS)
+ */
+
+headerbar button.titlebutton.minimize,
+headerbar button.titlebutton.maximize,
+headerbar button.titlebutton.close,
+.titlebar button.titlebutton.minimize,
+.titlebar button.titlebutton.maximize,
+.titlebar button.titlebutton.close {
+  min-width: 14px;
+  min-height: 14px;
+  padding: 0;
+  margin: 0 3px;
+  border-radius: 9999px;
+  border: 4px solid transparent;
+  background-clip: padding-box;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  color: transparent;
+  transition: background-color 140ms ease, color 120ms ease;
+}
+
+headerbar button.titlebutton.minimize image,
+headerbar button.titlebutton.maximize image,
+headerbar button.titlebutton.close image,
+.titlebar button.titlebutton.minimize image,
+.titlebar button.titlebutton.maximize image,
+.titlebar button.titlebutton.close image {
+  -gtk-icon-transform: scale(0.75);
+}
+
+/* Active macOS-inspired traffic-light colors */
+headerbar button.titlebutton.minimize,
+.titlebar button.titlebutton.minimize {
+  background-color: #FEBC2E;
+}
+
+headerbar button.titlebutton.maximize,
+.titlebar button.titlebutton.maximize {
+  background-color: #28C840;
+}
+
+headerbar button.titlebutton.close,
+.titlebar button.titlebutton.close {
+  background-color: #FF5F57;
+}
+
+/* Hover reveals crisp dark glyph */
+headerbar button.titlebutton.minimize:hover,
+.titlebar button.titlebutton.minimize:hover {
+  background-color: #FEBC2E;
+  color: rgba(17, 17, 19, 0.85);
+}
+
+headerbar button.titlebutton.maximize:hover,
+.titlebar button.titlebutton.maximize:hover {
+  background-color: #28C840;
+  color: rgba(17, 17, 19, 0.85);
+}
+
+headerbar button.titlebutton.close:hover,
+.titlebar button.titlebutton.close:hover {
+  background-color: #FF5F57;
+  color: rgba(17, 17, 19, 0.85);
+}
+
+/* Active press */
+headerbar button.titlebutton.minimize:active,
+.titlebar button.titlebutton.minimize:active {
+  background-color: #E0A21B;
+  color: rgba(17, 17, 19, 0.92);
+}
+
+headerbar button.titlebutton.maximize:active,
+.titlebar button.titlebutton.maximize:active {
+  background-color: #1FAA33;
+  color: rgba(17, 17, 19, 0.92);
+}
+
+headerbar button.titlebutton.close:active,
+.titlebar button.titlebutton.close:active {
+  background-color: #E04A43;
+  color: rgba(17, 17, 19, 0.92);
+}
+
+/* Muted graphite dots for unfocused/backdrop windows */
+headerbar button.titlebutton.minimize:backdrop,
+headerbar button.titlebutton.maximize:backdrop,
+headerbar button.titlebutton.close:backdrop,
+.titlebar button.titlebutton.minimize:backdrop,
+.titlebar button.titlebutton.maximize:backdrop,
+.titlebar button.titlebutton.close:backdrop {
+  background-color: #48484A;
+  color: transparent;
+}
+
+/* Accessible keyboard focus indicator */
+headerbar button.titlebutton.minimize:focus,
+headerbar button.titlebutton.maximize:focus,
+headerbar button.titlebutton.close:focus,
+.titlebar button.titlebutton.minimize:focus,
+.titlebar button.titlebutton.maximize:focus,
+.titlebar button.titlebutton.close:focus {
+  outline: 2px solid #64A8FF;
+  outline-offset: -2px;
+}

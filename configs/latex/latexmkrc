@@ -1,0 +1,23 @@
+# HellsKitchen OS — Zero-Clutter Global LaTeX Configuration (~/.config/latexmk/latexmkrc)
+# Keeps EVERY project folder clean: ONLY your .tex/.bib/.png source files and the final .pdf!
+# ALL intermediate files (.aux, .bbl, .blg, .fdb_latexmk, .fls, .log, .out, .toc, .bcf, etc.)
+# go into /tmp/latex-aux-<uid>/<project-md5-hash>/ (outside your project — not even hidden!).
+# Each project gets its own unique hash directory so concurrent builds never collide.
+
+use Cwd 'abs_path';
+use Digest::MD5 'md5_hex';
+
+my $uid = $<;
+my $cwd_abs = abs_path('.') || '.';
+my $proj_hash = md5_hex($cwd_abs);
+
+$emulate_aux = 1;
+$aux_dir = "/tmp/latex-aux-$uid/$proj_hash";
+$out_dir = '.';
+$pdf_mode = 1;
+
+# Also suppress main.synctex.gz in the project folder (-synctex=0).
+# Tradeoff: disables Ctrl+Click PDF <-> source jump. Change to -synctex=1 if you ever want it.
+$pdflatex = 'pdflatex -interaction=nonstopmode -file-line-error -synctex=0 %O %S';
+$xelatex  = 'xelatex -interaction=nonstopmode -file-line-error -synctex=0 %O %S';
+$lualatex = 'lualatex -interaction=nonstopmode -file-line-error -synctex=0 %O %S';

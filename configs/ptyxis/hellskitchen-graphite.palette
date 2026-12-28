@@ -1,0 +1,26 @@
+[Palette]
+Name=HellsKitchen Graphite
+Primary=true
+
+[Dark]
+Background=#111113
+Foreground=#F5F5F7
+TitlebarBackground=#1C1C1E
+TitlebarForeground=#F5F5F7
+Cursor=#64A8FF
+Color0=#1C1C1E
+Color1=#FF6B6B
+Color2=#76D7A4
+Color3=#F5C96A
+Color4=#64A8FF
+Color5=#B4BEFE
+Color6=#66C7E0
+Color7=#D4D4D8
+Color8=#8E8E93
+Color9=#FF8787
+Color10=#8FE3B6
+Color11=#F9D98C
+Color12=#84BCFF
+Color13=#C9D0FF
+Color14=#8AD8EC
+Color15=#F5F5F7

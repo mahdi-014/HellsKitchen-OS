@@ -1,0 +1,14 @@
+# HellsKitchen OS — Global Machine-Specific Git Ignore
+# OS metadata
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor swap / backup files
+*.swp
+*.swo
+*~
+.*.sw[a-p]

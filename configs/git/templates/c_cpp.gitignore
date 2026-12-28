@@ -1,0 +1,37 @@
+# C / C++ Project .gitignore Template (HellsKitchen OS)
+# Build directories
+build/
+cmake-build-*/
+out/
+
+# Compiled object & library files
+*.o
+*.obj
+*.lo
+*.la
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+
+# Executables & debug artifacts
+*.out
+*.exe
+*.dSYM/
+*.gcno
+*.gcda
+*.gcov
+core
+core.*
+
+# Tooling cache
+compile_commands.json
+.cache/
+CMakeCache.txt
+CMakeFiles/
+
+# Local environment
+.env
+.env.*
+!.env.example

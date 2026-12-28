@@ -1,0 +1,67 @@
+# HellsKitchen OS — Git Ignore Rules
+# Protects personal data, backups, logs, credentials, and temporary artifacts.
+
+# === Local backups, archives & logs (NEVER commit) ===
+backups/
+logs/
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.sha256
+*.sha512
+
+# === Secrets, keys & credentials (NEVER commit) ===
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+*.kdbx
+*.cookies
+*credentials*
+*secret*
+*.token
+.env
+.env.*
+!.env.example
+
+# === Personal / runtime caches ===
+clipboard-history*
+*.sqlite
+*.db
+.bash_history
+.zsh_history
+
+# === LaTeX auxiliary build artifacts ===
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+
+# === Language / editor / OS junk ===
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+*.tmp

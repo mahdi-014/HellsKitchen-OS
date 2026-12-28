@@ -1,0 +1,32 @@
+# Python Project .gitignore Template (HellsKitchen OS)
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local environment & secrets (always keep .env.example!)
+.env
+.env.*
+!.env.example
+*.pem
+*.key

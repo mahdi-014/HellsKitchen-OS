@@ -1,0 +1,40 @@
+# HellsKitchen OS — Explicit Credential & Privacy Exclusions (Portable Backup)
+# Portable backups use an ALLOWLIST — these patterns are ALSO actively rejected during verification!
+.ssh
+id_rsa
+id_ed25519
+id_ecdsa
+id_dsa
+*.pem
+*.key
+.gnupg
+secring.gpg
+keyrings
+BraveSoftware
+google-chrome
+mozilla
+chatgpt
+obsidian
+TelegramDesktop
+.zsh_history
+.bash_history
+.histfile
+.env
+.env.*
+!.env.example
+.git-credentials
+.netrc
+Cookies
+Login Data
+Local State
+Session Storage
+IndexedDB
+*.sqlite
+*.db
+*token*
+*secret*
+*password*
+*credential*
+*.kdbx
+clipboard-history@manouchehr
+clipboard-history
