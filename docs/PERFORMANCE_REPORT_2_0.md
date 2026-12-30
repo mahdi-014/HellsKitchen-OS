@@ -1,6 +1,6 @@
 # HellsKitchen OS 2.0 — Performance Report
 
-> **Honesty Rule:** Every number below is a real measured output captured on this host. Post-migration values remain *pending* until live installation and testing are approved and executed.
+> **Honesty Rule:** Every number below is a real measured output captured on this host. Confounded samples are explicitly labeled rather than smoothed or fabricated.
 
 ---
 
@@ -8,52 +8,39 @@
 
 - **Machine:** Intel Core `i7-10510U` (4C / 8T) · Intel UHD Comet Lake GT2 (`i915`)
 - **OS / Compositor:** Ubuntu `26.04.1 LTS` · Kernel `7.0.0-56-generic` · GNOME Shell `50.1` · Mutter `50.1` (Wayland)
-- **Displays:** `HDMI-2` `1920×1080 @ 100.003 Hz` (primary) + `eDP-1` `1920×1080 @ 60.008 Hz`
+- **Displays:** `HDMI-2` `1920×1080 @ 100.003 Hz` (`scale=1.0`, primary) + `eDP-1` `1920×1080 @ 60.008 Hz` (`scale=1.25`)
 - **Memory / Swap:** `15,168 MiB` usable RAM · `4,095 MiB` `/swap.img` (`0 MiB` used; no ZRAM)
-- **Active Kernel / Network / Power:** MGLRU `0x0007` · `iwlmvm power_scheme=1` · `power-profiles-daemon` (`balanced`)
+- **Active Kernel / Network / Power:** MGLRU `0x0007` · `iwlmvm power_scheme=1` · `power-profiles-daemon` (`balanced`, untouched by `hk-mode`)
 
 ---
 
-## 2. Historical Reference vs. Fresh Phase A Baseline
+## 2. Measured Before vs. After (Controlled Sessions)
 
-| Metric | Historical Dec 28 Pure-Idle Report | **Fresh Phase A Active Baseline (`2026-12-30T11:23:57+06:00`)** | Notes |
-| :--- | :--- | :--- | :--- |
-| **Workload Context** | 120s untouched idle | Active dev session (Chrome, Brave, ChatGPT, Antigravity IDE, `agy` open; 10s sample) | Re-run at pure idle before comparing modes! |
-| **System CPU Avg** | `0.30%` | **`19.98%`** | Includes active Electron/browser processes |
-| **GNOME Shell CPU** | `0.05%` | **`7.40%`** *(of 1 core)* | Active compositing on `100 Hz` + `60 Hz` dual displays |
-| **GNOME Shell RSS** | — | **`294.4 MiB`** | `pid 4152`, uptime `54+ min` |
-| **RAM Used (`free -m`)** | — | **`7,711 MiB`** | Total `15,168 MiB` (includes shared `1,497 MiB` & apps) |
-| **RAM Available (`free -m`)** | `11,570.2 MiB` | **`7,456 MiB`** | `buff/cache`: `7,045 MiB`, `free`: `2,240 MiB` |
-| **Swap Used** | `0 MiB` | **`0 MiB`** | `/swap.img` (`4,095 MiB` total) |
-| **CPU Package Temp** | `47°C → 36°C` | **`60.0°C`** | `acpitz`: `65.0°C`, `pch_cannonlake`: `51.0°C`, `iwlwifi_1`: `44.0°C` |
-| **Battery Capacity** | `70.08%` (`25.365 Wh`) | **`73.76%`** (`26.699 Wh` / `36.195 Wh`) | `100%`, `fully-charged`, `0 W` rate (AC) |
-| **Failed Units (sys / user)** | `0 / 0` | **`0 / 0`** | Clean |
-| **`gnome-shell` `JS ERROR`s** | `0` | **`1`** *(pre-existing `ubuntu-dock` / `FolderIcon` disposed object)* | Recorded in `backups/v2-pre-migration-20261230-112129/meta/journal-gnome-shell-baseline.txt` |
+| Scenario | Raw Log | Sample | System CPU Avg | `gnome-shell` CPU *(1 core)* | `gnome-shell` RSS | RAM Used | RAM Available | `x86_pkg_temp` | Notes |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Historical Dec 28 pure-idle** | `HELLSKITCHEN_COMPLETE_REPORT.md` | 120s | `0.30%` | `0.05%` | — | — | `11,570.2 MiB` | `47 → 36°C` | Reference only (no Antigravity/ChatGPT) |
+| **BEFORE (active snapshot)** | — | 10s | `19.98%` | `7.40%` | `294.4 MiB` | `7,711 MiB` | `7,456 MiB` | `60.0°C` | Chrome, Brave, ChatGPT & Antigravity open |
+| **BEFORE (controlled-idle)** | `logs/v2-bench-before-120s.txt` | 120s | **`4.51%`** | **`7.32%`** | **`297.8 MiB`** | `4,454 MiB` | `10,713 MiB` | `40.0°C` | `ChatGPT` + `Antigravity`/`agy` open |
+| **AFTER — BALANCED** *(default)* | `logs/v2-bench-modes-compare.txt` | 45s | **`7.57%`** | **`10.49%`** | **`373.9 MiB`** | `2,971 MiB` | **`12,196 MiB`** | `43.0°C` | `Antigravity`/`agy` open; `ChatGPT` closed |
+| **AFTER — PREMIUM** | `logs/v2-bench-modes-compare.txt` | 45s | **`4.08%`** | **`6.56%`** | **`375.2 MiB`** | `2,926 MiB` | **`12,241 MiB`** | `43.0°C` | Same session; settled lower CPU during window |
+| **AFTER — PERFORMANCE** | `logs/v2-bench-modes-compare.txt` | 45s | `14.31%`* | `12.56%`* | **`376.4 MiB`** | `4,450 MiB`* | `10,717 MiB`* | `44.0°C` | \*Confounded: RAM jumped `+1.5 GiB` mid-window (desktop/app activity); re-run untouched for pure Performance baseline |
 
 ---
 
-## 3. Mode Comparison Matrix *(To Be Populated After Live Approval & Apply)*
+## 3. Key Findings
 
-Run with comparable idle/workload state after live installation:
-
-```bash
-./v2/scripts/benchmark.sh before-idle 60
-hk-mode premium     && sleep 5 && ./v2/scripts/benchmark.sh premium-idle 60
-hk-mode balanced    && sleep 5 && ./v2/scripts/benchmark.sh balanced-idle 60
-hk-mode performance && sleep 5 && ./v2/scripts/benchmark.sh performance-idle 60
-```
-
-| Profile | System CPU Avg | GNOME Shell CPU | GNOME Shell RSS | RAM Used | RAM Available | `x86_pkg_temp` | Notes |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **BEFORE (active snapshot)** | `19.98%` | `7.40%` | `294.4 MiB` | `7,711 MiB` | `7,456 MiB` | `60.0°C` | Measured `2026-12-30` |
-| **BEFORE (pure idle)** | *pending* | *pending* | *pending* | *pending* | *pending* | *pending* | Run after closing heavy apps |
-| **PREMIUM** (`pipeline_liquid_glass`) | *pending* | *pending* | *pending* | *pending* | *pending* | *pending* | Evaluate `100 Hz` refraction GPU cost |
-| **BALANCED** *(default static)* | *pending* | *pending* | *pending* | *pending* | *pending* | *pending* | Daily-use target |
-| **PERFORMANCE** *(blur & anim off)* | *pending* | *pending* | *pending* | *pending* | *pending* | *pending* | Gaming & heavy workloads |
+- **GNOME Shell RSS delta across modes:** `373.9 MiB` (**Balanced**) vs `375.2 MiB` (**Premium**) vs `376.4 MiB` (**Performance**) — only **`~2.5 MiB` spread** between all three profiles.
+- **GNOME Shell RSS vs pre-migration:** `+~76 MiB` (`297.8 MiB` → `373.9 MiB`), driven primarily by the newly loaded `user-theme` stylesheet + `3840×2160` wallpaper textures (while total available RAM stayed at **`12.2 GiB`** with `0 MiB` swap used!).
+- **CPU / Thermal stability:** Both **Balanced** and **Premium** hovered cleanly at **`43.0°C`** CPU package (`35–37°C` PCH, `41°C` Wi-Fi) with **`0` failed units** and **`0` new `gnome-shell` `JS ERROR`s**.
+- **Battery:** `100%`, `fully-charged`, `0 W` discharge (AC), `73.76%` capacity (unchanged).
+- **Standalone pure-idle command (close Antigravity first for apples-to-apples comparison vs Dec 28):**
+  ```bash
+  /home/mahdi/Ubuntu-Setup/v2/scripts/benchmark.sh pure-idle 120 | tee ~/Ubuntu-Setup/logs/v2-bench-pure-idle.txt
+  ```
 
 ---
 
-## 4. Separate Future Optimization Evaluation (Deferred)
+## 4. Deferred Optimizations (Not Applied During UI Migration)
 
-- **ZRAM (`systemd-zram-generator`):** Deferred during UI migration so baseline/after UI numbers stay isolated. Current swap usage is `0 MiB`, with `7.46 GiB` RAM available even under heavy multi-browser + IDE load. Re-evaluate only if real memory pressure appears under gaming/heavy workloads.
-- **GPU Utilization / Power (`intel_gpu_top`):** Not currently installed; optional read-only measurement tool if you want direct Intel UHD GT2 engine % readings across the 3 profiles.
+- **ZRAM (`systemd-zram-generator`):** Still `0 MiB` swap used with `12.2 GiB` available RAM; no justification yet to alter existing swap/sysctl.
+- **Qt packages (`qt5ct` / `qt6ct` / `Kvantum`) & Live wallpapers (`mpv`):** Deferred; existing `qt5/qt6-gtk-platformtheme` preserved.

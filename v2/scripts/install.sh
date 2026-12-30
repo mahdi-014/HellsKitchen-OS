@@ -301,9 +301,30 @@ if [[ "${DO_APPLY}" -eq 1 ]]; then
     snapshot_dconf_key org.gnome.shell.extensions.blur-my-shell.lockscreen blur "blur-my-shell@aunetx"
   fi
 
-  if should_run themes && has_user_theme_ext && command -v gnome-extensions >/dev/null 2>&1; then
-    gnome-extensions enable "${USER_THEME_UUID}" >/dev/null 2>&1 || true
-    echo "[OK] Enabled ${USER_THEME_UUID}"
+  if should_run themes && has_user_theme_ext; then
+    if command -v gnome-extensions >/dev/null 2>&1 && gnome-extensions enable "${USER_THEME_UUID}" >/dev/null 2>&1; then
+      echo "[OK] Enabled ${USER_THEME_UUID}"
+    else
+      # Newly installed system extensions require a GNOME Shell restart/re-login to be scanned.
+      # Add UUID cleanly to enabled-extensions without disturbing existing entries so it loads on next login.
+      UPDATED_EXTS="$(python3 - "${USER_THEME_UUID}" "$(gsettings get org.gnome.shell enabled-extensions 2>/dev/null || echo '[]')" <<'PY'
+import ast, sys
+uuid = sys.argv[1]
+raw = sys.argv[2].strip()
+if raw.startswith("@as "):
+    raw = raw[4:].strip()
+try:
+    arr = list(ast.literal_eval(raw))
+except Exception:
+    arr = []
+if uuid not in arr:
+    arr.append(uuid)
+print(arr)
+PY
+)"
+      gsettings set org.gnome.shell enabled-extensions "${UPDATED_EXTS}"
+      echo "[OK] Queued ${USER_THEME_UUID} in enabled-extensions (log out and back in once to activate)"
+    fi
   fi
 
   if should_run mode || [[ "${COMPONENT}" == "all" ]]; then

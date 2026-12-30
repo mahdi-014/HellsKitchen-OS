@@ -77,6 +77,18 @@ for f in \
   [[ -e "${f}" ]] && ok "v2 installed: ${f}" || warn "v2 not yet installed: ${f}"
 done
 
+USER_THEME_UUID="user-theme@gnome-shell-extensions.gcampax.github.com"
+GS_ENABLED_LIST="$(gsettings get org.gnome.shell enabled-extensions 2>/dev/null || echo '[]')"
+if echo "${GS_ENABLED_LIST}" | grep -q "${USER_THEME_UUID}"; then
+  if echo "${ENABLED}" | grep -qx "${USER_THEME_UUID}"; then
+    ok "user-theme extension active in live GNOME Shell"
+  else
+    warn "user-theme queued in enabled-extensions — log out/in once to load in live shell"
+  fi
+else
+  warn "user-theme extension not enabled yet"
+fi
+
 # 7. Validate profile files against actual Blur My Shell v81 schema (if present)
 BMS_SCHEMA_DIR="${XDG_DATA_HOME}/gnome-shell/extensions/blur-my-shell@aunetx/schemas"
 if [[ -f "${BMS_SCHEMA_DIR}/gschemas.compiled" ]]; then

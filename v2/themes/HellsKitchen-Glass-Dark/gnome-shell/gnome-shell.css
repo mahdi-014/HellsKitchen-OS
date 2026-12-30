@@ -25,27 +25,34 @@ stage {
 
 #panel {
   height: 32px;
-  margin: 5px 10px 0 10px;
+  margin: 4px 8px 0 8px;
   padding: 0 6px;
   border-radius: 14px;
-  background-color: rgba(18, 21, 28, 0.58);
+  background-color: rgba(18, 22, 32, 0.62) !important;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-top: 1px solid rgba(255, 255, 255, 0.24);
-  box-shadow: 0 4px 18px 0 rgba(0, 0, 0, 0.28);
+  border-top: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: 0 4px 18px 0 rgba(0, 0, 0, 0.30) !important;
   font-weight: 500;
-  color: #F5F5F7;
+  color: #F5F5F7 !important;
   transition-duration: 180ms;
 }
 
 #panel.solid {
-  background-color: rgba(16, 18, 24, 0.90);
-  border-color: rgba(255, 255, 255, 0.11);
+  background-color: rgba(18, 21, 28, 0.88) !important;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+#panel.transparent-panel {
+  background-color: rgba(18, 22, 32, 0.28) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 4px 18px 0 rgba(0, 0, 0, 0.22) !important;
 }
 
 #panel:overview {
-  background-color: rgba(18, 21, 28, 0.42);
+  background-color: rgba(18, 22, 32, 0.38) !important;
   border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: none;
+  box-shadow: none !important;
 }
 
 /* Keep lock screen / login screen top bar clean and transparent */
@@ -114,18 +121,18 @@ stage {
 
 /* Modern Workspace Indicator Pills in Activities button */
 #panel .panel-button#panelActivities .workspace-dot {
-  background-color: rgba(245, 245, 247, 0.72);
+  background-color: rgba(245, 245, 247, 0.78) !important;
   border-radius: 999px;
 }
 
 #panel .panel-button#panelActivities:checked .workspace-dot,
 #panel .panel-button#panelActivities:hover .workspace-dot {
-  background-color: #64A8FF;
+  background-color: #64A8FF !important;
 }
 
 #panel .system-status-icon {
   icon-size: 16px;
-  color: #F5F5F7;
+  color: #F5F5F7 !important;
 }
 
 /* Screen recording / sharing preserve clear accessibility colors */
@@ -576,39 +583,56 @@ stage {
 /* H. Lock Screen ONLY (.unlock-dialog) — GDM3 .login-dialog UNTOUCHED        */
 /* -------------------------------------------------------------------------- */
 .unlock-dialog-clock .unlock-dialog-clock-time {
-  color: #F5F5F7;
-  font-weight: 600;
+  color: #F5F5F7 !important;
+  font-weight: 600 !important;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
 }
 
 .unlock-dialog-clock .unlock-dialog-clock-date {
-  color: rgba(245, 245, 247, 0.84);
-  font-weight: 500;
+  color: rgba(245, 245, 247, 0.88) !important;
+  font-weight: 500 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
 }
 
+.unlock-dialog StEntry,
 .unlock-dialog .login-dialog-prompt-entry {
-  background-color: rgba(22, 26, 36, 0.68);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 999px;
-  color: #F5F5F7;
-  padding: 8px 16px;
+  background-color: rgba(20, 25, 36, 0.64) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  border-radius: 999px !important;
+  color: #F5F5F7 !important;
+  padding: 9px 18px !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.34) !important;
 }
 
+.unlock-dialog StEntry:focus,
 .unlock-dialog .login-dialog-prompt-entry:focus {
-  border-color: rgba(100, 168, 255, 0.85);
-  box-shadow: 0 0 0 3px rgba(100, 168, 255, 0.22);
+  background-color: rgba(22, 28, 42, 0.78) !important;
+  border-color: rgba(100, 168, 255, 0.88) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.38), 0 0 0 3px rgba(100, 168, 255, 0.24) !important;
 }
 
 .unlock-dialog .cancel-button,
 .unlock-dialog .switch-user-button,
 .unlock-dialog .login-dialog-session-list-button {
-  background-color: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #F5F5F7;
-  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  color: #F5F5F7 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24) !important;
 }
 
 .unlock-dialog .cancel-button:hover,
+.unlock-dialog .cancel-button:focus,
 .unlock-dialog .switch-user-button:hover,
-.unlock-dialog .login-dialog-session-list-button:hover {
-  background-color: rgba(255, 255, 255, 0.20);
+.unlock-dialog .switch-user-button:focus,
+.unlock-dialog .login-dialog-session-list-button:hover,
+.unlock-dialog .login-dialog-session-list-button:focus {
+  background-color: rgba(100, 168, 255, 0.26) !important;
+  border-color: rgba(100, 168, 255, 0.42) !important;
+}
+
+.unlock-dialog-notifications-container .message {
+  background-color: rgba(20, 25, 36, 0.62) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 18px !important;
 }

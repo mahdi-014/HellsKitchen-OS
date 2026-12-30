@@ -25,33 +25,40 @@ stage {
 
 #panel {
   height: 32px;
-  margin: 5px 10px 0 10px;
+  margin: 4px 8px 0 8px;
   padding: 0 6px;
   border-radius: 14px;
-  background-color: rgba(244, 247, 252, 0.68);
-  border: 1px solid rgba(20, 32, 54, 0.11);
-  border-top: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 4px 16px 0 rgba(18, 28, 46, 0.10);
+  background-color: rgba(244, 248, 254, 0.78) !important;
+  border: 1px solid rgba(20, 32, 54, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 16px 0 rgba(18, 28, 46, 0.12) !important;
   font-weight: 500;
-  color: #1A1E26;
+  color: #1A1E26 !important;
   transition-duration: 180ms;
 }
 
 #panel.solid {
-  background-color: rgba(244, 247, 252, 0.92);
-  border-color: rgba(20, 32, 54, 0.12);
+  background-color: rgba(244, 248, 254, 0.94) !important;
+  border-color: rgba(20, 32, 54, 0.14);
+}
+
+#panel.transparent-panel {
+  background-color: rgba(246, 249, 255, 0.42) !important;
+  border: 1px solid rgba(20, 32, 54, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.90);
+  box-shadow: 0 4px 16px 0 rgba(18, 28, 46, 0.10) !important;
 }
 
 #panel:overview {
-  background-color: rgba(24, 30, 42, 0.42);
+  background-color: rgba(24, 30, 42, 0.46) !important;
   border-color: rgba(255, 255, 255, 0.16);
-  box-shadow: none;
-  color: #F5F5F7;
+  box-shadow: none !important;
+  color: #F5F5F7 !important;
 }
 
 #panel:overview .panel-button,
 #panel:overview .system-status-icon {
-  color: #F5F5F7;
+  color: #F5F5F7 !important;
 }
 
 #panel:overview .panel-button:hover,
@@ -61,7 +68,7 @@ stage {
 }
 
 #panel:overview .panel-button#panelActivities .workspace-dot {
-  background-color: rgba(245, 245, 247, 0.80);
+  background-color: rgba(245, 245, 247, 0.80) !important;
 }
 
 #panel.unlock-screen,
@@ -128,18 +135,18 @@ stage {
 }
 
 #panel .panel-button#panelActivities .workspace-dot {
-  background-color: rgba(26, 30, 38, 0.65);
+  background-color: rgba(26, 30, 38, 0.72) !important;
   border-radius: 999px;
 }
 
 #panel .panel-button#panelActivities:checked .workspace-dot,
 #panel .panel-button#panelActivities:hover .workspace-dot {
-  background-color: #2563EB;
+  background-color: #2563EB !important;
 }
 
 #panel .system-status-icon {
   icon-size: 16px;
-  color: #1A1E26;
+  color: #1A1E26 !important;
 }
 
 /* Keep screen recording / sharing badges clear */
@@ -234,7 +241,7 @@ stage {
 .popup-menu-item:hover,
 .popup-menu-item:selected,
 .popup-menu-item:focus {
-  background-color: rgba(20, 32, 54, 0.08);
+  background-color: rgba(20, 32, 54, 0.09) !important;
 }
 
 .popup-menu-item:active {
@@ -588,39 +595,59 @@ stage {
 /*    Keep crisp light text over blurred lockscreen wallpaper                 */
 /* -------------------------------------------------------------------------- */
 .unlock-dialog-clock .unlock-dialog-clock-time {
-  color: #FFFFFF;
-  font-weight: 600;
+  color: #182235 !important;
+  font-weight: 600 !important;
+  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.55);
 }
 
 .unlock-dialog-clock .unlock-dialog-clock-date {
-  color: rgba(255, 255, 255, 0.88);
-  font-weight: 500;
+  color: rgba(24, 34, 53, 0.85) !important;
+  font-weight: 500 !important;
 }
 
+.unlock-dialog StEntry,
 .unlock-dialog .login-dialog-prompt-entry {
-  background-color: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  border-radius: 999px;
-  color: #1A1E26;
-  padding: 8px 16px;
+  background-color: rgba(255, 255, 255, 0.80) !important;
+  border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  border-radius: 999px !important;
+  color: #1A1E26 !important;
+  padding: 9px 18px !important;
+  box-shadow: 0 8px 24px rgba(18, 28, 46, 0.16) !important;
 }
 
+.unlock-dialog StEntry:focus,
 .unlock-dialog .login-dialog-prompt-entry:focus {
-  border-color: rgba(59, 130, 246, 0.85);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.24);
+  background-color: #FFFFFF !important;
+  border-color: rgba(59, 130, 246, 0.88) !important;
+  box-shadow: 0 8px 24px rgba(18, 28, 46, 0.18), 0 0 0 3px rgba(59, 130, 246, 0.24) !important;
+}
+
+.unlock-dialog StEntry StLabel.hint-text {
+  color: rgba(26, 30, 38, 0.55) !important;
 }
 
 .unlock-dialog .cancel-button,
 .unlock-dialog .switch-user-button,
 .unlock-dialog .login-dialog-session-list-button {
-  background-color: rgba(255, 255, 255, 0.70);
-  border: 1px solid rgba(255, 255, 255, 0.80);
-  color: #1A1E26;
-  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  color: #1A1E26 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 4px 12px rgba(18, 28, 46, 0.12) !important;
 }
 
 .unlock-dialog .cancel-button:hover,
+.unlock-dialog .cancel-button:focus,
 .unlock-dialog .switch-user-button:hover,
-.unlock-dialog .login-dialog-session-list-button:hover {
-  background-color: rgba(255, 255, 255, 0.88);
+.unlock-dialog .switch-user-button:focus,
+.unlock-dialog .login-dialog-session-list-button:hover,
+.unlock-dialog .login-dialog-session-list-button:focus {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+}
+
+.unlock-dialog-notifications-container .message {
+  background-color: rgba(255, 255, 255, 0.76) !important;
+  border: 1px solid rgba(20, 32, 54, 0.12) !important;
+  border-radius: 18px !important;
+  color: #1A1E26 !important;
 }
