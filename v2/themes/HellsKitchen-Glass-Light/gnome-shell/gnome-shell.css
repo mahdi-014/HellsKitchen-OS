@@ -24,14 +24,15 @@ stage {
 }
 
 #panel {
-  height: 32px;
-  margin: 4px 8px 0 8px;
-  padding: 0 6px;
-  border-radius: 14px;
+  height: 26px;
+  margin: 3px 8px 0 8px;
+  padding: 0 4px;
+  border-radius: 11px;
   background-color: rgba(244, 248, 254, 0.78) !important;
   border: 1px solid rgba(20, 32, 54, 0.12);
   border-top: 1px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 0 4px 16px 0 rgba(18, 28, 46, 0.12) !important;
+  box-shadow: 0 3px 14px 0 rgba(18, 28, 46, 0.12) !important;
+  font-size: 0.92em;
   font-weight: 500;
   color: #1A1E26 !important;
   transition-duration: 180ms;
@@ -46,7 +47,7 @@ stage {
   background-color: rgba(246, 249, 255, 0.42) !important;
   border: 1px solid rgba(20, 32, 54, 0.12);
   border-top: 1px solid rgba(255, 255, 255, 0.90);
-  box-shadow: 0 4px 16px 0 rgba(18, 28, 46, 0.10) !important;
+  box-shadow: 0 3px 14px 0 rgba(18, 28, 46, 0.10) !important;
 }
 
 #panel:overview {
@@ -81,11 +82,11 @@ stage {
 }
 
 #panel .panel-button {
-  margin: 3px 2px;
-  padding: 0 10px;
+  margin: 2px 1px;
+  padding: 0 7px;
   border-radius: 999px;
   border: 1px solid transparent;
-  color: #1A1E26;
+  color: #1A1E26 !important;
   font-weight: 500;
   box-shadow: none;
   transition-duration: 140ms;
@@ -145,7 +146,7 @@ stage {
 }
 
 #panel .system-status-icon {
-  icon-size: 16px;
+  icon-size: 14px;
   color: #1A1E26 !important;
 }
 
