@@ -1,0 +1,21 @@
+/* HellsKitchen OS 2.0 — Frosted Pearl Design Tokens (Light) */
+:root {
+  --hk-canvas: #E8EEF6;
+  --hk-window-bg: #F6F8FB;
+  --hk-header-bg: #EEF2F7;
+  --hk-surface-elevated: #FFFFFF;
+  --hk-accent: #3B82F6;
+  --hk-accent-hover: #2563EB;
+  --hk-accent-active: #1D4ED8;
+  --hk-text-primary: #1A1E26;
+  --hk-text-secondary: #4F5969;
+  --hk-panel-glass: rgba(244, 247, 252, 0.68);
+  --hk-dock-glass: rgba(242, 246, 252, 0.70);
+  --hk-popup-glass: rgba(247, 249, 253, 0.86);
+  --hk-border-hairline: rgba(20, 32, 54, 0.12);
+  --hk-border-specular: rgba(255, 255, 255, 0.88);
+  --hk-radius-panel: 14px;
+  --hk-radius-dock: 22px;
+  --hk-radius-popup: 18px;
+  --hk-radius-qs: 26px;
+}

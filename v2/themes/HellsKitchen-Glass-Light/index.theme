@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=HellsKitchen Glass Light
+Comment=HellsKitchen OS 2.0 Frosted Pearl Liquid Glass Shell Theme (GNOME 50)
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Yaru
+IconTheme=WhiteSur-light
+CursorTheme=WhiteSur-cursors
+ButtonLayout=:minimize,maximize,close

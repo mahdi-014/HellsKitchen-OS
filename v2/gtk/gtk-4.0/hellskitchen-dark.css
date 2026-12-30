@@ -1,0 +1,34 @@
+/*
+ * HellsKitchen OS 2.0 — Minimal GTK4 / Libadwaita Layer (Obsidian Glass / Dark)
+ * Uses official Libadwaita named colors so Nautilus, Settings & Ptyxis keep
+ * 100% solid readable interiors and intact layouts (zero forced transparency).
+ */
+@define-color accent_color #64A8FF;
+@define-color accent_bg_color #64A8FF;
+@define-color accent_fg_color #0B1220;
+@define-color window_bg_color #1C1C1E;
+@define-color window_fg_color #F5F5F7;
+@define-color view_bg_color #17181C;
+@define-color view_fg_color #F5F5F7;
+@define-color headerbar_bg_color #191B20;
+@define-color headerbar_fg_color #F5F5F7;
+@define-color headerbar_border_color rgba(255, 255, 255, 0.09);
+@define-color sidebar_bg_color #17191E;
+@define-color sidebar_fg_color #F5F5F7;
+@define-color card_bg_color #24262C;
+@define-color card_fg_color #F5F5F7;
+@define-color popover_bg_color #20232B;
+@define-color popover_fg_color #F5F5F7;
+@define-color dialog_bg_color #20232B;
+@define-color dialog_fg_color #F5F5F7;
+
+/* Subtle crisp hairline rim around floating popovers & rounded windows */
+popover > contents {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+}
+
+window.csd:not(.maximized):not(.fullscreen) {
+  outline: 1px solid rgba(255, 255, 255, 0.09);
+  outline-offset: -1px;
+}

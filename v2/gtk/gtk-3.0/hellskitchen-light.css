@@ -1,0 +1,36 @@
+/*
+ * HellsKitchen OS 2.0 — Minimal GTK3 Theme Layer (Frosted Pearl / Light)
+ * Solid readable application interiors; subtle accent & border polish only.
+ */
+@define-color hk_accent #3B82F6;
+@define-color hk_border rgba(20, 32, 54, 0.10);
+
+headerbar {
+  background-color: #EEF2F7;
+  border-bottom: 1px solid @hk_border;
+  box-shadow: none;
+}
+
+window.csd > decoration {
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(18, 28, 46, 0.14), 0 0 0 1px rgba(20, 32, 54, 0.09);
+}
+
+popover.background,
+menu {
+  border-radius: 12px;
+  border: 1px solid rgba(20, 32, 54, 0.10);
+}
+
+menuitem:hover,
+row:selected {
+  background-color: rgba(59, 130, 246, 0.16);
+}
+
+switch:checked {
+  background-color: @hk_accent;
+}
+
+scrollbar slider {
+  border-radius: 999px;
+}

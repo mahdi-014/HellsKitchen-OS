@@ -1,0 +1,33 @@
+/*
+ * HellsKitchen OS 2.0 — Minimal GTK4 / Libadwaita Layer (Frosted Pearl / Light)
+ * Uses official Libadwaita named colors so Nautilus, Settings & Ptyxis keep
+ * 100% solid readable interiors and intact layouts (zero forced transparency).
+ */
+@define-color accent_color #2563EB;
+@define-color accent_bg_color #3B82F6;
+@define-color accent_fg_color #FFFFFF;
+@define-color window_bg_color #F6F8FB;
+@define-color window_fg_color #1A1E26;
+@define-color view_bg_color #FFFFFF;
+@define-color view_fg_color #1A1E26;
+@define-color headerbar_bg_color #EEF2F7;
+@define-color headerbar_fg_color #1A1E26;
+@define-color headerbar_border_color rgba(20, 32, 54, 0.09);
+@define-color sidebar_bg_color #EBF0F7;
+@define-color sidebar_fg_color #1A1E26;
+@define-color card_bg_color #FFFFFF;
+@define-color card_fg_color #1A1E26;
+@define-color popover_bg_color #F8FAFD;
+@define-color popover_fg_color #1A1E26;
+@define-color dialog_bg_color #F8FAFD;
+@define-color dialog_fg_color #1A1E26;
+
+popover > contents {
+  border: 1px solid rgba(20, 32, 54, 0.11);
+  border-radius: 14px;
+}
+
+window.csd:not(.maximized):not(.fullscreen) {
+  outline: 1px solid rgba(20, 32, 54, 0.09);
+  outline-offset: -1px;
+}

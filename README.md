@@ -137,6 +137,17 @@ Most scripts default to safe **read-only / dry-run** mode and require explicit `
 
 ---
 
+## HellsKitchen OS 2.0 — Liquid Glass Edition *(Branch: `feat/hellskitchen-os-2.0`)*
+
+A modular, user-level **Liquid Glass** upgrade built natively on **Ubuntu 26.04.1 LTS / GNOME Shell 50.1 (Wayland)** using existing `blur-my-shell@aunetx` v81, keeping every existing HellsKitchen feature, shortcut, monitor refresh rate (`100 Hz` + `60 Hz`), and security policy intact.
+
+- **Dual Themes:** *Obsidian Glass* (Dark) & *Frosted Pearl* (Light) with original procedural 4K wallpapers (`v2/wallpapers/`), right-side `:minimize,maximize,close`, solid opaque app/coding interiors.
+- **Zero-Daemon Utilities:** `hk-theme [dark|light|toggle|status]` and `hk-mode [premium|balanced|performance|status|restore]` (`balanced` default).
+- **Safe Lifecycle:** Dry-run by default (`./v2/scripts/install.sh --dry-run`), verified SHA-256 backups (`./v2/scripts/backup.sh`), scoped & TTY-safe rollback (`./v2/scripts/rollback.sh --scoped`).
+- **Docs & Attribution:** [docs/HELLSKITCHEN_2_MIGRATION.md](docs/HELLSKITCHEN_2_MIGRATION.md) · [docs/PERFORMANCE_REPORT_2_0.md](docs/PERFORMANCE_REPORT_2_0.md) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) *(visual inspiration from [GleamOS](https://github.com/Spidermonkey1234/gleam-os), MIT License)*.
+
+---
+
 ## License / Usage
 
 Personal workstation configuration repository. Review scripts, paths (`/home/mahdi`), and dry-run previews before executing anything on another machine.

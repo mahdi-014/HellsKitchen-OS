@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=HellsKitchen: Toggle Dark / Light Theme
+Comment=Switch between Obsidian Glass (Dark) and Frosted Pearl (Light)
+Exec=hk-theme toggle
+Icon=preferences-desktop-theme
+Terminal=false
+Categories=Settings;DesktopSettings;
+Keywords=theme;dark;light;glass;hellskitchen;

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=HellsKitchen: Premium Glass Mode
+Comment=Full Liquid Glass effects (refraction, popup blur, smooth animations)
+Exec=hk-mode premium
+Icon=preferences-desktop-effects
+Terminal=false
+Categories=Settings;DesktopSettings;
+Keywords=glass;blur;premium;mode;hellskitchen;

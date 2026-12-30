@@ -1,0 +1,185 @@
+#!/usr/bin/env bash
+# HellsKitchen OS 2.0 — Adaptive Visual Performance Mode Switcher (zero-daemon, idempotent)
+# Modes: premium | balanced (default) | performance | status | restore
+# Strictly scopes changes to visual blur, animations & Tiling Shell blur previews.
+# NEVER modifies CPU governors, power-profiles-daemon, shortcuts, dock favorites, or hk-placement.
+set -euo pipefail
+
+XDG_DATA_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}"
+XDG_STATE_HOME="${XDG_STATE_HOME:-${HOME}/.local/state}"
+
+HK_DATA="${XDG_DATA_HOME}/hellskitchen-v2"
+HK_STATE="${XDG_STATE_HOME}/hellskitchen-v2"
+PROFILES_DIR="${HK_MODE_PROFILES_DIR:-${HK_DATA}/profiles}"
+BASELINE_FILE="${HK_STATE}/pre-mode-state.tsv"
+CURRENT_MODE_FILE="${HK_STATE}/current-mode"
+
+# Fallback to repo-relative profiles when run straight from workspace
+if [[ ! -d "${PROFILES_DIR}" ]]; then
+  SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  if [[ -d "${SCRIPT_DIR}/../profiles" ]]; then
+    PROFILES_DIR="$(cd "${SCRIPT_DIR}/../profiles" && pwd)"
+  fi
+fi
+
+ext_uuid_for_schema() {
+  local schema="$1"
+  case "${schema}" in
+    org.gnome.shell.extensions.blur-my-shell*) echo "blur-my-shell@aunetx" ;;
+    org.gnome.shell.extensions.tilingshell*)   echo "tilingshell@ferrarodomenico.com" ;;
+    org.gnome.shell.extensions.user-theme*)    echo "user-theme@gnome-shell-extensions.gcampax.github.com" ;;
+    *) echo "" ;;
+  esac
+}
+
+gs_schema() {
+  local schema="$1"
+  shift
+  local ext_uuid dir
+  ext_uuid="$(ext_uuid_for_schema "${schema}")"
+  if [[ -n "${ext_uuid}" ]]; then
+    for dir in "${XDG_DATA_HOME}/gnome-shell/extensions/${ext_uuid}/schemas" \
+               "/usr/share/gnome-shell/extensions/${ext_uuid}/schemas"; do
+      if [[ -f "${dir}/gschemas.compiled" ]]; then
+        gsettings --schemadir "${dir}" "$@"
+        return $?
+      fi
+    done
+  fi
+  gsettings "$@"
+}
+
+dconf_path_for() {
+  local schema="$1" key="$2"
+  echo "/$(echo "${schema}" | tr '.' '/')/${key}"
+}
+
+ensure_baseline_for_profile() {
+  local profile_file="$1"
+  mkdir -p "${HK_STATE}"
+  if [[ ! -f "${BASELINE_FILE}" ]]; then
+    {
+      echo "# HellsKitchen OS 2.0 Pre-Mode Baseline ($(date -Is))"
+      echo "# Format: SCHEMA<TAB>KEY<TAB>MODE(EXPLICIT|UNSET)<TAB>VALUE"
+    } > "${BASELINE_FILE}"
+  fi
+
+  local line schema key target dc cur
+  while IFS= read -r line || [[ -n "${line}" ]]; do
+    [[ -z "${line}" || "${line}" == \#* || "${line}" == *=* ]] && continue
+    IFS=$'\t' read -r schema key target <<< "${line}"
+    [[ -z "${schema}" || -z "${key}" ]] && continue
+    if grep -qF "${schema}"$'\t'"${key}"$'\t' "${BASELINE_FILE}" 2>/dev/null; then
+      continue
+    fi
+    if ! gs_schema "${schema}" list-keys "${schema}" 2>/dev/null | grep -qx "${key}"; then
+      continue
+    fi
+    dc="$(dconf read "$(dconf_path_for "${schema}" "${key}")" 2>/dev/null || true)"
+    if [[ -z "${dc}" ]]; then
+      cur="$(gs_schema "${schema}" get "${schema}" "${key}" 2>/dev/null || echo "")"
+      printf '%s\t%s\tUNSET\t%s\n' "${schema}" "${key}" "${cur}" >> "${BASELINE_FILE}"
+    else
+      printf '%s\t%s\tEXPLICIT\t%s\n' "${schema}" "${key}" "${dc}" >> "${BASELINE_FILE}"
+    fi
+  done < "${profile_file}"
+}
+
+apply_profile() {
+  local mode="$1"
+  local profile_file="${PROFILES_DIR}/${mode}.conf"
+  if [[ ! -f "${profile_file}" ]]; then
+    echo "ERROR: Profile file missing: ${profile_file}" >&2
+    exit 1
+  fi
+
+  ensure_baseline_for_profile "${profile_file}"
+
+  local applied=0 skipped=0 missing=0
+  local line schema key target cur
+  while IFS= read -r line || [[ -n "${line}" ]]; do
+    [[ -z "${line}" || "${line}" == \#* || "${line}" == *=* ]] && continue
+    IFS=$'\t' read -r schema key target <<< "${line}"
+    [[ -z "${schema}" || -z "${key}" ]] && continue
+
+    if ! gs_schema "${schema}" list-keys "${schema}" 2>/dev/null | grep -qx "${key}"; then
+      echo "[SKIP] Absent schema/key: ${schema}.${key}" >&2
+      missing=$((missing + 1))
+      continue
+    fi
+
+    cur="$(gs_schema "${schema}" get "${schema}" "${key}" 2>/dev/null || echo "")"
+    if [[ "${cur}" == "${target}" ]]; then
+      skipped=$((skipped + 1))
+      continue
+    fi
+
+    gs_schema "${schema}" set "${schema}" "${key}" "${target}"
+    applied=$((applied + 1))
+  done < "${profile_file}"
+
+  printf '%s\n' "${mode}" > "${CURRENT_MODE_FILE}"
+  echo "HellsKitchen OS 2.0 mode: ${mode} (changed=${applied}, unchanged=${skipped}, skipped=${missing})"
+}
+
+restore_baseline() {
+  if [[ ! -f "${BASELINE_FILE}" ]]; then
+    echo "INFO: No pre-mode baseline recorded at ${BASELINE_FILE}."
+    exit 0
+  fi
+
+  local restored=0 line schema key state value
+  while IFS= read -r line || [[ -n "${line}" ]]; do
+    [[ -z "${line}" || "${line}" == \#* ]] && continue
+    IFS=$'\t' read -r schema key state value <<< "${line}"
+    [[ -z "${schema}" || -z "${key}" ]] && continue
+    if [[ "${state}" == "UNSET" ]]; then
+      gs_schema "${schema}" reset "${schema}" "${key}" 2>/dev/null || dconf reset "$(dconf_path_for "${schema}" "${key}")" 2>/dev/null || true
+    else
+      gs_schema "${schema}" set "${schema}" "${key}" "${value}" 2>/dev/null || dconf write "$(dconf_path_for "${schema}" "${key}")" "${value}" 2>/dev/null || true
+    fi
+    restored=$((restored + 1))
+  done < "${BASELINE_FILE}"
+
+  rm -f "${CURRENT_MODE_FILE}"
+  echo "Restored ${restored} visual settings from ${BASELINE_FILE}"
+}
+
+show_status() {
+  local mode="unknown (pre-v2)"
+  [[ -f "${CURRENT_MODE_FILE}" ]] && mode="$(cat "${CURRENT_MODE_FILE}")"
+  local anim panel_b dock_b popup_b popup_s lock_b ov_b ts_b
+  anim="$(gsettings get org.gnome.desktop.interface enable-animations 2>/dev/null || echo '?')"
+  panel_b="$(gs_schema org.gnome.shell.extensions.blur-my-shell.panel get org.gnome.shell.extensions.blur-my-shell.panel blur 2>/dev/null || echo '?')"
+  dock_b="$(gs_schema org.gnome.shell.extensions.blur-my-shell.dash-to-dock get org.gnome.shell.extensions.blur-my-shell.dash-to-dock blur 2>/dev/null || echo '?')"
+  popup_b="$(gs_schema org.gnome.shell.extensions.blur-my-shell.popup get org.gnome.shell.extensions.blur-my-shell.popup blur 2>/dev/null || echo '?')"
+  popup_s="$(gs_schema org.gnome.shell.extensions.blur-my-shell.popup get org.gnome.shell.extensions.blur-my-shell.popup static-blur 2>/dev/null || echo '?')"
+  lock_b="$(gs_schema org.gnome.shell.extensions.blur-my-shell.lockscreen get org.gnome.shell.extensions.blur-my-shell.lockscreen blur 2>/dev/null || echo '?')"
+  ov_b="$(gs_schema org.gnome.shell.extensions.blur-my-shell.overview get org.gnome.shell.extensions.blur-my-shell.overview blur 2>/dev/null || echo '?')"
+  ts_b="$(gs_schema org.gnome.shell.extensions.tilingshell get org.gnome.shell.extensions.tilingshell enable-blur-selected-tilepreview 2>/dev/null || echo '?')"
+  cat <<EOF
+Active mode      : ${mode}
+enable-animations: ${anim}
+panel.blur       : ${panel_b}
+dock.blur        : ${dock_b}
+popup.blur       : ${popup_b} (static-blur=${popup_s})
+overview.blur    : ${ov_b}
+lockscreen.blur  : ${lock_b}
+tilingshell.blur : ${ts_b}
+power-profile    : $(powerprofilesctl get 2>/dev/null || echo unchanged) (never altered by hk-mode)
+EOF
+}
+
+CMD="${1:-status}"
+case "${CMD}" in
+  premium|balanced|performance) apply_profile "${CMD}" ;;
+  restore) restore_baseline ;;
+  status)  show_status ;;
+  -h|--help)
+    echo "Usage: hk-mode [premium | balanced | performance | status | restore]"
+    ;;
+  *)
+    echo "ERROR: Unknown mode '${CMD}'. Usage: hk-mode [premium | balanced | performance | status | restore]" >&2
+    exit 1
+    ;;
+esac
