@@ -28,10 +28,20 @@ MGLRU="$(cat /sys/kernel/mm/lru_gen/enabled 2>/dev/null || echo missing)"
 IWL="$(cat /sys/module/iwlmvm/parameters/power_scheme 2>/dev/null || echo missing)"
 [[ "${IWL}" == "1" ]] && ok "Wi-Fi iwlmvm power_scheme=1" || warn "iwlmvm power_scheme=${IWL}"
 
-# 2. Preserved extensions & services
+# 2. Preserved extensions & services (either ubuntu-dock or hk-topbar-apps serves as active app bar)
 ENABLED="$(gnome-extensions list --enabled 2>/dev/null || true)"
+GS_ENABLED_CFG="$(gsettings get org.gnome.shell enabled-extensions 2>/dev/null || echo '[]')"
+if echo "${ENABLED}" | grep -qx "ubuntu-dock@ubuntu.com"; then
+  ok "App bar active: ubuntu-dock@ubuntu.com"
+elif echo "${ENABLED}" | grep -qx "hk-topbar-apps@local"; then
+  ok "App bar active: hk-topbar-apps@local (ubuntu-dock disabled cleanly)"
+elif echo "${GS_ENABLED_CFG}" | grep -q "hk-topbar-apps@local"; then
+  warn "hk-topbar-apps@local queued in enabled-extensions — log out/in once to activate"
+else
+  bad "Neither ubuntu-dock@ubuntu.com nor hk-topbar-apps@local is enabled"
+fi
+
 for ext in \
-  "ubuntu-dock@ubuntu.com" \
   "blur-my-shell@aunetx" \
   "tilingshell@ferrarodomenico.com" \
   "hk-placement@local" \

@@ -136,6 +136,92 @@ stage {
   color: #F5F5F7 !important;
 }
 
+/* Top Bar Pinned & Running Apps (hk-topbar-apps@local) */
+#panel .hk-topbar-apps {
+  spacing: 1px;
+  margin-left: 4px;
+}
+
+#panel .hk-topbar-app {
+  padding: 2px 3px 1px 3px;
+  margin: 1px 0;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  transition-duration: 140ms;
+}
+
+#panel .hk-topbar-app:hover,
+#panel .hk-topbar-app:focus {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+#panel .hk-topbar-app.focused {
+  background-color: rgba(100, 168, 255, 0.20);
+  border-color: rgba(100, 168, 255, 0.34);
+}
+
+#panel .hk-topbar-app-inner {
+  spacing: 1px;
+}
+
+#panel .hk-topbar-dot {
+  width: 6px;
+  height: 2px;
+  border-radius: 999px;
+  background-color: transparent;
+}
+
+#panel .hk-topbar-dot.running {
+  background-color: rgba(100, 168, 255, 0.85);
+}
+
+#panel .hk-topbar-dot.focused {
+  width: 12px;
+  height: 2px;
+  background-color: #64A8FF;
+  box-shadow: 0 0 6px rgba(100, 168, 255, 0.55);
+}
+
+#panel .hk-topbar-dot.multi {
+  width: 14px;
+  height: 2px;
+  background-color: #93C5FD;
+  box-shadow: 0 0 6px rgba(100, 168, 255, 0.65);
+}
+
+#panel .hk-topbar-sep {
+  width: 1px;
+  margin: 5px 4px;
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+#panel .hk-topbar-grid-btn {
+  padding: 2px 5px;
+  margin: 2px 0 2px 2px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  color: rgba(245, 245, 247, 0.82);
+  transition-duration: 140ms;
+}
+
+#panel .hk-topbar-grid-btn:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.hk-topbar-tooltip {
+  background-color: rgba(18, 22, 32, 0.90);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  color: #F5F5F7;
+  font-size: 0.86em;
+  font-weight: 500;
+  padding: 4px 9px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34);
+}
+
 /* Screen recording / sharing preserve clear accessibility colors */
 #panel .panel-button.screen-recording-indicator {
   background-color: rgba(220, 38, 38, 0.88);

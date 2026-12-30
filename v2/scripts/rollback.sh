@@ -146,6 +146,15 @@ if [[ "${MODE}" == "scoped" ]]; then
     fi
   done
 
+  # 3b. Restore ubuntu-dock if hk-topbar-apps@local was active
+  if [[ -f "${HK_STATE}/layout" ]] && [[ "$(cat "${HK_STATE}/layout")" == "topbar" ]]; then
+    if [[ "${DRY_RUN}" -eq 1 ]]; then
+      echo "[DRY-RUN] Restore ubuntu-dock@ubuntu.com & disable hk-topbar-apps@local"
+    elif [[ -x "${HOME}/.local/bin/hk-layout" ]]; then
+      "${HOME}/.local/bin/hk-layout" dock 2>/dev/null || true
+    fi
+  fi
+
   # 4. Revert every file recorded in install-manifest.tsv (reverse order)
   if [[ -f "${MANIFEST}" ]]; then
     echo "--- Reverting installed files from manifest ---"
@@ -162,7 +171,7 @@ if [[ "${MODE}" == "scoped" ]]; then
           # Clean empty parent directories created under known v2 roots only
           parent="$(dirname "${dst}")"
           case "${parent}" in
-            */hellskitchen-v2*|*/HellsKitchen-Glass-*|*/HellsKitchen-Icons-*) rmdir -p --ignore-fail-on-non-empty "${parent}" 2>/dev/null || true ;;
+            */hellskitchen-v2*|*/HellsKitchen-Glass-*|*/HellsKitchen-Icons-*|*/hk-topbar-apps@local*) rmdir -p --ignore-fail-on-non-empty "${parent}" 2>/dev/null || true ;;
           esac
           echo "[OK] Removed: ${dst}"
         fi
@@ -181,7 +190,7 @@ if [[ "${MODE}" == "scoped" ]]; then
   fi
 
   if [[ "${DRY_RUN}" -eq 0 ]]; then
-    rm -f "${HK_STATE}/current-mode" "${HK_STATE}/current-theme" "${HK_STATE}/install.env"
+    rm -f "${HK_STATE}/current-mode" "${HK_STATE}/current-theme" "${HK_STATE}/layout" "${HK_STATE}/install.env"
     echo "[DONE] Scoped rollback complete. Unrelated user files preserved."
   fi
   exit 0
