@@ -239,12 +239,16 @@ Verified directly from live `dconf`:
 git clone https://github.com/mahdi-014/HellsKitchen-OS.git ~/Ubuntu-Setup
 cd ~/Ubuntu-Setup
 
-# 2. Install base icon & cursor theme inherited by HellsKitchen-Icons-{Dark,Light}
+# 2. Install base icon theme (inherited by HellsKitchen-Icons-{Dark,Light}) & Windows-style cursor theme
 git clone --depth 1 https://github.com/vinceliuice/WhiteSur-icon-theme.git /tmp/ws-icons
 /tmp/ws-icons/install.sh -d ~/.local/share/icons -a -t default
-git clone --depth 1 https://github.com/vinceliuice/WhiteSur-cursors.git /tmp/ws-cursors
-mkdir -p ~/.local/share/icons/WhiteSur-cursors && cp -a /tmp/ws-cursors/dist/. ~/.local/share/icons/WhiteSur-cursors/
-rm -rf /tmp/ws-icons /tmp/ws-cursors
+git clone --depth 1 https://github.com/yeyushengfan258/We10XOS-cursors.git /tmp/we10x-cursors
+mkdir -p ~/.local/share/icons/We10XOS-cursors && cp -a /tmp/we10x-cursors/dist/. ~/.local/share/icons/We10XOS-cursors/
+ln -sfn size_hor ~/.local/share/icons/We10XOS-cursors/cursors/ew-resize
+ln -sfn size_ver ~/.local/share/icons/We10XOS-cursors/cursors/ns-resize
+mkdir -p ~/.icons/default && printf '[Icon Theme]\nName=Default\nInherits=We10XOS-cursors\n' > ~/.icons/default/index.theme
+gsettings set org.gnome.desktop.interface cursor-theme 'We10XOS-cursors'
+rm -rf /tmp/ws-icons /tmp/we10x-cursors
 
 # 3. Install core official Ubuntu dependency (GNOME Shell 50 User Themes)
 sudo apt update && sudo apt install gnome-shell-extension-user-theme
@@ -289,7 +293,7 @@ sudo apt update && sudo apt install gnome-shell-extension-user-theme
 
 GDM3 uses **Option 1** — official Ubuntu 26.04 dconf defaults compiled via `/usr/share/gdm/generate-config`, with **zero edits** to `gdm.css`, `gdm-theme.gresource`, or `/etc/gdm3/greeter.dconf-defaults`.
 
-- **Applied settings:** `prefer-dark`, Soft Blue accent, `Inter 11` / `JetBrains Mono 11`, `WhiteSur-cursors` (`24px`, copied world-readably to `/usr/share/icons/WhiteSur-cursors` with `.hellskitchen-v2-installed` marker), `Papirus-Dark` (or `WhiteSur-dark` if installed system-wide), `12h` clock with weekday & battery %, and Obsidian 4K wallpaper path copied to `/usr/share/backgrounds/hellskitchen/`.
+- **Applied settings:** `prefer-dark`, Soft Blue accent, `Inter 11` / `JetBrains Mono 11`, `We10XOS-cursors` (`24px`, Windows-style white arrow, blue loading ring & crisp I-beam; fallback `WhiteSur-cursors`), `Papirus-Dark` (or `WhiteSur-dark` if installed system-wide), `12h` clock with weekday & battery %, and Obsidian 4K wallpaper path copied to `/usr/share/backgrounds/hellskitchen/`.
 - **Honest limitation:** Stock Ubuntu 26.04 `gdm.css` keeps `#lockDialogGroup { background-color: #222226; }`, so the power-on login box background remains dark grey `#222226` while font, cursor, clock, dark mode, and accent match HellsKitchen. (Replacing that solid color requires unpacking/rebuilding `gdm-theme.gresource`, intentionally avoided for upgrade safety.)
 
 ```bash
@@ -439,7 +443,8 @@ SOFTWARE.
 | **Tiling Shell** (`v18.0`) | Domenico Ferraro | GPL-2.0 | Preserved; only preview-blur flags toggled in `hk-mode` |
 | **Ubuntu Dock** | Canonical / Michele G. | GPL-2.0+ | Preserved; styled via User Theme CSS |
 | **Clipboard History** | M-ghalevand | Open source (EGO) | Preserved untouched |
-| **WhiteSur Icon Theme & Cursors** | vinceliuice | GPL-3.0 | Inherited / reused in-place from `~/.local/share/icons/` |
+| **WhiteSur Icon Theme** | vinceliuice | GPL-3.0 | Inherited / reused in-place from `~/.local/share/icons/` |
+| **We10XOS Cursors** | yeyushengfan258 | GPL-3.0 | Installed in `~/.local/share/icons/We10XOS-cursors/` (`~/.icons/default/`) |
 | **Inter / JetBrains Mono / Noto Bengali** | Rasmus Andersson / JetBrains / Google | SIL OFL 1.1 | System-installed fonts |
 
 ### Original HellsKitchen OS 2.0 Assets

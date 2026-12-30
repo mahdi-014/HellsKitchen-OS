@@ -6,7 +6,7 @@
 # and compiles using /usr/share/gdm/generate-config:
 #   - Dark color scheme & Soft Blue accent
 #   - Inter 11 typography, 12h clock + weekday + battery %
-#   - WhiteSur-cursors (24px) copied world-readably to /usr/share/icons/ (fallback: Bibata-Modern-Ice)
+#   - We10XOS-cursors (24px, Windows-style white arrow/blue ring/I-beam) copied world-readably to /usr/share/icons/ (fallback: WhiteSur-cursors -> Bibata-Modern-Ice)
 #   - Papirus-Dark / WhiteSur-dark system icon theme
 #   - Obsidian Glass 4K wallpaper copied world-readably to /usr/share/backgrounds/hellskitchen/
 #
@@ -28,10 +28,6 @@ BACKUP_DIR="/var/backups/hellskitchen-gdm"
 
 TARGET_USER="${SUDO_USER:-${USER}}"
 TARGET_HOME="$(getent passwd "${TARGET_USER}" 2>/dev/null | cut -d: -f6 || echo "${HOME}")"
-CURSOR_SRC="${TARGET_HOME}/.local/share/icons/WhiteSur-cursors"
-CURSOR_DST="/usr/share/icons/WhiteSur-cursors"
-CURSOR_MARKER="${CURSOR_DST}/.hellskitchen-v2-installed"
-
 DO_APPLY=0
 for arg in "$@"; do
   case "${arg}" in
@@ -42,15 +38,27 @@ for arg in "$@"; do
   esac
 done
 
-# Pick cursor theme available to gdm user
+# Pick cursor theme available to gdm user (prefer Windows-style We10XOS-cursors)
 CURSOR_THEME="Bibata-Modern-Ice"
+CURSOR_SRC=""
+CURSOR_DST=""
+CURSOR_MARKER=""
 COPY_CURSOR=0
-if [[ -d "${CURSOR_DST}/cursors" ]]; then
-  CURSOR_THEME="WhiteSur-cursors"
-elif [[ -d "${CURSOR_SRC}/cursors" ]]; then
-  CURSOR_THEME="WhiteSur-cursors"
-  COPY_CURSOR=1
-fi
+for cand in We10XOS-cursors WhiteSur-cursors; do
+  if [[ -d "/usr/share/icons/${cand}/cursors" ]]; then
+    CURSOR_THEME="${cand}"
+    CURSOR_DST="/usr/share/icons/${cand}"
+    CURSOR_MARKER="${CURSOR_DST}/.hellskitchen-v2-installed"
+    break
+  elif [[ -d "${TARGET_HOME}/.local/share/icons/${cand}/cursors" ]]; then
+    CURSOR_THEME="${cand}"
+    CURSOR_SRC="${TARGET_HOME}/.local/share/icons/${cand}"
+    CURSOR_DST="/usr/share/icons/${cand}"
+    CURSOR_MARKER="${CURSOR_DST}/.hellskitchen-v2-installed"
+    COPY_CURSOR=1
+    break
+  fi
+done
 
 ICON_THEME="Papirus-Dark"
 [[ -f "/usr/share/icons/WhiteSur-dark/index.theme" ]] && ICON_THEME="WhiteSur-dark"
@@ -133,7 +141,7 @@ if [[ -f "${WP_SRC}" ]]; then
   echo "[OK] Installed wallpaper: ${WP_DST}"
 fi
 
-# 3. World-readable WhiteSur-cursors (if needed)
+# 3. World-readable cursor theme (if needed)
 if [[ "${COPY_CURSOR}" -eq 1 ]]; then
   rm -rf "${CURSOR_DST}"
   cp -a "${CURSOR_SRC}" "${CURSOR_DST}"

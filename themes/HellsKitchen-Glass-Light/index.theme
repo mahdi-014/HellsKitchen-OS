@@ -7,5 +7,5 @@ Encoding=UTF-8
 [X-GNOME-Metatheme]
 GtkTheme=Yaru
 IconTheme=WhiteSur-light
-CursorTheme=WhiteSur-cursors
+CursorTheme=We10XOS-cursors
 ButtonLayout=:minimize,maximize,close

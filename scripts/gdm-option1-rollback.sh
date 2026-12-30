@@ -17,10 +17,12 @@ if [[ -d /usr/share/backgrounds/hellskitchen ]]; then
   echo "[OK] Removed /usr/share/backgrounds/hellskitchen"
 fi
 
-if [[ -f /usr/share/icons/WhiteSur-cursors/.hellskitchen-v2-installed ]]; then
-  rm -rf /usr/share/icons/WhiteSur-cursors
-  echo "[OK] Removed /usr/share/icons/WhiteSur-cursors (installed by gdm-option1-apply.sh)"
-fi
+for cdir in /usr/share/icons/We10XOS-cursors /usr/share/icons/WhiteSur-cursors; do
+  if [[ -f "${cdir}/.hellskitchen-v2-installed" ]]; then
+    rm -rf "${cdir}"
+    echo "[OK] Removed ${cdir} (installed by gdm-option1-apply.sh)"
+  fi
+done
 
 if [[ -x /usr/share/gdm/generate-config ]]; then
   /usr/share/gdm/generate-config
