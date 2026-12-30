@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="im-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4A2E80"/>
+      <stop offset="100%" stop-color="#1C1338"/>
+    </linearGradient>
+    <linearGradient id="im-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="im-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="im-sq">
+      <rect x="8" y="8" width="112" height="112" rx="26"/>
+    </clipPath>
+  </defs>
+  <rect x="8" y="11" width="112" height="112" rx="26" fill="#000000" fill-opacity="0.22"/>
+  <rect x="8" y="9.5" width="112" height="112" rx="26" fill="#000000" fill-opacity="0.12"/>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="url(#im-bg)"/>
+  <path d="M 8 8 H 120 V 56 C 92 64 36 64 8 56 Z" fill="url(#im-sheen)" clip-path="url(#im-sq)"/>
+  <rect x="8.75" y="8.75" width="110.5" height="110.5" rx="25.25" fill="none" stroke="url(#im-rim)" stroke-width="1.5"/>
+  <line x1="36" y1="92" x2="80" y2="48" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  <line x1="70" y1="58" x2="80" y2="48" stroke="#C4B5FD" stroke-width="9" stroke-linecap="round"/>
+  <path d="M 88 30 L 90.5 38 L 98.5 40.5 L 90.5 43 L 88 51 L 85.5 43 L 77.5 40.5 L 85.5 38 Z" fill="#FDE68A"/>
+  <path d="M 52 30 L 53.5 35 L 58.5 36.5 L 53.5 38 L 52 43 L 50.5 38 L 45.5 36.5 L 50.5 35 Z" fill="#E0E7FF"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="agi-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#223C70"/>
+      <stop offset="100%" stop-color="#0E1B36"/>
+    </linearGradient>
+    <linearGradient id="agi-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="agi-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="agi-sq">
+      <rect x="8" y="8" width="112" height="112" rx="26"/>
+    </clipPath>
+  </defs>
+  <rect x="8" y="11" width="112" height="112" rx="26" fill="#000000" fill-opacity="0.22"/>
+  <rect x="8" y="9.5" width="112" height="112" rx="26" fill="#000000" fill-opacity="0.12"/>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="url(#agi-bg)"/>
+  <path d="M 8 8 H 120 V 56 C 92 64 36 64 8 56 Z" fill="url(#agi-sheen)" clip-path="url(#agi-sq)"/>
+  <rect x="8.75" y="8.75" width="110.5" height="110.5" rx="25.25" fill="none" stroke="url(#agi-rim)" stroke-width="1.5"/>
+  <path d="M 41 47 L 25 64 L 41 81" fill="none" stroke="#BDE0FF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 87 47 L 103 64 L 87 81" fill="none" stroke="#BDE0FF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 64 36 L 82.5 90 H 72.5 L 68.2 76 H 59.8 L 55.5 90 H 45.5 Z M 64 51 L 60.5 67 H 67.5 Z" fill="#FFFFFF"/>
+</svg>

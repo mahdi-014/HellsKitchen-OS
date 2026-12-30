@@ -496,7 +496,9 @@ stage {
 /* -------------------------------------------------------------------------- */
 .overview-tile,
 .grid-search-result {
-  border-radius: 16px;
+  padding: 10px 8px;
+  border-radius: 20px;
+  border: 1px solid transparent;
   transition-duration: 140ms;
 }
 
@@ -505,24 +507,64 @@ stage {
 .grid-search-result:hover,
 .grid-search-result:focus {
   background-color: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
 .overview-tile:selected,
 .grid-search-result:selected {
   background-color: rgba(100, 168, 255, 0.22);
+  border-color: rgba(100, 168, 255, 0.34);
+}
+
+.app-folder {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 22px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+}
+
+.app-folder:hover,
+.app-folder:focus {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(100, 168, 255, 0.34);
 }
 
 .app-folder-dialog {
-  background-color: rgba(22, 26, 36, 0.86);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-top: 1px solid rgba(255, 255, 255, 0.26);
+  background-color: rgba(20, 25, 36, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 28px;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.52);
+  padding: 18px;
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.52);
+}
+
+.app-folder-dialog .folder-name-container .folder-name-entry {
+  background-color: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  color: #F5F5F7;
+  padding: 6px 14px;
+}
+
+.workspace-background {
+  border-radius: 24px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.36);
 }
 
 .workspace-thumbnail-indicator {
   border: 2px solid #64A8FF;
-  border-radius: 8px;
+  border-radius: 10px;
+}
+
+.page-navigation-arrow {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+
+.page-navigation-arrow:hover {
+  background-color: rgba(100, 168, 255, 0.24);
 }
 
 /* -------------------------------------------------------------------------- */

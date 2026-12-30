@@ -73,9 +73,52 @@ for f in \
   "${BIN_DIR}/hk-mode" \
   "${BIN_DIR}/hk-theme" \
   "${XDG_DATA_HOME}/themes/HellsKitchen-Glass-Dark/gnome-shell/gnome-shell.css" \
-  "${XDG_DATA_HOME}/themes/HellsKitchen-Glass-Light/gnome-shell/gnome-shell.css"; do
+  "${XDG_DATA_HOME}/themes/HellsKitchen-Glass-Light/gnome-shell/gnome-shell.css" \
+  "${XDG_DATA_HOME}/icons/HellsKitchen-Icons-Dark/index.theme" \
+  "${XDG_DATA_HOME}/icons/HellsKitchen-Icons-Light/index.theme"; do
   [[ -e "${f}" ]] && ok "v2 installed: ${f}" || warn "v2 not yet installed: ${f}"
 done
+
+# 6b. Icon resolution check (zero missing icons across visible launchers)
+if command -v python3 >/dev/null 2>&1 && [[ -e "${XDG_DATA_HOME}/icons/HellsKitchen-Icons-Dark/index.theme" ]]; then
+  MISSING_ICONS="$(python3 - <<'PY' 2>/dev/null || echo "?"
+import configparser, os
+from pathlib import Path
+import gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk
+home = Path.home()
+seen = {}
+for d in (home / ".local/share/applications", Path("/var/lib/snapd/desktop/applications"), Path("/usr/share/applications")):
+    if not d.is_dir(): continue
+    for f in sorted(d.glob("*.desktop")):
+        if f.name in seen: continue
+        cp = configparser.ConfigParser(interpolation=None, strict=False)
+        try: cp.read(f, encoding="utf-8")
+        except Exception: continue
+        if not cp.has_section("Desktop Entry"): continue
+        s = cp["Desktop Entry"]
+        if s.get("Type") != "Application" or s.get("Hidden","").lower()=="true" or s.get("NoDisplay","").lower()=="true":
+            continue
+        seen[f.name] = (s.get("Name",""), s.get("Icon",""))
+it = Gtk.IconTheme.get_default()
+missing = []
+for fn, (nm, ic) in seen.items():
+    if not ic:
+        missing.append(f"{nm}(empty)")
+    elif os.path.isabs(ic):
+        if not Path(ic).exists(): missing.append(f"{nm}(broken-path)")
+    elif not it.lookup_icon(ic, 64, Gtk.IconLookupFlags.FORCE_SIZE):
+        missing.append(f"{nm}({ic})")
+print(",".join(missing) if missing else "NONE")
+PY
+)"
+  if [[ "${MISSING_ICONS}" == "NONE" ]]; then
+    ok "All visible application icons resolve cleanly (0 missing)"
+  else
+    warn "Unresolved icons: ${MISSING_ICONS}"
+  fi
+fi
 
 USER_THEME_UUID="user-theme@gnome-shell-extensions.gcampax.github.com"
 GS_ENABLED_LIST="$(gsettings get org.gnome.shell enabled-extensions 2>/dev/null || echo '[]')"

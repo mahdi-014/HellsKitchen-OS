@@ -10,7 +10,7 @@
 # Options:
 #   --dry-run             Preview all actions without changing anything (DEFAULT)
 #   --apply               Apply changes to the active user environment
-#   --component <name>    all | tokens | themes | gtk | wallpapers | bin | launchers | mode
+#   --component <name>    all | tokens | themes | icons | desktop | gtk | wallpapers | bin | launchers | mode
 #   --mode <name>         Initial hk-mode profile: balanced (default) | premium | performance
 #   --theme <name>        Initial hk-theme: dark (default) | light
 #   --no-lockscreen       Keep lockscreen blur disabled
@@ -76,7 +76,7 @@ if [[ "${EUID}" -eq 0 ]]; then
 fi
 
 case "${COMPONENT}" in
-  all|tokens|themes|gtk|wallpapers|bin|launchers|mode) ;;
+  all|tokens|themes|icons|desktop|gtk|wallpapers|bin|launchers|mode) ;;
   *) echo "ERROR: Invalid --component '${COMPONENT}'" >&2; exit 1 ;;
 esac
 
@@ -241,6 +241,51 @@ if should_run themes; then
     record_and_copy "${V2_ROOT}/themes/${t}/index.theme" "${THEMES_DIR}/${t}/index.theme" 0644
     record_and_copy "${V2_ROOT}/themes/${t}/gnome-shell/gnome-shell.css" "${THEMES_DIR}/${t}/gnome-shell/gnome-shell.css" 0644
   done
+fi
+
+# 2b. Unified HellsKitchen Icon System (Dark + Light, inherits WhiteSur)
+if should_run icons; then
+  echo "--- Component: icons ---"
+  ICONS_ROOT="${XDG_DATA_HOME}/icons"
+  for itheme in HellsKitchen-Icons-Dark HellsKitchen-Icons-Light; do
+    src_theme="${V2_ROOT}/icons/${itheme}"
+    [[ -d "${src_theme}" ]] || continue
+    record_and_copy "${src_theme}/index.theme" "${ICONS_ROOT}/${itheme}/index.theme" 0644
+    for svg in "${src_theme}/apps/scalable/"*.svg; do
+      [[ -e "${svg}" || -L "${svg}" ]] || continue
+      bn="$(basename "${svg}")"
+      if [[ -L "${svg}" ]]; then
+        if [[ "${DO_APPLY}" -eq 0 ]]; then
+          echo "[DRY-RUN] SYMLINK: ${ICONS_ROOT}/${itheme}/apps/scalable/${bn} -> $(readlink "${svg}")"
+        else
+          mkdir -p "${ICONS_ROOT}/${itheme}/apps/scalable"
+          if ! grep -qF $'\t'"${ICONS_ROOT}/${itheme}/apps/scalable/${bn}"$'\t' "${MANIFEST}" 2>/dev/null; then
+            printf 'CREATED\t%s\t-\n' "${ICONS_ROOT}/${itheme}/apps/scalable/${bn}" >> "${MANIFEST}"
+          fi
+          ln -sfn "$(readlink "${svg}")" "${ICONS_ROOT}/${itheme}/apps/scalable/${bn}"
+        fi
+      else
+        record_and_copy "${svg}" "${ICONS_ROOT}/${itheme}/apps/scalable/${bn}" 0644
+      fi
+    done
+    if [[ "${DO_APPLY}" -eq 1 ]] && command -v gtk-update-icon-cache >/dev/null 2>&1; then
+      gtk-update-icon-cache -f -t "${ICONS_ROOT}/${itheme}" >/dev/null 2>&1 || true
+      echo "[OK] Icon cache refreshed: ${itheme}"
+    fi
+  done
+fi
+
+# 2c. Non-destructive user-level .desktop overrides (fixes Snap abs-paths, missing icons & truncated names)
+if should_run desktop; then
+  echo "--- Component: desktop ---"
+  if [[ -f "${SCRIPT_DIR}/patch-desktop-entries.py" ]]; then
+    if [[ "${DO_APPLY}" -eq 1 ]]; then
+      python3 "${SCRIPT_DIR}/patch-desktop-entries.py" --apply --manifest "${MANIFEST}" --backup-dir "${FILE_BACKUP_DIR}"
+      command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "${APPS_DIR}" >/dev/null 2>&1 || true
+    else
+      python3 "${SCRIPT_DIR}/patch-desktop-entries.py" --dry-run
+    fi
+  fi
 fi
 
 # 3. GTK3 & GTK4 minimal solid-interior stylesheets

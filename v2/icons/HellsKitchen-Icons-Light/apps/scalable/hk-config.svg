@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="cf-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2F6FC"/>
+      <stop offset="100%" stop-color="#CFDCF2"/>
+    </linearGradient>
+    <linearGradient id="cf-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="cf-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cf-sq">
+      <rect x="8" y="8" width="112" height="112" rx="26"/>
+    </clipPath>
+  </defs>
+  <rect x="8" y="11" width="112" height="112" rx="26" fill="#000000" fill-opacity="0.14"/>
+  <rect x="8" y="9.5" width="112" height="112" rx="26" fill="#000000" fill-opacity="0.08"/>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="url(#cf-bg)"/>
+  <path d="M 8 8 H 120 V 56 C 92 64 36 64 8 56 Z" fill="url(#cf-sheen)" clip-path="url(#cf-sq)"/>
+  <rect x="8.75" y="8.75" width="110.5" height="110.5" rx="25.25" fill="none" stroke="url(#cf-rim)" stroke-width="1.5"/>
+  <polygon points="64,30 93,47 93,81 64,98 35,81 35,47" fill="#64A8FF" fill-opacity="0.18" stroke="#64A8FF" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="64" cy="64" r="13" fill="none" stroke="#1E293B" stroke-width="5"/>
+</svg>

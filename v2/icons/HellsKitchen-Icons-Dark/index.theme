@@ -1,0 +1,13 @@
+[Icon Theme]
+Name=HellsKitchen Icons Dark
+Comment=HellsKitchen OS 2.0 Unified Liquid Glass Icon System (Dark)
+Inherits=WhiteSur-dark,Papirus-Dark,hicolor
+Example=folder
+Directories=apps/scalable
+
+[apps/scalable]
+Context=Applications
+Size=128
+MinSize=16
+MaxSize=512
+Type=Scalable

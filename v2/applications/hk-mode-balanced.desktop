@@ -1,9 +1,10 @@
 [Desktop Entry]
 Type=Application
-Name=HellsKitchen: Balanced Mode
-Comment=Static glass blur on panel, dock and popups (recommended daily mode)
+Name=HK Balanced
+GenericName=Visual Mode
+Comment=Static glass blur on panel, dock, overview and popups (recommended)
 Exec=hk-mode balanced
-Icon=preferences-desktop-effects
+Icon=hk-mode-balanced
 Terminal=false
 Categories=Settings;DesktopSettings;
 Keywords=glass;balanced;mode;hellskitchen;

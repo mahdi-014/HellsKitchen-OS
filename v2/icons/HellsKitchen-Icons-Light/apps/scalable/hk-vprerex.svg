@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="vx-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0C4A6E"/>
+    </linearGradient>
+    <linearGradient id="vx-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.44"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="vx-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="vx-sq">
+      <rect x="8" y="8" width="112" height="112" rx="26"/>
+    </clipPath>
+  </defs>
+  <rect x="8" y="11" width="112" height="112" rx="26" fill="#000000" fill-opacity="0.14"/>
+  <rect x="8" y="9.5" width="112" height="112" rx="26" fill="#000000" fill-opacity="0.08"/>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="url(#vx-bg)"/>
+  <path d="M 8 8 H 120 V 56 C 92 64 36 64 8 56 Z" fill="url(#vx-sheen)" clip-path="url(#vx-sq)"/>
+  <rect x="8.75" y="8.75" width="110.5" height="110.5" rx="25.25" fill="none" stroke="url(#vx-rim)" stroke-width="1.5"/>
+  <rect x="29" y="34" width="70" height="60" rx="12" fill="#FFFFFF" fill-opacity="0.14" stroke="#E0F2FE" stroke-width="3.5"/>
+  <line x1="46" y1="53" x2="64" y2="75" stroke="#7DD3FC" stroke-width="4" stroke-linecap="round"/>
+  <line x1="82" y1="53" x2="64" y2="75" stroke="#7DD3FC" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="46" cy="53" r="7" fill="#FFFFFF"/>
+  <circle cx="82" cy="53" r="7" fill="#FFFFFF"/>
+  <circle cx="64" cy="75" r="8" fill="#38BDF8"/>
+</svg>

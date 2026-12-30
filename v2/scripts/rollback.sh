@@ -162,7 +162,7 @@ if [[ "${MODE}" == "scoped" ]]; then
           # Clean empty parent directories created under known v2 roots only
           parent="$(dirname "${dst}")"
           case "${parent}" in
-            */hellskitchen-v2*|*/HellsKitchen-Glass-*) rmdir -p --ignore-fail-on-non-empty "${parent}" 2>/dev/null || true ;;
+            */hellskitchen-v2*|*/HellsKitchen-Glass-*|*/HellsKitchen-Icons-*) rmdir -p --ignore-fail-on-non-empty "${parent}" 2>/dev/null || true ;;
           esac
           echo "[OK] Removed: ${dst}"
         fi

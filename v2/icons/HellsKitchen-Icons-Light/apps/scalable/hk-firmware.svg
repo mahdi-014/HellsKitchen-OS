@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="fw-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5680B8"/>
+      <stop offset="100%" stop-color="#2F4E7C"/>
+    </linearGradient>
+    <linearGradient id="fw-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.42"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="fw-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="fw-sq">
+      <rect x="8" y="8" width="112" height="112" rx="26"/>
+    </clipPath>
+  </defs>
+  <rect x="8" y="11" width="112" height="112" rx="26" fill="#000000" fill-opacity="0.14"/>
+  <rect x="8" y="9.5" width="112" height="112" rx="26" fill="#000000" fill-opacity="0.08"/>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="url(#fw-bg)"/>
+  <path d="M 8 8 H 120 V 56 C 92 64 36 64 8 56 Z" fill="url(#fw-sheen)" clip-path="url(#fw-sq)"/>
+  <rect x="8.75" y="8.75" width="110.5" height="110.5" rx="25.25" fill="none" stroke="url(#fw-rim)" stroke-width="1.5"/>
+  <rect x="40" y="40" width="48" height="48" rx="11" fill="#FFFFFF" fill-opacity="0.14" stroke="#E6F0FF" stroke-width="4"/>
+  <g stroke="#9ECAFF" stroke-width="4" stroke-linecap="round">
+    <line x1="52" y1="29" x2="52" y2="39"/><line x1="64" y1="29" x2="64" y2="39"/><line x1="76" y1="29" x2="76" y2="39"/>
+    <line x1="52" y1="89" x2="52" y2="99"/><line x1="64" y1="89" x2="64" y2="99"/><line x1="76" y1="89" x2="76" y2="99"/>
+    <line x1="29" y1="52" x2="39" y2="52"/><line x1="29" y1="64" x2="39" y2="64"/><line x1="29" y1="76" x2="39" y2="76"/>
+    <line x1="89" y1="52" x2="99" y2="52"/><line x1="89" y1="64" x2="99" y2="64"/><line x1="89" y1="76" x2="99" y2="76"/>
+  </g>
+  <path d="M 64 75 V 53 M 54 62 L 64 52 L 74 62" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

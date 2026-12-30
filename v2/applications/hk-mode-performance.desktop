@@ -1,9 +1,10 @@
 [Desktop Entry]
 Type=Application
-Name=HellsKitchen: Performance Mode
+Name=HK Performance
+GenericName=Visual Mode
 Comment=Minimal blur and animations for gaming and heavy workloads
 Exec=hk-mode performance
-Icon=applications-games
+Icon=hk-mode-performance
 Terminal=false
 Categories=Settings;DesktopSettings;
 Keywords=gaming;performance;fps;mode;hellskitchen;

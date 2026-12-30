@@ -98,8 +98,8 @@ apply_theme() {
     color_scheme="prefer-light"
     gtk_theme="Yaru"
     shell_theme="${THEME_LIGHT}"
-    icon_pref="WhiteSur-light"
-    icon_fallback="WhiteSur-dark"
+    icon_pref="HellsKitchen-Icons-Light"
+    icon_fallback="WhiteSur-light"
     wp_file="${WP_DIR}/hellskitchen-frosted-pearl-4k.png"
     bms_style=0
     bms_panel_style=1
@@ -108,8 +108,8 @@ apply_theme() {
     color_scheme="prefer-dark"
     gtk_theme="Yaru-dark"
     shell_theme="${THEME_DARK}"
-    icon_pref="WhiteSur-dark"
-    icon_fallback="Papirus-Dark"
+    icon_pref="HellsKitchen-Icons-Dark"
+    icon_fallback="WhiteSur-dark"
     wp_file="${WP_DIR}/hellskitchen-obsidian-glass-4k.png"
     bms_style=1
     bms_panel_style=2

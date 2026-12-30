@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="wa-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3CE378"/>
+      <stop offset="100%" stop-color="#12A06F"/>
+    </linearGradient>
+    <linearGradient id="wa-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.44"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="wa-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="wa-sq">
+      <rect x="8" y="8" width="112" height="112" rx="26"/>
+    </clipPath>
+  </defs>
+  <rect x="8" y="11" width="112" height="112" rx="26" fill="#000000" fill-opacity="0.22"/>
+  <rect x="8" y="9.5" width="112" height="112" rx="26" fill="#000000" fill-opacity="0.12"/>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="url(#wa-bg)"/>
+  <path d="M 8 8 H 120 V 56 C 92 64 36 64 8 56 Z" fill="url(#wa-sheen)" clip-path="url(#wa-sq)"/>
+  <rect x="8.75" y="8.75" width="110.5" height="110.5" rx="25.25" fill="none" stroke="url(#wa-rim)" stroke-width="1.5"/>
+  <path d="M 64 31 A 32 32 0 0 0 36.2 79.8 L 31 96 L 47.7 91.0 A 32 32 0 1 0 64 31 Z" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M 52 48 C 50 48 48 50 48 53 C 48 63 59 75 72 79 C 75 80 78 78 79 76 L 80 72 L 73 68 L 69 72 C 64 70 59 65 57 60 L 61 56 L 57 48 Z" fill="#FFFFFF"/>
+</svg>

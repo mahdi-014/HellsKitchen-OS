@@ -15,13 +15,14 @@ HellsKitchen OS 2.0 is a **user-level UI upgrade** on top of the existing Ubuntu
 v2/
 ├── design-tokens/    # Single-source tokens (tokens.json, dark.css, light.css)
 ├── themes/           # HellsKitchen-Glass-Dark & HellsKitchen-Glass-Light (GNOME 50 User Themes)
+├── icons/            # HellsKitchen-Icons-Dark & Light (18 original squircle SVGs, inherits WhiteSur)
 ├── gtk/              # Minimal opaque-interior GTK3 & GTK4/Libadwaita layers
 ├── qt/               # Policy note (keeps existing qt5/qt6-gtk-platformtheme)
 ├── wallpapers/       # Original 4K procedural Obsidian & Frosted Pearl PNGs + generator
 ├── profiles/         # premium.conf, balanced.conf (default), performance.conf
 ├── bin/              # Zero-daemon switchers: hk-mode, hk-theme
-├── applications/     # .desktop launchers for Overview/Spotlight search
-└── scripts/          # backup.sh, install.sh, rollback.sh, verify.sh, benchmark.sh, test-isolated.sh
+├── applications/     # Short-label .desktop launchers with custom icons
+└── scripts/          # backup.sh, install.sh, rollback.sh, verify.sh, benchmark.sh, test-isolated.sh, patch-desktop-entries.py
 ```
 
 ---
