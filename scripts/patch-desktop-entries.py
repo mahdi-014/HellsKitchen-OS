@@ -4,7 +4,7 @@ preserving 100% of Exec=, Actions=, MimeType=, StartupWMClass=, Categories=, Key
 
 Only patches Name= (short non-truncating labels) and Icon= (theme-resolved squircles).
 Supports --dry-run (default) and --apply, recording every touched file in manifest.tsv
-for exact rollback via v2/scripts/rollback.sh --scoped.
+for exact rollback via scripts/rollback.sh --scoped.
 """
 from __future__ import annotations
 

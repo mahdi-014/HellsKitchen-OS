@@ -7,13 +7,13 @@
 #   --dry-run                Preview rollback without touching anything
 #
 # TTY Emergency Usage (Ctrl+Alt+F3):
-#   bash ~/Ubuntu-Setup/v2/scripts/rollback.sh --scoped
+#   bash ~/Ubuntu-Setup/scripts/rollback.sh --scoped
 #   # Or emergency reset all user extensions:
 #   dbus-run-session -- gsettings set org.gnome.shell disable-user-extensions true
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
 XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-${HOME}/.config}"
 XDG_DATA_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}"

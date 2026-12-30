@@ -14,13 +14,13 @@
 # so the wallpaper behind the login box requires Option 2 (custom gdm-theme.gresource).
 #
 # Usage:
-#   ./v2/scripts/gdm-option1-apply.sh --dry-run   # default preview (no sudo needed)
-#   sudo ./v2/scripts/gdm-option1-apply.sh --apply
+#   ./scripts/gdm-option1-apply.sh --dry-run   # default preview (no sudo needed)
+#   sudo ./scripts/gdm-option1-apply.sh --apply
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
-WP_SRC="${REPO_ROOT}/v2/wallpapers/hellskitchen-obsidian-glass-4k.png"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+WP_SRC="${REPO_ROOT}/wallpapers/hellskitchen-obsidian-glass-4k.png"
 WP_DST_DIR="/usr/share/backgrounds/hellskitchen"
 WP_DST="${WP_DST_DIR}/hellskitchen-obsidian-glass-4k.png"
 DROPIN="/usr/share/gdm/dconf/95-hellskitchen-gdm"

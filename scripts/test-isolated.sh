@@ -6,7 +6,6 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-V2_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "${TMP}"' EXIT

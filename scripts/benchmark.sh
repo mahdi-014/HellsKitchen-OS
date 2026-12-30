@@ -3,7 +3,7 @@
 # Measures real CPU, GNOME Shell RSS/CPU, RAM (used vs available), thermals, and battery.
 # Never fabricates numbers; prints raw timestamped values for comparison.
 #
-# Usage: ./v2/scripts/benchmark.sh <label> [seconds=15]
+# Usage: ./scripts/benchmark.sh <label> [seconds=15]
 set -euo pipefail
 
 LABEL="${1:-snapshot}"

@@ -5,7 +5,7 @@ Synthesizes two completely original procedural images (zero stock/external asset
   - hellskitchen-obsidian-glass-4k.png      (Obsidian Glass — Dark mode)
   - hellskitchen-frosted-pearl-4k.png (Frosted Pearl — Light mode)
 
-Usage: python3 v2/wallpapers/generate-wallpapers.py [output_dir]
+Usage: python3 wallpapers/generate-wallpapers.py [output_dir]
 """
 from __future__ import annotations
 

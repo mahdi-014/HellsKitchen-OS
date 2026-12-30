@@ -8,6 +8,6 @@
     { "name": "restore-config", "script": "modules/restore-config.sh", "description": "Selective non-destructive restore from a verified portable backup archive (excludes hardware-specific monitors.xml unless explicitly requested)." }
   ],
   "superseded_scripts_do_not_run": [
-    { "script": "scripts/08-desktop-native.sh", "reason": "Legacy Phase 08 script (kept for history; prefer recovery/modules/desktop.sh and v2/scripts/install.sh on fresh installs)." }
+    { "script": "scripts/08-desktop-native.sh", "reason": "Legacy Phase 08 script (kept for history; prefer recovery/modules/desktop.sh and scripts/install.sh on fresh installs)." }
   ]
 }

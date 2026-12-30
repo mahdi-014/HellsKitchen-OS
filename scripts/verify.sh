@@ -5,7 +5,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 XDG_DATA_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}"
 XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-${HOME}/.config}"
 BIN_DIR="${HK_BIN_DIR:-${HOME}/.local/bin}"
@@ -136,7 +136,7 @@ fi
 BMS_SCHEMA_DIR="${XDG_DATA_HOME}/gnome-shell/extensions/blur-my-shell@aunetx/schemas"
 if [[ -f "${BMS_SCHEMA_DIR}/gschemas.compiled" ]]; then
   SCHEMA_ERR=0
-  for p in "${REPO_ROOT}/v2/profiles/"*.conf; do
+  for p in "${REPO_ROOT}/profiles/"*.conf; do
     while IFS= read -r line || [[ -n "${line}" ]]; do
       [[ -z "${line}" || "${line}" == \#* || "${line}" == *=* ]] && continue
       IFS=$'\t' read -r schema key val <<< "${line}"

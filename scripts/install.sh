@@ -5,7 +5,7 @@
 # tilingshell layouts, hk-placement@local, hk-display-switch, Wi-Fi, audio & security.
 #
 # Usage:
-#   ./v2/scripts/install.sh [options]
+#   ./scripts/install.sh [options]
 #
 # Options:
 #   --dry-run             Preview all actions without changing anything (DEFAULT)
@@ -19,7 +19,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-V2_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
 XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-${HOME}/.config}"
 XDG_DATA_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}"
@@ -226,10 +226,10 @@ init_manifest
 # 1. Design tokens & profiles
 if should_run tokens; then
   echo "--- Component: tokens & profiles ---"
-  for f in "${V2_ROOT}/design-tokens/"*; do
+  for f in "${REPO_ROOT}/design-tokens/"*; do
     [[ -f "${f}" ]] && record_and_copy "${f}" "${HK_DATA}/design-tokens/$(basename "${f}")" 0644
   done
-  for f in "${V2_ROOT}/profiles/"*.conf; do
+  for f in "${REPO_ROOT}/profiles/"*.conf; do
     [[ -f "${f}" ]] && record_and_copy "${f}" "${HK_DATA}/profiles/$(basename "${f}")" 0644
   done
 fi
@@ -238,8 +238,8 @@ fi
 if should_run themes; then
   echo "--- Component: themes ---"
   for t in HellsKitchen-Glass-Dark HellsKitchen-Glass-Light; do
-    record_and_copy "${V2_ROOT}/themes/${t}/index.theme" "${THEMES_DIR}/${t}/index.theme" 0644
-    record_and_copy "${V2_ROOT}/themes/${t}/gnome-shell/gnome-shell.css" "${THEMES_DIR}/${t}/gnome-shell/gnome-shell.css" 0644
+    record_and_copy "${REPO_ROOT}/themes/${t}/index.theme" "${THEMES_DIR}/${t}/index.theme" 0644
+    record_and_copy "${REPO_ROOT}/themes/${t}/gnome-shell/gnome-shell.css" "${THEMES_DIR}/${t}/gnome-shell/gnome-shell.css" 0644
   done
 fi
 
@@ -248,7 +248,7 @@ if should_run icons; then
   echo "--- Component: icons ---"
   ICONS_ROOT="${XDG_DATA_HOME}/icons"
   for itheme in HellsKitchen-Icons-Dark HellsKitchen-Icons-Light; do
-    src_theme="${V2_ROOT}/icons/${itheme}"
+    src_theme="${REPO_ROOT}/icons/${itheme}"
     [[ -d "${src_theme}" ]] || continue
     record_and_copy "${src_theme}/index.theme" "${ICONS_ROOT}/${itheme}/index.theme" 0644
     for svg in "${src_theme}/apps/scalable/"*.svg; do
@@ -292,7 +292,7 @@ fi
 if should_run gtk; then
   echo "--- Component: gtk ---"
   for v in gtk-3.0 gtk-4.0; do
-    for css in "${V2_ROOT}/gtk/${v}/"*.css; do
+    for css in "${REPO_ROOT}/gtk/${v}/"*.css; do
       [[ -f "${css}" ]] && record_and_copy "${css}" "${HK_DATA}/gtk/${v}/$(basename "${css}")" 0644
     done
   done
@@ -301,7 +301,7 @@ fi
 # 4. Original 4K Wallpapers
 if should_run wallpapers; then
   echo "--- Component: wallpapers ---"
-  for img in "${V2_ROOT}/wallpapers/"*.png; do
+  for img in "${REPO_ROOT}/wallpapers/"*.png; do
     [[ -f "${img}" ]] && record_and_copy "${img}" "${HK_DATA}/wallpapers/$(basename "${img}")" 0644
   done
 fi
@@ -309,8 +309,8 @@ fi
 # 5. Native zero-daemon utilities (hk-mode, hk-theme)
 if should_run bin; then
   echo "--- Component: bin ---"
-  record_and_copy "${V2_ROOT}/bin/hk-mode" "${BIN_DIR}/hk-mode" 0755
-  record_and_copy "${V2_ROOT}/bin/hk-theme" "${BIN_DIR}/hk-theme" 0755
+  record_and_copy "${REPO_ROOT}/bin/hk-mode" "${BIN_DIR}/hk-mode" 0755
+  record_and_copy "${REPO_ROOT}/bin/hk-theme" "${BIN_DIR}/hk-theme" 0755
 fi
 
 # 6. Desktop launchers (substitute absolute user BIN_DIR so GNOME finds them without custom PATH)
@@ -318,7 +318,7 @@ if should_run launchers; then
   echo "--- Component: launchers ---"
   tmp_launch="$(mktemp -d)"
   trap 'rm -rf "${tmp_launch}"' EXIT
-  for d in "${V2_ROOT}/applications/"*.desktop; do
+  for d in "${REPO_ROOT}/applications/"*.desktop; do
     [[ -f "${d}" ]] || continue
     base="$(basename "${d}")"
     sed -e "s|^Exec=hk-theme|Exec=${BIN_DIR}/hk-theme|" \

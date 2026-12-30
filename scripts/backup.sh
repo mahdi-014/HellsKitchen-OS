@@ -4,11 +4,11 @@
 # monitors, systemd user units, keybindings, dock favorites, wallpaper, and journal baseline.
 # Generates SHA256SUMS for every captured file. Never modifies live settings or requires root.
 #
-# Usage: ./v2/scripts/backup.sh [backup_root]
+# Usage: ./scripts/backup.sh [backup_root]
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 BACKUP_ROOT="${1:-${HELLSKITCHEN_BACKUP_ROOT:-${REPO_ROOT}/backups}}"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 OUT_DIR="${BACKUP_ROOT}/v2-pre-migration-${STAMP}"

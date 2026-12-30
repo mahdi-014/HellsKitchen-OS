@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # HellsKitchen OS 2.0 — Rollback GDM3 Option 1 (TTY-safe!)
 # Removes ONLY files created by gdm-option1-apply.sh and recompiles GDM3 defaults.
-# Usage: sudo ./v2/scripts/gdm-option1-rollback.sh
+# Usage: sudo ./scripts/gdm-option1-rollback.sh
 set -euo pipefail
 
 if [[ "${EUID}" -ne 0 ]]; then

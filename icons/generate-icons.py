@@ -9,7 +9,7 @@ Every custom SVG uses the exact WhiteSur/macOS squircle geometry (scaled 2x to 1
   body: x=8, y=8, width=112, height=112, rx=26 (6.25% margin, 23.2% corner radius)
 with subtle drop shadow, soft specular top highlight, and balanced centered iconography.
 
-Usage: python3 v2/icons/generate-icons.py [output_root]
+Usage: python3 icons/generate-icons.py [output_root]
 """
 from __future__ import annotations
 
