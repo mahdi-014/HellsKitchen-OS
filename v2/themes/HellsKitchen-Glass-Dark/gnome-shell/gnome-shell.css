@@ -155,29 +155,38 @@ stage {
   background-color: rgba(20, 25, 36, 0.62);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-top: 1px solid rgba(255, 255, 255, 0.26);
-  border-radius: 22px;
-  padding: 5px 10px;
+  border-radius: 20px;
+  padding: 3px 6px !important;
   margin-bottom: 6px;
+  spacing: 2px;
   box-shadow: 0 10px 30px 0 rgba(0, 0, 0, 0.42);
 }
 
 #dashtodockContainer.bottom #dash .dash-separator {
   background-color: rgba(255, 255, 255, 0.16);
   width: 1px;
-  margin: 8px 6px 12px 6px;
+  margin: 6px 3px 10px 3px !important;
+}
+
+#dashtodockContainer.bottom #dash .dash-item-container {
+  margin: 0 1px !important;
 }
 
 #dashtodockContainer.bottom #dash .dash-item-container .overview-tile,
 #dashtodockContainer.bottom #dash .dash-item-container .app-well-app,
 #dashtodockContainer.bottom #dash .dash-item-container .show-apps {
+  padding: 6px 1px 10px 1px !important;
+  margin: 0 !important;
+  border: none !important;
+  background-color: transparent !important;
   transition-duration: 140ms;
 }
 
 #dashtodockContainer.bottom #dash .dash-item-container .overview-tile .overview-icon,
 #dashtodockContainer.bottom #dash .dash-item-container .app-well-app .overview-icon,
 #dashtodockContainer.bottom #dash .dash-item-container .show-apps .overview-icon {
-  border-radius: 14px;
-  padding: 5px;
+  border-radius: 12px;
+  padding: 2px !important;
   transition-duration: 140ms;
 }
 
