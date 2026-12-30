@@ -8,13 +8,6 @@
     { "name": "restore-config", "script": "modules/restore-config.sh", "description": "Selective non-destructive restore from a verified portable backup archive (excludes hardware-specific monitors.xml unless explicitly requested)." }
   ],
   "superseded_scripts_do_not_run": [
-    { "script": "scripts/08-desktop-native.sh",        "reason": "Legacy Phase 08 script (kept for history; guarded, prefer recovery/modules/desktop.sh on fresh installs)." },
-    { "script": "scripts/14-antigravity-ide-install.sh","reason": "Extracts into old user-writable ~/.local/opt/antigravity-ide causing Chromium sandbox crash. Use scripts/19-ide-repair.sh." },
-    { "script": "scripts/14-antigravity-ide-fix.sh",   "reason": "Points launcher & shortcut at old ~/.local/opt/antigravity-ide. Use scripts/19-ide-repair.sh." },
-    { "script": "scripts/14-ai-dock.sh",               "reason": "References legacy hellskitchen-gemini.desktop ID instead of dynamic Brave PWA." },
-    { "script": "scripts/14-ai-shortcuts.sh",          "reason": "References legacy hellskitchen-gemini.desktop ID instead of dynamic Brave PWA." },
-    { "script": "scripts/15-shortcuts.sh",             "reason": "References legacy hellskitchen-whatsapp.desktop ID instead of dynamic Brave PWA." },
-    { "script": "scripts/19-window-controls.sh",       "reason": "Re-applies custom traffic-light GTK CSS (removed in Phase 19A.4 — native right-side controls are final)." },
-    { "script": "scripts/13-dev-*.sh",                 "reason": "Deferred (on-demand installation policy — do not auto-run)." }
+    { "script": "scripts/08-desktop-native.sh", "reason": "Legacy Phase 08 script (kept for history; prefer recovery/modules/desktop.sh and v2/scripts/install.sh on fresh installs)." }
   ]
 }

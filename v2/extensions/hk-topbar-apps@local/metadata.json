@@ -1,7 +1,0 @@
-{
-  "uuid": "hk-topbar-apps@local",
-  "name": "HK Top Bar Apps",
-  "description": "Lightweight native GNOME Shell 50 pinned & running apps bar inside the floating Liquid Glass top panel.",
-  "shell-version": ["50"],
-  "version": 1
-}

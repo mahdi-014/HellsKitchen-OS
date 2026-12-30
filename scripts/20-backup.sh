@@ -6,7 +6,7 @@
 #   - Explicit ALLOWLIST ONLY — zero full $HOME, full ~/.config, or unrestricted dconf dumps.
 #   - Excludes SSH/GPG keys, browser profiles, cookies, keyrings, history, .env, tokens, projects.
 #   - Sanitizes Git config; strips auth URLs & credentials.
-#   - Self-contained: bundles recovery/, active 20-*.sh scripts, required docs & START-HERE.md
+#   - Self-contained: bundles recovery/, active 20-*.sh scripts & root README.md
 #     so the extracted archive runs --audit, --dry-run, and --verify standalone!
 #   - Restricted permissions: backup dir 0700, archive & checksum 0600.
 #   - Stores hardware/monitors.xml separately (never auto-restored on other hardware!).
@@ -58,13 +58,13 @@ if [[ "${DO_APPLY}" -eq 0 ]]; then
   echo "  - Nautilus bookmarks, managed custom icons, AI prompts, non-obsolete launchers"
   echo "  - Targeted dconf exports (incl. background, screensaver, shell-favorites, shell-keybindings, gtk-filechooser)"
   echo "  - Brave PWA recovery metadata (inventories/brave-pwas.json — zero profiles/cookies/IDs)"
-  echo "  - Self-contained recovery/ toolkit + active scripts/20-*.sh + docs/ + START-HERE.md"
+  echo "  - Self-contained recovery/ toolkit + active scripts/20-*.sh + README.md"
   echo "  - Hardware-specific hardware/monitors.xml (marked non-portable!)"
   echo "  - Machine-readable inventories (manual APT, full dpkg, snaps, extensions, third-party repos)"
   exit 0
 fi
 
-mkdir -p "${STAGE_DIR}"/{configs,assets/wallpapers,hardware,inventories,dconf,recovery,scripts,docs}
+mkdir -p "${STAGE_DIR}"/{configs,assets/wallpapers,hardware,inventories,dconf,recovery,scripts}
 chmod 700 "${STAGE_DIR}"
 
 copy_if() {
@@ -473,18 +473,12 @@ ls -1 /etc/apt/sources.list.d/ 2>/dev/null > "${STAGE_DIR}/inventories/apt-sourc
   snap list --all 2>/dev/null > "${STAGE_DIR}/inventories/snap-list.txt" || \
   ls -1 /var/lib/snapd/snaps/*.snap 2>/dev/null > "${STAGE_DIR}/inventories/snap-files.txt" || true
 
-# 7. Self-Contained Recovery Toolkit, Approved Helper Scripts & Docs
+# 7. Self-Contained Recovery Toolkit, Approved Helper Scripts & README
 copy_if "${REPO_ROOT}/recovery" "${STAGE_DIR}/recovery"
 for sc in 20-backup.sh 20-backup-verify.sh 20-recovery-audit.sh; do
   copy_if "${REPO_ROOT}/scripts/${sc}" "${STAGE_DIR}/scripts/${sc}"
 done
-for doc in BACKUP_GUIDE.md FRESH_INSTALL_GUIDE.md DISASTER_RECOVERY.md \
-           PRIVATE_DATA_BACKUP.md EXTERNAL_BACKUP_GUIDE.md MAINTENANCE_GUIDE.md \
-           FINAL_CONFIGURATION.md; do
-  copy_if "${REPO_ROOT}/docs/${doc}" "${STAGE_DIR}/docs/${doc}"
-done
 copy_if "${REPO_ROOT}/README.md" "${STAGE_DIR}/README.md"
-copy_if "${REPO_ROOT}/recovery/START-HERE.md" "${STAGE_DIR}/START-HERE.md"
 
 # 8. Manifest with full metadata
 STAGE_DIR="${STAGE_DIR}" STAMP="${STAMP}" WALLPAPER_META="${WALLPAPER_META}" python3 - <<'PY'

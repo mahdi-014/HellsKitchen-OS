@@ -77,7 +77,7 @@ PY
     fi
   fi
 else
-  bad "IDE desktop launcher missing: ${IDE_DESKTOP} (run scripts/14-antigravity-ide-fix.sh)"
+  bad "IDE desktop launcher missing: ${IDE_DESKTOP} (run scripts/19-ide-repair.sh)"
 fi
 
 echo ""

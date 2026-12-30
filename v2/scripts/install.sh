@@ -10,7 +10,7 @@
 # Options:
 #   --dry-run             Preview all actions without changing anything (DEFAULT)
 #   --apply               Apply changes to the active user environment
-#   --component <name>    all | tokens | themes | icons | desktop | gtk | wallpapers | bin | launchers | topbar-apps | mode
+#   --component <name>    all | tokens | themes | icons | desktop | gtk | wallpapers | bin | launchers | mode
 #   --mode <name>         Initial hk-mode profile: balanced (default) | premium | performance
 #   --theme <name>        Initial hk-theme: dark (default) | light
 #   --no-lockscreen       Keep lockscreen blur disabled
@@ -76,7 +76,7 @@ if [[ "${EUID}" -eq 0 ]]; then
 fi
 
 case "${COMPONENT}" in
-  all|tokens|themes|icons|desktop|gtk|wallpapers|bin|launchers|topbar-apps|mode) ;;
+  all|tokens|themes|icons|desktop|gtk|wallpapers|bin|launchers|mode) ;;
   *) echo "ERROR: Invalid --component '${COMPONENT}'" >&2; exit 1 ;;
 esac
 
@@ -306,22 +306,11 @@ if should_run wallpapers; then
   done
 fi
 
-# 5. Native zero-daemon utilities (hk-mode, hk-theme, hk-layout)
+# 5. Native zero-daemon utilities (hk-mode, hk-theme)
 if should_run bin; then
   echo "--- Component: bin ---"
   record_and_copy "${V2_ROOT}/bin/hk-mode" "${BIN_DIR}/hk-mode" 0755
   record_and_copy "${V2_ROOT}/bin/hk-theme" "${BIN_DIR}/hk-theme" 0755
-  record_and_copy "${V2_ROOT}/bin/hk-layout" "${BIN_DIR}/hk-layout" 0755
-fi
-
-# 5b. Native GNOME Shell 50 Top Bar Pinned Apps extension (optional layout via hk-layout)
-if should_run topbar-apps; then
-  echo "--- Component: topbar-apps ---"
-  EXT_SRC="${V2_ROOT}/extensions/hk-topbar-apps@local"
-  EXT_DST="${XDG_DATA_HOME}/gnome-shell/extensions/hk-topbar-apps@local"
-  for f in metadata.json stylesheet.css extension.js; do
-    [[ -f "${EXT_SRC}/${f}" ]] && record_and_copy "${EXT_SRC}/${f}" "${EXT_DST}/${f}" 0644
-  done
 fi
 
 # 6. Desktop launchers (substitute absolute user BIN_DIR so GNOME finds them without custom PATH)

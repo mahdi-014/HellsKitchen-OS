@@ -108,7 +108,7 @@ req_nonempty() {
 }
 
 req_nonempty "manifest.json"                            "Manifest"
-req_nonempty "START-HERE.md"                            "Archive START-HERE.md"
+req_nonempty "README.md"                                "Archive README.md"
 req_nonempty "configs/hellskitchen.zsh"                 "Managed Zsh config"
 req_nonempty "configs/zshrc-managed-block.zsh"          "Portable .zshrc managed block"
 req_nonempty "configs/starship.toml"                    "Starship prompt config"
@@ -259,11 +259,7 @@ for sc in scripts/20-recovery-audit.sh scripts/20-backup-verify.sh scripts/20-ba
   fi
 done
 
-for doc in README.md docs/BACKUP_GUIDE.md docs/FRESH_INSTALL_GUIDE.md docs/DISASTER_RECOVERY.md \
-           docs/PRIVATE_DATA_BACKUP.md docs/EXTERNAL_BACKUP_GUIDE.md docs/MAINTENANCE_GUIDE.md \
-           docs/FINAL_CONFIGURATION.md; do
-  req_nonempty "${doc}" "Doc ${doc}"
-done
+req_nonempty "README.md" "Doc README.md"
 
 echo ""
 echo "--- F. Standalone Audit & Dry-Run Note ---"

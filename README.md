@@ -1,153 +1,447 @@
-# HellsKitchen OS — Ubuntu 26.04.1 LTS Workstation Setup
+# HellsKitchen OS 2.0 — Liquid Glass Edition
 
-> Reproducible, lightweight, macOS-inspired AI & CS developer workstation configuration for **Ubuntu 26.04.1 LTS (Resolute Raccoon)** on **GNOME Shell 50.1 (Wayland)** — built for the **Walton Tamarind EX7 Pro**.
+> Complete, reversible, user-level **Liquid Glass** workstation setup for **Ubuntu 26.04.1 LTS (Resolute Raccoon)** on **GNOME Shell 50.1 (Wayland)** — built for the **Walton Tamarind EX7 Pro**.
 
 ![OS](https://img.shields.io/badge/OS-Ubuntu%2026.04.1%20LTS-E95420)
 ![Desktop](https://img.shields.io/badge/GNOME-50.1%20(Wayland)-4A86CF)
-![Theme](https://img.shields.io/badge/Design-Graphite%20Focus%20%2B%20Blue%20Glass-64A8FF)
+![Design](https://img.shields.io/badge/UI-Liquid%20Glass%20(%2364A8FF)-64A8FF)
+![Mode](https://img.shields.io/badge/Default-Obsidian%20Dark%20%2B%20Balanced-1C1C1E)
 ![Status](https://img.shields.io/badge/Status-Production%20Ready-28C840)
 
 ---
 
-## Overview
+## Table of Contents
 
-This repository documents, scripts, and automates the complete customization of a fresh Ubuntu 26.04.1 LTS workstation with a strict focus on **stability, responsiveness, low overhead, recoverability, and clean minimalism**.
-
-- **Visual Direction:** `HYBRID — GRAPHITE FOCUS + BLUE GLASS` (`#111113` / `#1C1C1E` / `#2C2C2E` / `#64A8FF` accent) with static blur restricted strictly to the floating Dock and top panel.
-- **Native Controls:** Right-side native `:minimize,maximize,close` window buttons (zero fragile GTK CSS overrides).
-- **Icons & Cursors:** `Papirus-Dark` + `Bibata-Modern-Ice` baseline, optional user-level `WhiteSur-dark` + `WhiteSur-cursors` (`24px`, Option A — no GTK/Libadwaita theme override).
-- **Developer Terminal:** `Ptyxis 50.1` + `Zsh 5.9` (`69.1 ms`) + `Starship 1.22.1` + `zoxide`, `fzf`, `ripgrep`, `bat`, `btop` (`Bash` kept as login `$SHELL`).
-- **AI & Web App Workflow:** Brave (default), Google Chrome, ChatGPT Desktop, Antigravity App, Antigravity Standalone IDE (AppArmor `userns` sandbox, no setuid), Obscura, and native Brave `--app-id=` PWAs for WhatsApp, Gemini, YouTube, and Facebook (with latest `#0866FF` circular icon).
-- **Daily Productivity:** ONLYOFFICE, Obsidian (+ vault templates), VLC, LocalSend, Telegram Desktop, GNOME Sushi, Clipboard History (`clipboard-history@manouchehr`), and `ibus-avro` Bangla + English support.
-- **Zero-Clutter LaTeX:** `texlive-full` + `latexmkrc` routing all auxiliary files to `/tmp/latex-aux-...` for **Antigravity IDE (`LaTeX Workshop`)** — project folders keep only `.tex`, `.bib`, and `.pdf` (TeXstudio removed).
-- **Wi-Fi Throughput Tuning:** Intel AC 9462 power-save disabled (`wifi.powersave = 2` + `iwlmvm power_scheme=1`), delivering `433.3 MBit/s` link rate and `84.40 Mbps` down / `60.14 Mbps` up / `13 ms` ping on a ~40 Mbps plan.
-- **Security & Recovery:** UFW active (deny incoming, allow outgoing), AppArmor enforcing, Timeshift RSYNC snapshots, and a self-contained portable backup/recovery toolkit.
-
-> **Privacy:** Personal backups, archives, logs, credentials, tokens, browser data, clipboard caches, and public IPs are strictly excluded via [`.gitignore`](.gitignore). Review hardcoded `/home/mahdi` paths in scripts before reusing on another username or publishing publicly.
+1. [Overview](#1-overview)
+2. [Verified Hardware & System Specs](#2-verified-hardware--system-specs)
+3. [Repository Structure](#3-repository-structure)
+4. [Liquid Glass Visual System](#4-liquid-glass-visual-system)
+5. [Dark/Light Theme & Performance Mode Switchers](#5-darklight-theme--performance-mode-switchers)
+6. [Preserved Extensions, Services & Features](#6-preserved-extensions-services--features)
+7. [Keyboard Shortcuts](#7-keyboard-shortcuts)
+8. [Full Setup & Installation Process](#8-full-setup--installation-process)
+9. [GDM3 Power-On Login Screen (Option 1)](#9-gdm3-power-on-login-screen-option-1)
+10. [Backup, Rollback & TTY Emergency Recovery](#10-backup-rollback--tty-emergency-recovery)
+11. [Security, Optimizations & Deferred Items](#11-security-optimizations--deferred-items)
+12. [Performance Benchmarks (Real Measured Values)](#12-performance-benchmarks-real-measured-values)
+13. [Verification & Automated Tests](#13-verification--automated-tests)
+14. [Known Upstream Quirks](#14-known-upstream-quirks)
+15. [Third-Party Notices & MIT License Attribution](#15-third-party-notices--mit-license-attribution)
 
 ---
 
-## Hardware & System Snapshot
+## 1. Overview
 
-| Component | Spec / State |
+HellsKitchen OS 2.0 is a **UI-first, user-level upgrade** on top of the existing customized Ubuntu GNOME 50.1 Wayland desktop. It keeps the OS, kernel, Mutter Wayland compositor, graphics drivers, network/audio stacks, security policies, custom shortcuts, pinned apps, and gaming setup completely intact — zero distro swap, zero extra background daemons, zero fragile compositor replacements.
+
+- **Two Cohesive Glass Themes:** **Obsidian Glass** (`HellsKitchen-Glass-Dark`, default) and **Frosted Pearl** (`HellsKitchen-Glass-Light`), sharing the `#64A8FF` Soft Blue accent and importing native upstream GNOME Shell 50 stylesheets.
+- **Native Blur My Shell v81 Integration:** Reuses the existing `blur-my-shell@aunetx` extension via valid GSettings pipelines (`pipeline_default`, `pipeline_default_light`, `pipeline_dock`, `pipeline_dock_light`, `pipeline_liquid_glass`).
+- **Unified Squircle Icon System:** `HellsKitchen-Icons-Dark` and `HellsKitchen-Icons-Light` provide 18 custom pure-SVG 1.1 (`128×128`) squircles + 4 symlinks, inheriting `WhiteSur-dark`/`WhiteSur-light` so all **58/58** visible applications resolve cleanly with concise labels (`0` missing, `0` names over 15 characters).
+- **Zero-Daemon Controls:** `hk-theme` and `hk-mode` switch themes and visual blur profiles atomically without permanently running processes.
+- **Safe & Reversible:** Dry-run by default (`--dry-run`), manifest-tracked installs, SHA-256 pre-migration backup, scoped & TTY-safe rollback, Timeshift snapshots, and self-contained portable recovery archive tools.
+- **Full Developer Workstation:** `Ptyxis` + `Zsh` + `Starship`, `git`/`gh`, AI apps & Brave PWAs, Antigravity IDE (AppArmor `userns`, zero setuid), zero-clutter `texlive-full` LaTeX, Bangla `ibus-avro`, Wi-Fi power-save tuning, and UFW hardening.
+
+> **Privacy Note:** `backups/`, `logs/`, credentials, tokens, browser profiles, clipboard caches, and public IPs are excluded by [`.gitignore`](.gitignore). Review `/home/mahdi` references in legacy `scripts/` before reusing on another username; all reusable `v2/` and `recovery/` scripts avoid hardcoded user home paths.
+
+---
+
+## 2. Verified Hardware & System Specs
+
+| Component | Verified Live State |
 | :--- | :--- |
-| **Laptop** | Walton Tamarind EX7 Pro (`i7-10510U`, 4C/8T) |
-| **GPU** | Intel UHD Comet Lake GT2 (`i915`, `iHD` VA-API H.264/HEVC/VP9 decode) |
-| **RAM / Storage** | 16 GB class · 512 GB SATA SSD (`ext4`, `fstrim.timer` active) |
-| **Displays** | Dual `1920×1080 @ 60 Hz` (`HDMI-2` primary + `eDP-1`, user-managed scaling) |
-| **OS / Session** | Ubuntu `26.04.1 LTS` · Kernel `7.0.0-56-generic` · GNOME Shell `50.1` (Wayland) |
-| **Performance** | `0.30%` 120s idle CPU · `22.367s` boot · `0` failed systemd/user units |
-| **Security** | UFW active · AppArmor `242` loaded / `161` enforcing · GDS/MMIO/Secure Boot documented |
+| **Laptop** | Walton Tamarind EX7 Pro |
+| **CPU** | Intel Core `i7-10510U` (4 cores / 8 threads, Comet Lake `06-8e-0c`) |
+| **GPU / Stack** | Intel UHD Comet Lake GT2 (`i915`, Mesa `26.2.4`, Vulkan `1.4.341`, VA-API `iHD 26.1.2`) |
+| **RAM / Swap** | `15,168 MiB` usable RAM · `4,095 MiB` `/swap.img` (`0 MiB` used; no ZRAM) |
+| **Displays** | `HDMI-2` `1920×1080 @ 100.003 Hz` (`scale=1.0`, primary) + `eDP-1` `1920×1080 @ 60.008 Hz` (`scale=1.25`) |
+| **OS / Kernel** | Ubuntu `26.04.1 LTS` (`resolute`) · Kernel `7.0.0-56-generic` |
+| **Desktop / Login** | GNOME Shell `50.1` · Mutter `50.1` (native Wayland) · `gdm3 50.3` |
+| **Memory Tuning** | MGLRU enabled (`0x0007`) · `power-profiles-daemon` (`balanced`, untouched by `hk-mode`) |
+| **Wi-Fi** | Intel Wireless-AC 9462 (`wlp0s20f3`), `wifi.powersave = 2`, `iwlmvm power_scheme = 1` |
+| **Audio** | PipeWire `1.6.2` + WirePlumber `0.5.13` |
+| **Battery** | `73.76%` capacity (`26.699 Wh / 36.195 Wh`), `fstrim.timer` active |
+| **Gaming** | Steam snap (`1.0.0.87`), `gaming-graphics-core26`, `gamemode 1.8.2` |
+| **Security** | UFW active (deny incoming / allow outgoing) · AppArmor enforcing |
 
 ---
 
-## Repository Structure
+## 3. Repository Structure
+
+Every cancelled experiment (such as the abandoned `hk-topbar-apps@local` / `hk-layout` top-bar app dock and Phase 19A traffic-light CSS), superseded script, and duplicate doc has been removed. Only active configurations, utilities, templates, and documentation remain:
 
 ```text
 Ubuntu-Setup/
-├── README.md                  # Project overview & GitHub entry point
-├── .gitignore                 # Excludes backups/, logs/, archives, secrets & build artifacts
-├── MASTER_PLAN.md             # Master roadmap & phase policy
-├── PROJECT_REQUIREMENTS.md    # Authoritative user requirements & constraints
-├── DESIGN_SYSTEM.md           # Graphite Focus + Blue Glass visual specification
-├── DESKTOP_DESIGN.md          # Dock, panel, window & typography design details
-├── APPLICATIONS.md            # Application inventory & packaging policy
-├── OPTIMIZATION.md            # Hardware, graphics, battery & boot notes
-├── SECURITY.md                # Security baseline & findings
-├── DEVELOPMENT.md             # Development stack & on-demand policy
-├── AI_WORKFLOW.md             # AI-assisted developer workflow
-├── SYSTEM_REPORT.md           # Initial read-only system audit (Phase 01)
-├── HARDWARE_REPORT.md         # Detailed hardware & EDID breakdown
-├── TASKS.md                   # Complete phase-by-phase checklist
-├── CHANGELOG.md               # Versioned change history (through 0.27.0)
-├── ROLLBACK.md                # Recovery & rollback overview
+├── README.md                          # Single authoritative guide (this file)
+├── .gitignore                         # Excludes backups/, logs/, secrets & artifacts
 ├── assets/
-│   └── icons/                 # Custom SVG assets (e.g., latest Facebook #0866FF icon)
+│   └── icons/hellskitchen-facebook.svg# Custom #0866FF icon used by 19b-social-webapps.sh
 ├── configs/
-│   ├── ai-workspace/          # 15 reusable AI prompts
-│   ├── git/                   # global gitignore & project gitignore templates
-│   ├── latex/                 # Zero-clutter latexmkrc (redirects aux files to /tmp)
-│   ├── obsidian-vault/        # Obsidian vault Home.md & 10 Markdown templates
-│   ├── ptyxis/                # Graphite color palette for Ptyxis
-│   ├── starship/              # Minimal Starship prompt config
-│   ├── window-controls/       # Historical CSS (removed from live system in Phase 19A.4)
-│   └── zsh/                   # Modular hellskitchen.zsh config
-├── docs/
-│   ├── HELLSKITCHEN_COMPLETE_REPORT.md  # Full bullet-point final report (Phases 01–22)
-│   ├── SCRIPTS_INDEX.md       # Complete index of all phase & utility scripts
-│   └── ...                    # Phase implementation logs & user guides
+│   ├── ai-workspace/Prompts/          # 15 reusable AI engineering & study prompts
+│   ├── git/                           # Global gitignore & project ignore templates
+│   ├── latex/latexmkrc                # Zero-clutter aux redirect to /tmp/latex-aux-...
+│   ├── obsidian-vault/                # Home.md & 10 Obsidian Markdown templates
+│   ├── ptyxis/hellskitchen-graphite.palette
+│   ├── starship/starship.toml         # Minimal Starship prompt
+│   └── zsh/hellskitchen.zsh           # Modular Zsh config (Bash kept as login $SHELL)
 ├── recovery/
-│   ├── setup.sh               # Interactive portable restore runner
-│   ├── modules/               # desktop, terminal, applications, input, restore-config
-│   ├── manifests/             # applications.json, modules.json, exclusions.txt
-│   ├── tests/                 # Isolated sandbox recovery test suite
-│   └── START-HERE.md          # Fresh-install quick start
-├── scripts/                   # Idempotent apply, verify & rollback scripts (08 → 22 + wifi)
-├── templates/                 # Reusable C, C++, CP, JS, TS, Node & Python project templates
-├── wallpapers/                # Optional static dark wallpaper drop-in folder
-├── backups/                   # [GITIGNORED] Local timestamped backups & portable archives
-└── logs/                      # [GITIGNORED] Local diagnostic logs
+│   ├── setup.sh                       # Interactive standalone portable restore runner
+│   ├── manifests/                     # applications.json, modules.json, exclusions.txt
+│   ├── modules/                       # desktop, terminal, applications, input, restore-config
+│   └── tests/test-recovery.sh         # Isolated fake-HOME backup/restore verification
+├── scripts/                           # Active phase apply, audit, verify & rollback scripts
+│   ├── 08–12, 14–19h, 20, 22          # Desktop, terminal, git, AI/daily apps, Bangla, perf,
+│   │                                  # security, IDE repair, PWAs, Nautilus, input, clipboard,
+│   │                                  # portable backup, zero-clutter LaTeX
+│   ├── new-project.sh                 # Scaffolds projects from templates/
+│   └── wifi-diagnose.sh / wifi-optimize.sh
+├── templates/                         # C, C++, CP, JS, TS, Node & Python starter templates
+└── v2/                                # HellsKitchen OS 2.0 — Liquid Glass Edition
+    ├── applications/                  # 4 concise .desktop launchers with custom icons
+    ├── bin/                           # Zero-daemon CLIs: hk-mode, hk-theme
+    ├── design-tokens/                 # tokens.json, dark.css, light.css
+    ├── gtk/                           # Opaque-interior gtk-3.0 & gtk-4.0 stylesheets
+    ├── icons/                         # HellsKitchen-Icons-{Dark,Light} + SVG/preview generators
+    ├── profiles/                      # balanced.conf (default), premium.conf, performance.conf
+    ├── scripts/                       # backup, install, rollback, verify, benchmark,
+    │                                  # test-isolated, patch-desktop-entries, gdm-option1-*
+    ├── themes/                        # HellsKitchen-Glass-{Dark,Light} GNOME Shell 50 themes
+    └── wallpapers/                    # Procedural 4K Obsidian & Frosted Pearl PNGs + generator
 ```
 
----
-
-## Quick Documentation Links
-
-- **Final Full Report:** [docs/HELLSKITCHEN_COMPLETE_REPORT.md](docs/HELLSKITCHEN_COMPLETE_REPORT.md)
-- **Scripts Index (all phases + superseded list):** [docs/SCRIPTS_INDEX.md](docs/SCRIPTS_INDEX.md)
-- **Task Checklist:** [TASKS.md](TASKS.md) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
-- **Fresh Install & Recovery:** [recovery/START-HERE.md](recovery/START-HERE.md) · [docs/BACKUP_GUIDE.md](docs/BACKUP_GUIDE.md) · [docs/FRESH_INSTALL_GUIDE.md](docs/FRESH_INSTALL_GUIDE.md)
-- **Key Guides:** [docs/KEYBOARD_SHORTCUTS.md](docs/KEYBOARD_SHORTCUTS.md) · [docs/TERMINAL_GUIDE.md](docs/TERMINAL_GUIDE.md) · [docs/BANGLA_TYPING_GUIDE.md](docs/BANGLA_TYPING_GUIDE.md) · [docs/PHASE_18B_HARDENING.md](docs/PHASE_18B_HARDENING.md) · [docs/ANTIGRAVITY_IDE_REPAIR.md](docs/ANTIGRAVITY_IDE_REPAIR.md)
+Gitignored local directories (kept on disk, never pushed): `backups/` and `logs/`.
 
 ---
 
-## Common Usage
+## 4. Liquid Glass Visual System
 
-Most scripts default to safe **read-only / dry-run** mode and require explicit `--apply`:
+### Design Tokens
+- **Accent:** Soft Blue `#64A8FF` (hover `#7EB8FF`, active `#4A90F0`).
+- **Dark Theme (`HellsKitchen-Glass-Dark` — Obsidian Glass):** Deep charcoal/graphite surfaces (`#0E1015` canvas, `#1C1C1E` solid app interiors, `#F5F5F7` primary text, hairline translucent specular borders).
+- **Light Theme (`HellsKitchen-Glass-Light` — Frosted Pearl):** Crisp light neutral glass panels with readable dark `#1A1E26` foregrounds and subtle `#2563EB` active highlights.
+- **Typography:** `Inter 11` (UI/docs), `JetBrains Mono 11` (code/terminal), `Noto Sans Bengali` & `Noto Serif Bengali` (Bangla rendering).
+- **Window Controls:** Native right-side `:minimize,maximize,close` (zero fragile GTK traffic-light CSS).
+
+### Desktop Surfaces
+| Surface | Implementation |
+| :--- | :--- |
+| **Top Panel** | Slim floating glass bar (`26px` height, `3px 8px 0 8px` margin, `11px` radius, `14px` status icons). Uses `!important` overrides to beat Ubuntu's `Yaru` `#131313` dark-panel lock in Light Mode, with Blur My Shell `panel.override-background=true` and `corner-radius=11`. |
+| **Bottom Floating Dock** | Preserves `ubuntu-dock@ubuntu.com` with all 12 pinned apps, rounded glass styling, `#64A8FF` running dots, and tight icon spacing (`!important` overrides scoped under `#dashtodockContainer.bottom #dash` prevent App Grid `.overview-tile` padding from bloating dock gaps). |
+| **Quick Settings & Popups** | Rounded glass cards, toggles, sliders, calendar, notification banners, OSDs, and menus with `preserve-shell-theme=true` and readable contrast. |
+| **Overview, Search & App Grid** | Glass cached-wallpaper Overview blur (replacing flat grey), Spotlight-style rounded `.search-entry`, glass `.app-folder` / `.app-folder-dialog` cards, and rounded `.workspace-background`. |
+| **Lock Screen (`Super+L`)** | `.unlock-dialog` glass styling + Blur My Shell `lockscreen` blur enabled in `balanced` and `premium` modes (disabled in `performance` mode or via `rollback.sh --lockscreen-only`). |
+| **GTK3 / GTK4 / Libadwaita** | Minimal managed import files (`~/.config/gtk-{3,4}.0/gtk.css`) protected by `/* hellskitchen-v2-managed */` — refuses to overwrite unmanaged user CSS. Coding, terminal, and app interiors stay solid and opaque. |
+| **Qt Policy** | Keeps system `qt5-gtk-platformtheme` and `qt6-gtk-platformtheme` untouched with zero forced `QT_QPA_PLATFORMTHEME` overrides (`qt5ct`/`qt6ct`/`Kvantum` deferred unless a concrete Qt app defect appears). |
+| **Original 4K Wallpapers** | `v2/wallpapers/hellskitchen-obsidian-glass-4k.png` and `v2/wallpapers/hellskitchen-frosted-pearl-4k.png`, mathematically synthesized by `v2/wallpapers/generate-wallpapers.py`. |
+
+### Unified Icon System & Desktop Overrides
+- **Themes:** `v2/icons/HellsKitchen-Icons-Dark` and `v2/icons/HellsKitchen-Icons-Light` (`index.theme` inherits `WhiteSur-dark`/`WhiteSur-light` → `Papirus-Dark` → `hicolor`).
+- **Custom Pure-SVG 1.1 Squircles (`128×128`, zero `rgba()` for `librsvg`/ImageMagick safety):** 18 original icons (`antigravity-app`, `antigravity-ide`, `chatgpt`, `hellskitchen-facebook`, `hellskitchen-gemini`, `hellskitchen-whatsapp`, `hellskitchen-youtube`, `hk-config`, `hk-firmware`, `hk-imagemagick`, `hk-mode-balanced`, `hk-mode-performance`, `hk-mode-premium`, `hk-prerex`, `hk-security`, `hk-texdoctk`, `hk-theme-toggle`, `hk-vprerex`) + 4 symlinks (`display-im7.q16`, `prerex`, `texdoctk`, `vprerex`).
+- **Non-Destructive `.desktop` Overrides (`v2/scripts/patch-desktop-entries.py`):** Writes user-level overrides under `~/.local/share/applications/` modifying only `Name=` (concise labels ≤15 chars) and `Icon=` (theme-resolved names fixing Snap absolute paths and missing icons), preserving 100% of `Exec=`, `Actions=`, `MimeType=`, `StartupWMClass=`, and `Categories=`.
+- **Verified Resolution:** `58/58` visible apps resolve cleanly in both Dark and Light (`17` HellsKitchen custom, `41` WhiteSur, `0` missing, `0` names >15 chars).
+- **Regenerating icons or preview sheets:** `python3 v2/icons/generate-icons.py` and `python3 v2/icons/render-preview.py`.
+
+---
+
+## 5. Dark/Light Theme & Performance Mode Switchers
+
+Both tools are pure Bash scripts installed to `~/.local/bin/` with **zero background daemons** and desktop launchers in `v2/applications/`:
+
+### `hk-theme`
+```bash
+hk-theme dark      # Obsidian Glass (prefer-dark, HellsKitchen-Glass-Dark, HellsKitchen-Icons-Dark, Obsidian 4K, GTK dark)
+hk-theme light     # Frosted Pearl  (prefer-light, HellsKitchen-Glass-Light, HellsKitchen-Icons-Light, Pearl 4K, GTK light)
+hk-theme toggle    # Atomically switch Dark <-> Light
+hk-theme status    # Show current color-scheme, gtk/icon/shell themes & wallpaper URIs
+```
+
+### `hk-mode`
+```bash
+hk-mode balanced     # DEFAULT: static blur on panel/dock/popups/overview/lockscreen; smooth animations
+hk-mode premium      # Full Liquid Glass (pipeline_liquid_glass refraction/noise, dynamic popup blur)
+hk-mode performance  # Gaming/heavy tasks: disables blur & animations + Tiling Shell preview blur
+hk-mode restore      # Restores pre-mode visual baseline recorded in ~/.local/state/hellskitchen-v2/
+hk-mode status       # Shows live mode, blur flags & untouched power-profile state
+```
+
+| Setting | `balanced` *(default)* | `premium` | `performance` |
+| :--- | :---: | :---: | :---: |
+| `enable-animations` | `true` | `true` | `false` |
+| `tilingshell` preview blur | `true` | `true` | `false` |
+| Panel blur / pipeline | static (`pipeline_default*`) | static (`pipeline_liquid_glass`) | `false` |
+| Dock blur / pipeline | static (`pipeline_dock*`) | static (`pipeline_liquid_glass`) | `false` |
+| Popup blur / `static-blur` | `true` (`static=true`) | `true` (`static=false`) | `false` |
+| Overview / Appfolder blur | `true` | `true` | `false` |
+| Lockscreen blur | `true` | `true` | `false` |
+| App interior blur | `false` | `false` | `false` |
+| `power-profiles-daemon` | **Untouched** | **Untouched** | **Untouched** |
+
+All three profiles declare every overlapping Blur My Shell v81 key explicitly so switching `premium` → `balanced` → `performance` never leaves stale pipeline values behind.
+
+---
+
+## 6. Preserved Extensions, Services & Features
+
+- **Active GNOME Extensions (6):**
+  - `ubuntu-dock@ubuntu.com` (bottom floating Glass Dock, 12 favorites: Files, WhatsApp, Facebook, YouTube, Brave, Firefox, Chrome, ChatGPT, Gemini, Antigravity IDE, Antigravity App, Ptyxis)
+  - `blur-my-shell@aunetx` (v81)
+  - `tilingshell@ferrarodomenico.com` (v18.0 — replaces disabled `tiling-assistant@ubuntu.com`)
+  - `hk-placement@local` (per-app geometry restore via `~/.local/share/hk-desktop-v1/positions.json`)
+  - `clipboard-history@manouchehr` (`Super+V`, max 25 items, cache never backed up)
+  - `user-theme@gnome-shell-extensions.gcampax.github.com` (`50.0-1`, official Ubuntu package)
+- **Disabled Extensions:** `ding@rastersoft.com`, `tiling-assistant@ubuntu.com`
+- **User Service:** `hk-display-switch.service` (`~/.local/share/hk-desktop-v1/watch.py` — automatic AC dual-monitor `100 Hz + 60 Hz` ↔ battery `eDP-1` switching)
+- **Wi-Fi Tuning (`scripts/wifi-optimize.sh`):** Disabled Intel AC 9462 power save (`wifi.powersave = 2` + `iwlmvm power_scheme = 1`), verified `433.3 MBit/s` link rate and `84.40 Mbps` down / `60.14 Mbps` up / `13 ms` ping on a ~40 Mbps line.
+- **Terminal & Git:** `Ptyxis 50.1` (Graphite palette) + `Zsh 5.9` (`69.1 ms`) + `Starship 1.22.1`, `zoxide`, `fzf`, `ripgrep`, `bat`, `btop` (`Bash` kept as login `$SHELL`), `git 2.53.0` + `gh 2.46.0-4`.
+- **AI, Browsers & PWAs:** Brave (default), Google Chrome, Firefox, ChatGPT Desktop, Antigravity App, Antigravity Standalone IDE (`/opt/antigravity-ide`, AppArmor `userns`, `chrome-sandbox` `0755` — no setuid), native Brave `--app-id=` PWAs for WhatsApp, Gemini, YouTube, and Facebook (`assets/icons/hellskitchen-facebook.svg`).
+- **Daily Apps & Language:** ONLYOFFICE, Obsidian (+ `configs/obsidian-vault/`), VLC, LocalSend, Telegram Desktop, GNOME Sushi, `ibus-avro` phonetic Bangla (`Super+Space`), `Noto Sans/Serif Bengali`.
+- **Zero-Clutter LaTeX (`scripts/22-latex-clean-setup.sh`):** `texlive-full` + `configs/latex/latexmkrc` routes all aux files to `/tmp/latex-aux-$uid/$proj_hash` so project folders keep only `.tex`, `.bib`, and `.pdf` (TeXstudio removed; runs in Antigravity IDE).
+- **Gaming:** Steam snap (`1.0.0.87`), `gaming-graphics-core26`, `gamemode 1.8.2`.
+
+---
+
+## 7. Keyboard Shortcuts
+
+Verified directly from live `dconf`:
+
+| Shortcut | Action | Command / Notes |
+| :--- | :--- | :--- |
+| **`Super`** | Overview & Search | Native GNOME Spotlight-style search |
+| **`Super + A`** | Application Grid | Glass folders & unified icons |
+| **`Super + Enter`** | Ptyxis Terminal | Also `Ctrl + Alt + T` |
+| **`Super + E`** | Files (Nautilus) | 10 workspace bookmarks |
+| **`Super + B`** | Default Browser (Brave) | GNOME `www` binding |
+| **`Super + V`** | Clipboard History | `clipboard-history@manouchehr` (`Super+M` kept for notifications) |
+| **`Super + Space`** | Input Language Switch | English ↔ Bangla (`ibus-avro`) |
+| **`Super + L`** | Lock Screen | `.unlock-dialog` glass lock screen |
+| **`Super + H`** | Minimize Window | Native GNOME |
+| **`Alt + F4`** | Close Window | Keeps `Super + Q` free for dock overlay |
+| **`Super + Tab` / `Alt + Tab`** | Switch Apps / Windows | Native GNOME |
+| **`Print`** | Flameshot GUI | `hk-flameshot` (`/usr/bin/flameshot gui`) |
+| **`Super + Shift + A`** | Antigravity App | `/opt/Antigravity/antigravity-app` |
+| **`Super + Shift + I`** | Antigravity IDE | `/opt/antigravity-ide/antigravity-ide` |
+| **`Super + Shift + C`** | ChatGPT Desktop | `/usr/bin/chatgpt` |
+| **`Super + Shift + G`** | Gemini PWA | Brave `--app-id=gdfaincndogidkdcdkhapmbffkckdkhn` |
+| **`Super + Shift + H`** | GitHub | `xdg-open https://github.com` |
+| **`Super + Shift + O`** | Obsidian | `/usr/bin/obsidian` |
+| **`Super + Shift + W`** | WhatsApp PWA | Brave `--app-id=hnpfjngllnobngcgfapefoaidbinmjnm` |
+| **`Super + Shift + T`** | Telegram Desktop | `~/.local/opt/telegram/Telegram` |
+| **`Super + Shift + L`** | LocalSend | `/usr/bin/localsend_app` |
+| **`Super + 1…9`** | Dock Quick Launch | Pinned Ubuntu Dock favorites |
+| **3-Finger Swipe** | Overview / Workspaces | Native Wayland touchpad gestures |
+
+---
+
+## 8. Full Setup & Installation Process
+
+### A. Fresh HellsKitchen OS 2.0 Install (On Ubuntu 26.04.1 LTS / GNOME 50)
 
 ```bash
-# Preview and apply the latest Facebook #0866FF circular icon
-./scripts/19b-social-webapps.sh --dry-run --facebook
-./scripts/19b-social-webapps.sh --apply --facebook
+# 1. Clone repository
+git clone https://github.com/mahdi-014/HellsKitchen-OS.git ~/Ubuntu-Setup
+cd ~/Ubuntu-Setup
 
-# Apply / verify Wi-Fi power-save optimization
-./scripts/wifi-optimize.sh --verify
+# 2. Install base icon & cursor theme inherited by HellsKitchen-Icons-{Dark,Light}
+git clone --depth 1 https://github.com/vinceliuice/WhiteSur-icon-theme.git /tmp/ws-icons
+/tmp/ws-icons/install.sh -d ~/.local/share/icons -a -t default
+git clone --depth 1 https://github.com/vinceliuice/WhiteSur-cursors.git /tmp/ws-cursors
+mkdir -p ~/.local/share/icons/WhiteSur-cursors && cp -a /tmp/ws-cursors/dist/. ~/.local/share/icons/WhiteSur-cursors/
+rm -rf /tmp/ws-icons /tmp/ws-cursors
 
-# Apply / verify zero-clutter LaTeX config (for Antigravity IDE)
-./scripts/22-latex-clean-setup.sh --verify
+# 3. Install core official Ubuntu dependency (GNOME Shell 50 User Themes)
+sudo apt update && sudo apt install gnome-shell-extension-user-theme
 
-# Create & verify a fresh self-contained portable backup
-./scripts/20-backup.sh --apply
-./scripts/20-backup-verify.sh
+# 4. Create verified SHA-256 pre-migration backup
+./v2/scripts/backup.sh
+
+# 5. Preview changes (dry-run is the DEFAULT — modifies zero files)
+./v2/scripts/install.sh --dry-run
+
+# 6. Apply HellsKitchen OS 2.0 (Balanced Mode + Obsidian Glass Dark)
+./v2/scripts/install.sh --apply --mode balanced --theme dark
+#    (Optional flags: --no-lockscreen | --component <tokens|themes|icons|desktop|gtk|wallpapers|bin|launchers|mode> | --status)
+
+# 7. If user-theme was newly installed, log out and back in once to activate it in live GNOME Shell.
+#    Then verify:
+./v2/scripts/verify.sh
 ```
 
-> **Important APT Warning:** Never run `sudo apt autoremove` blindly on this setup — `libflashrom1`, `libftdi1-2`, and `libjcat1` are reverse-dependencies of `fwupd` / `libfwupd3`.
+### B. Useful Existing Workstation Scripts (`scripts/` & `recovery/`)
+
+```bash
+# Portable self-contained workstation backup & verify (0700 dir, 0600 archive + SHA-256)
+./scripts/20-backup.sh --apply
+./scripts/20-backup-verify.sh
+
+# Standalone portable recovery runner (from repo or extracted portable archive)
+./recovery/setup.sh --audit
+./recovery/setup.sh --dry-run
+./recovery/setup.sh --verify
+
+# Optional workstation helpers (default to read-only / dry-run where supported)
+./scripts/wifi-optimize.sh --verify
+./scripts/22-latex-clean-setup.sh --verify
+./scripts/19b-social-webapps.sh --dry-run --facebook
+./scripts/new-project.sh
+```
 
 ---
 
-## Key Milestones
+## 9. GDM3 Power-On Login Screen (Option 1)
 
-- **Phase 08–10:** Desktop transformation (`PASS=35`), visual assets & Blur My Shell (`PASS=27`), keyboard productivity (`PASS=17`)
-- **Phase 11–12:** Ptyxis/Zsh/Starship terminal (`PASS=22`), Git & GitHub CLI (`PASS=44`)
-- **Phase 13:** Deferred — on-demand installation policy
-- **Phase 14–16:** AI apps & Obscura (`PASS=25`), daily apps (`PASS=9`), Bangla `ibus-avro` (`PASS=13`)
-- **Phase 17–18B:** Performance audit/verify (`PASS=14`, `0.30%` idle CPU), UFW hardening (`PASS=6`)
-- **Phase 19A–19H:** Antigravity IDE AppArmor sandbox repair (`PASS=18`), native Brave PWAs (`PASS=10`), Nautilus bookmarks (`PASS=22`), Touchpad (`PASS=10`), Clipboard History
-- **Phase 20–22:** Portable recovery toolkit (isolated test `PASS=13 FAIL=0`), WhiteSur Option A, Wi-Fi fix (`84.40 / 60.14 Mbps`), Zero-clutter LaTeX (`texlive-full` + Antigravity IDE)
+GDM3 uses **Option 1** — official Ubuntu 26.04 dconf defaults compiled via `/usr/share/gdm/generate-config`, with **zero edits** to `gdm.css`, `gdm-theme.gresource`, or `/etc/gdm3/greeter.dconf-defaults`.
 
----
+- **Applied settings:** `prefer-dark`, Soft Blue accent, `Inter 11` / `JetBrains Mono 11`, `WhiteSur-cursors` (`24px`, copied world-readably to `/usr/share/icons/WhiteSur-cursors` with `.hellskitchen-v2-installed` marker), `Papirus-Dark` (or `WhiteSur-dark` if installed system-wide), `12h` clock with weekday & battery %, and Obsidian 4K wallpaper path copied to `/usr/share/backgrounds/hellskitchen/`.
+- **Honest limitation:** Stock Ubuntu 26.04 `gdm.css` keeps `#lockDialogGroup { background-color: #222226; }`, so the power-on login box background remains dark grey `#222226` while font, cursor, clock, dark mode, and accent match HellsKitchen. (Replacing that solid color requires unpacking/rebuilding `gdm-theme.gresource`, intentionally avoided for upgrade safety.)
 
-## HellsKitchen OS 2.0 — Liquid Glass Edition *(Branch: `feat/hellskitchen-os-2.0`)*
+```bash
+# Preview (no sudo)
+./v2/scripts/gdm-option1-apply.sh --dry-run
 
-A modular, user-level **Liquid Glass** upgrade built natively on **Ubuntu 26.04.1 LTS / GNOME Shell 50.1 (Wayland)** using existing `blur-my-shell@aunetx` v81, keeping every existing HellsKitchen feature, shortcut, monitor refresh rate (`100 Hz` + `60 Hz`), and security policy intact.
+# Apply
+sudo ./v2/scripts/gdm-option1-apply.sh --apply
 
-- **Dual Themes:** *Obsidian Glass* (Dark) & *Frosted Pearl* (Light) with original procedural 4K wallpapers (`v2/wallpapers/`), right-side `:minimize,maximize,close`, solid opaque app/coding interiors.
-- **Zero-Daemon Utilities:** `hk-theme [dark|light|toggle|status]` and `hk-mode [premium|balanced|performance|status|restore]` (`balanced` default).
-- **Safe Lifecycle:** Dry-run by default (`./v2/scripts/install.sh --dry-run`), verified SHA-256 backups (`./v2/scripts/backup.sh`), scoped & TTY-safe rollback (`./v2/scripts/rollback.sh --scoped`).
-- **Docs & Attribution:** [docs/HELLSKITCHEN_2_MIGRATION.md](docs/HELLSKITCHEN_2_MIGRATION.md) · [docs/PERFORMANCE_REPORT_2_0.md](docs/PERFORMANCE_REPORT_2_0.md) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) *(visual inspiration from [GleamOS](https://github.com/Spidermonkey1234/gleam-os), MIT License)*.
+# Roll back cleanly to stock Ubuntu 26.04 GDM3 defaults
+sudo ./v2/scripts/gdm-option1-rollback.sh
+```
 
 ---
 
-## License / Usage
+## 10. Backup, Rollback & TTY Emergency Recovery
 
-Personal workstation configuration repository. Review scripts, paths (`/home/mahdi`), and dry-run previews before executing anything on another machine.
+### Existing Local Safety Points (Host)
+- **Pre-migration v2 backup:** `backups/v2-pre-migration-20261230-112129` (`356 files`, SHA-256 verified OK).
+- **Timeshift RSYNC snapshots:** `2026-12-26_22-07-48` (`HellsKitchen-Pre-Customization`), `2026-12-27_03-53-06` (`HellsKitchen-Final-Stable`), `2026-12-30_11-37-26` (`HellsKitchen-Pre-v2`).
+- **GDM3 Option 1 original backup:** `/var/backups/hellskitchen-gdm/greeter.dconf-defaults.orig`.
+
+### Rollback Commands
+```bash
+# Scoped UI rollback (removes ONLY v2-managed files & restores v2 dconf keys)
+bash ~/Ubuntu-Setup/v2/scripts/rollback.sh --scoped --dry-run
+bash ~/Ubuntu-Setup/v2/scripts/rollback.sh --scoped
+
+# Disable lockscreen blur only (instant Super+L fallback)
+bash ~/Ubuntu-Setup/v2/scripts/rollback.sh --lockscreen-only
+
+# Full pre-migration backup recovery (verifies SHA-256 before restoring)
+bash ~/Ubuntu-Setup/v2/scripts/rollback.sh --full
+
+# GDM3 Option 1 rollback
+sudo ~/Ubuntu-Setup/v2/scripts/gdm-option1-rollback.sh
+```
+
+### TTY Emergency Recovery (If GNOME Fails to Load)
+Press **`Ctrl + Alt + F3`**, log in, and run:
+```bash
+bash ~/Ubuntu-Setup/v2/scripts/rollback.sh --scoped
+# Emergency quick reset (temporarily disables all user extensions):
+dbus-run-session -- gsettings set org.gnome.shell disable-user-extensions true
+```
+
+---
+
+## 11. Security, Optimizations & Deferred Items
+
+- **Preserved Hardening:** UFW active (deny incoming, allow outgoing, low logging), AppArmor enforcing, Antigravity IDE sandboxed via AppArmor `userns` (`chrome-sandbox` `0755`, no setuid), `~/.ssh` `0700`, private keys `0600`.
+- **Unresolved Hardware/Firmware Findings (Honest Status):**
+  - Intel **GDS (`CVE-2022-40982`)**: reports `Vulnerable` (`intel-microcode` rev `0x100`) — keep automatic updates on; do not disable SMT blindly.
+  - **MMIO**: reports `SMT vulnerable`.
+  - **Secure Boot**: disabled (Setup Mode) — leave untouched until Live USB recovery media is prepared and BIOS enrollment is checked.
+- **Critical APT Safety Warning:** **Never run `sudo apt autoremove` blindly** — `libflashrom1`, `libftdi1-2`, and `libjcat1` are reverse-dependencies of `fwupd` / `libfwupd3`.
+- **Deferred (Intentionally Not Applied):**
+  - `ZRAM` (`systemd-zram-generator`): `0 MiB` swap used with `~12.2 GiB` available RAM.
+  - `qt5ct` / `qt6ct` / `Kvantum`: existing GTK Qt platform themes already work cleanly.
+  - Live animated wallpapers (`mpv`): skipped to preserve battery & GPU headroom at `100 Hz + 60 Hz`.
+
+---
+
+## 12. Performance Benchmarks (Real Measured Values)
+
+Every figure below is an actual measured reading from this host — no fabricated FPS or RAM gains.
+
+| Scenario | Raw Log | Window | Sys CPU Avg | `gnome-shell` CPU *(1 core)* | `gnome-shell` RSS | RAM Used | RAM Available | `x86_pkg_temp` | Notes |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Historical Dec 28 pure-idle** | *(v1 baseline)* | 120s | `0.30%` | `0.05%` | — | — | `11,570.2 MiB` | `47 → 36°C` | Reference only (no Antigravity/ChatGPT) |
+| **BEFORE (active snapshot)** | — | 10s | `19.98%` | `7.40%` | `294.4 MiB` | `7,711 MiB` | `7,456 MiB` | `60.0°C` | Chrome, Brave, ChatGPT & Antigravity open |
+| **BEFORE (controlled-idle)** | `logs/v2-bench-before-120s.txt` | 120s | `4.51%` | `7.32%` | `297.8 MiB` | `4,454 MiB` | `10,713 MiB` | `40.0°C` | ChatGPT + Antigravity/`agy` open |
+| **AFTER — BALANCED** *(default)* | `logs/v2-bench-modes-compare.txt` | 45s | `7.57%` | `10.49%` | `373.9 MiB` | `2,971 MiB` | `12,196 MiB` | `43.0°C` | Antigravity/`agy` open; ChatGPT closed |
+| **AFTER — PREMIUM** | `logs/v2-bench-modes-compare.txt` | 45s | `4.08%` | `6.56%` | `375.2 MiB` | `2,926 MiB` | `12,241 MiB` | `43.0°C` | Same session; settled lower CPU |
+| **AFTER — PERFORMANCE** | `logs/v2-bench-modes-compare.txt` | 45s | `14.31%`* | `12.56%`* | `376.4 MiB` | `4,450 MiB`* | `10,717 MiB`* | `44.0°C` | \*Confounded: RAM jumped `+1.5 GiB` mid-window from desktop/app activity |
+
+- **RSS spread across modes:** `~2.5 MiB` (`373.9` → `376.4 MiB`).
+- **RSS delta vs pre-migration:** `+~76 MiB` (`297.8` → `373.9 MiB`), driven by `user-theme` CSS + `3840×2160` wallpaper textures, with **`12.2 GiB` available RAM** and **`0 MiB` swap used**.
+- **Standalone pure-idle benchmark** (close Antigravity first for an apples-to-apples run vs Dec 28):
+  ```bash
+  ~/Ubuntu-Setup/v2/scripts/benchmark.sh pure-idle 120 | tee ~/Ubuntu-Setup/logs/v2-bench-pure-idle.txt
+  ```
+
+---
+
+## 13. Verification & Automated Tests
+
+```bash
+# Live system & regression verification (read-only)
+./v2/scripts/verify.sh
+
+# Isolated fake-HOME test suite (install, idempotency, hk-mode, hk-theme, rollback, unmanaged css guard)
+./v2/scripts/test-isolated.sh
+
+# Isolated portable recovery archive & tamper/traversal test suite
+./recovery/tests/test-recovery.sh
+
+# Dry-run check
+./v2/scripts/install.sh --dry-run
+```
+
+---
+
+## 14. Known Upstream Quirks
+
+- **`blur-my-shell@aunetx` (`shared_backgrounds.js:66`, `monitor is undefined`):** Can log a harmless `JS ERROR` during rapid theme/mode switches when `popup.static-blur=true`. Workaround if ever bothersome: set `org.gnome.shell.extensions.blur-my-shell.popup static-blur false` (or use `hk-mode premium` / `performance`).
+- **`ubuntu-dock@ubuntu.com`:** Upstream occasionally logs disposed `FolderIcon` (`is not part of the IconGrid`) or `this.label is null` tooltip traces (pre-existing, harmless to desktop usability).
+
+---
+
+## 15. Third-Party Notices & MIT License Attribution
+
+HellsKitchen OS 2.0 builds natively on **Ubuntu 26.04.1 LTS** and **GNOME Shell 50.1**, taking visual and UX design inspiration from [Spidermonkey1234/gleam-os](https://github.com/Spidermonkey1234/gleam-os) (**design inspiration only** — zero GleamOS binaries, system scripts, `gleamd`, APT pins, GRUB/initramfs hooks, sysctl configs, or bundled photographs are redistributed).
+
+### GleamOS MIT License
+
+```text
+MIT License
+
+Copyright (c) 2026 GleamOS Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### Existing Components Configured (Not Vendored / Not Modified)
+
+| Component | Upstream | License | How Used |
+| :--- | :--- | :--- | :--- |
+| **GNOME Shell 50.1 base theme** | GNOME Project / Red Hat | LGPL-2.1+ | Imported via CSS `@import` at runtime |
+| **Blur my Shell** (`v81`) | aunetx / contributors | GPL-3.0 | Configured via GSettings / dconf pipelines |
+| **Tiling Shell** (`v18.0`) | Domenico Ferraro | GPL-2.0 | Preserved; only preview-blur flags toggled in `hk-mode` |
+| **Ubuntu Dock** | Canonical / Michele G. | GPL-2.0+ | Preserved; styled via User Theme CSS |
+| **Clipboard History** | M-ghalevand | Open source (EGO) | Preserved untouched |
+| **WhiteSur Icon Theme & Cursors** | vinceliuice | GPL-3.0 | Inherited / reused in-place from `~/.local/share/icons/` |
+| **Inter / JetBrains Mono / Noto Bengali** | Rasmus Andersson / JetBrains / Google | SIL OFL 1.1 | System-installed fonts |
+
+### Original HellsKitchen OS 2.0 Assets
+All files under `v2/themes/`, `v2/icons/`, `v2/gtk/`, `v2/wallpapers/`, `v2/design-tokens/`, `v2/profiles/`, `v2/bin/`, `v2/applications/`, `v2/scripts/`, `configs/`, `recovery/`, `scripts/`, `templates/`, and `assets/icons/hellskitchen-facebook.svg` are original workstation configuration files created for HellsKitchen OS.
