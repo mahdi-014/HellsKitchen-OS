@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# HellsKitchen OS 2.0 — Dark & Light Theme Switcher (zero-daemon, atomic, portable)
-# Usage: hk-theme [dark | light | toggle | status]
+# HellsKitchen OS 2.0 — Full-System Dark & Light Theme Switcher (atomic, portable)
+# Keeps GNOME Shell, GTK3, GTK4/Libadwaita, xdg-desktop-portal (browsers/Electron),
+# Qt-GTK, icons, cursors & wallpapers 100% synchronized.
+# Usage: hk-theme [dark | light | toggle | status] [--sync]
 set -euo pipefail
 
 XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-${HOME}/.config}"
@@ -15,8 +17,14 @@ WP_DIR="${HK_DATA}/wallpapers"
 
 THEME_DARK="HellsKitchen-Glass-Dark"
 THEME_LIGHT="HellsKitchen-Glass-Light"
+SYNC_ONLY=0
 
-# Resolve local schema dir for user extensions cleanly
+CMD="${1:-status}"
+if [[ "${2:-}" == "--sync" || "${1:-}" == "--sync" ]]; then
+  SYNC_ONLY=1
+  [[ "${CMD}" == "--sync" ]] && CMD="status"
+fi
+
 gs_ext() {
   local ext_uuid="$1"
   shift
@@ -40,10 +48,16 @@ schema_exists() {
   fi
 }
 
+strip_quotes() {
+  local v="$1"
+  v="${v#\'}"
+  v="${v%\'}"
+  printf '%s' "${v}"
+}
+
 get_current_mode() {
   local cs
-  cs="$(gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null || echo "'prefer-dark'")"
-  cs="${cs#\'}"; cs="${cs%\'}"
+  cs="$(strip_quotes "$(gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null || echo "'prefer-dark'")")"
   if [[ "${cs}" == "prefer-light" || "${cs}" == "default" ]]; then
     echo "light"
   else
@@ -56,6 +70,13 @@ has_icon_theme() {
   [[ -f "${XDG_DATA_HOME}/icons/${name}/index.theme" || \
      -f "${HOME}/.icons/${name}/index.theme" || \
      -f "/usr/share/icons/${name}/index.theme" ]]
+}
+
+has_gtk_theme() {
+  local name="$1"
+  [[ -d "${XDG_DATA_HOME}/themes/${name}" || \
+     -d "${HOME}/.themes/${name}" || \
+     -d "/usr/share/themes/${name}" ]]
 }
 
 has_shell_theme() {
@@ -75,7 +96,6 @@ update_gtk_managed_file() {
   mkdir -p "${gtk_dir}"
 
   if [[ -f "${gtk_css}" ]] && ! grep -qF "${marker}" "${gtk_css}"; then
-    # Refuse to silently clobber an unmanaged user gtk.css
     echo "[SKIP] Unmanaged ${gtk_css} exists (preserving user file)" >&2
     return 0
   fi
@@ -90,13 +110,46 @@ EOF
   mv -f "${tmp}" "${gtk_css}"
 }
 
+update_gtk_settings_ini() {
+  local mode="$1" gtk_dir="$2" gtk_theme="$3" icon_theme="$4"
+  local ini="${gtk_dir}/settings.ini"
+  local marker="# hellskitchen-v2-managed"
+  local prefer_dark=1
+  [[ "${mode}" == "light" ]] && prefer_dark=0
+
+  local cursor_theme="We10XOS-cursors"
+  local cur_c
+  cur_c="$(strip_quotes "$(gsettings get org.gnome.desktop.interface cursor-theme 2>/dev/null || echo "'We10XOS-cursors'")")"
+  [[ -n "${cur_c}" ]] && cursor_theme="${cur_c}"
+
+  mkdir -p "${gtk_dir}"
+  if [[ -f "${ini}" ]] && ! grep -qF "${marker}" "${ini}"; then
+    echo "[SKIP] Unmanaged ${ini} exists (preserving user file)" >&2
+    return 0
+  fi
+
+  local tmp
+  tmp="$(mktemp "${gtk_dir}/.settings.ini.XXXXXX")"
+  cat > "${tmp}" <<EOF
+${marker}
+[Settings]
+gtk-application-prefer-dark-theme=${prefer_dark}
+gtk-theme-name=${gtk_theme}
+gtk-icon-theme-name=${icon_theme}
+gtk-cursor-theme-name=${cursor_theme}
+gtk-cursor-theme-size=24
+EOF
+  mv -f "${tmp}" "${ini}"
+}
+
 apply_theme() {
   local mode="$1"
-  local color_scheme gtk_theme shell_theme icon_pref icon_fallback wp_file bms_style bms_panel_style
+  local color_scheme gtk_theme gtk_fallback shell_theme icon_pref icon_fallback wp_file bms_style bms_panel_style
 
   if [[ "${mode}" == "light" ]]; then
     color_scheme="prefer-light"
-    gtk_theme="Yaru"
+    gtk_theme="Yaru-blue"
+    gtk_fallback="Yaru"
     shell_theme="${THEME_LIGHT}"
     icon_pref="HellsKitchen-Icons-Light"
     icon_fallback="WhiteSur-light"
@@ -106,7 +159,8 @@ apply_theme() {
   else
     mode="dark"
     color_scheme="prefer-dark"
-    gtk_theme="Yaru-dark"
+    gtk_theme="Yaru-blue-dark"
+    gtk_fallback="Yaru-dark"
     shell_theme="${THEME_DARK}"
     icon_pref="HellsKitchen-Icons-Dark"
     icon_fallback="WhiteSur-dark"
@@ -115,54 +169,81 @@ apply_theme() {
     bms_panel_style=2
   fi
 
+  if ! has_gtk_theme "${gtk_theme}"; then
+    gtk_theme="${gtk_fallback}"
+  fi
+
+  local chosen_icon="${icon_fallback}"
+  if has_icon_theme "${icon_pref}"; then
+    chosen_icon="${icon_pref}"
+  fi
+
   mkdir -p "${HK_STATE}"
 
-  # 1. Core GNOME appearance
-  gsettings set org.gnome.desktop.interface color-scheme "${color_scheme}"
-  gsettings set org.gnome.desktop.interface gtk-theme "${gtk_theme}"
+  # Loop-prevention guard for event-driven watcher (--sync)
+  if [[ "${SYNC_ONLY}" -eq 1 ]]; then
+    local cur_gtk cur_icon cur_shell
+    cur_gtk="$(strip_quotes "$(gsettings get org.gnome.desktop.interface gtk-theme 2>/dev/null || echo '')")"
+    cur_icon="$(strip_quotes "$(gsettings get org.gnome.desktop.interface icon-theme 2>/dev/null || echo '')")"
+    cur_shell="$(strip_quotes "$(gs_ext "user-theme@gnome-shell-extensions.gcampax.github.com" get org.gnome.shell.extensions.user-theme name 2>/dev/null || echo '')")"
+    if [[ "${cur_shell}" == "${shell_theme}" && "${cur_icon}" == "${chosen_icon}" && "${cur_gtk}" == "${gtk_theme}" && -f "${GTK3_DIR}/settings.ini" && -f "${GTK4_DIR}/settings.ini" ]]; then
+      if grep -q "prefer-dark-theme=$([[ "${mode}" == "light" ]] && echo 0 || echo 1)" "${GTK3_DIR}/settings.ini" 2>/dev/null; then
+        return 0
+      fi
+    fi
+  fi
+
+  # 1. Core GNOME appearance (only write when changed to avoid unnecessary D-Bus churn)
+  if [[ "$(strip_quotes "$(gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null || echo '')")" != "${color_scheme}" ]]; then
+    gsettings set org.gnome.desktop.interface color-scheme "${color_scheme}"
+  fi
+  if [[ "$(strip_quotes "$(gsettings get org.gnome.desktop.interface gtk-theme 2>/dev/null || echo '')")" != "${gtk_theme}" ]]; then
+    gsettings set org.gnome.desktop.interface gtk-theme "${gtk_theme}"
+  fi
   if schema_exists "" "org.gnome.desktop.interface" && gsettings list-keys org.gnome.desktop.interface | grep -qx "accent-color"; then
-    gsettings set org.gnome.desktop.interface accent-color "blue"
+    if [[ "$(strip_quotes "$(gsettings get org.gnome.desktop.interface accent-color 2>/dev/null || echo '')")" != "blue" ]]; then
+      gsettings set org.gnome.desktop.interface accent-color "blue"
+    fi
   fi
 
-  # 2. Icon theme (only switch if installed; preserve WhiteSur-dark fallback)
-  if has_icon_theme "${icon_pref}"; then
-    gsettings set org.gnome.desktop.interface icon-theme "${icon_pref}"
-  elif has_icon_theme "${icon_fallback}"; then
-    gsettings set org.gnome.desktop.interface icon-theme "${icon_fallback}"
+  # 2. Icon theme (re-applied cleanly even after Ubuntu accent handler overwrites it)
+  if has_icon_theme "${chosen_icon}"; then
+    if [[ "$(strip_quotes "$(gsettings get org.gnome.desktop.interface icon-theme 2>/dev/null || echo '')")" != "${chosen_icon}" ]]; then
+      gsettings set org.gnome.desktop.interface icon-theme "${chosen_icon}"
+    fi
   fi
 
-  # 3. GNOME Shell User Theme (only if extension schema is present & theme exists)
+  # 3. GNOME Shell User Theme (top panel, dock, Quick Settings, notifications, overview, lockscreen)
   if has_shell_theme "${shell_theme}" && schema_exists "user-theme@gnome-shell-extensions.gcampax.github.com" "org.gnome.shell.extensions.user-theme"; then
     gs_ext "user-theme@gnome-shell-extensions.gcampax.github.com" set org.gnome.shell.extensions.user-theme name "${shell_theme}"
   else
     echo "[NOTE] Shell user-theme extension or '${shell_theme}' not installed yet; skipped Shell theme switch." >&2
   fi
 
-  # 4. Wallpaper sync (only when v2 wallpapers are installed; preserves user wallpaper otherwise)
+  # 4. Wallpaper sync
   if [[ -f "${WP_DIR}/hellskitchen-frosted-pearl-4k.png" ]]; then
     gsettings set org.gnome.desktop.background picture-uri "file://${WP_DIR}/hellskitchen-frosted-pearl-4k.png"
   fi
   if [[ -f "${WP_DIR}/hellskitchen-obsidian-glass-4k.png" ]]; then
     gsettings set org.gnome.desktop.background picture-uri-dark "file://${WP_DIR}/hellskitchen-obsidian-glass-4k.png"
   fi
-  # Also keep lockscreen wallpaper consistent with current theme when v2 wallpapers exist
   if [[ -f "${wp_file}" ]] && gsettings list-keys org.gnome.desktop.screensaver 2>/dev/null | grep -qx "picture-uri"; then
     gsettings set org.gnome.desktop.screensaver picture-uri "file://${wp_file}"
   fi
 
-  # 5. Managed GTK3 & GTK4 CSS import switch (opaque interiors preserved)
+  # 5. Managed GTK3 & GTK4 CSS + settings.ini (switches GTK3, legacy apps, and Qt-GTK instantly)
   update_gtk_managed_file "${mode}" "${GTK3_DIR}" "gtk/gtk-3.0/hellskitchen-${mode}.css"
   update_gtk_managed_file "${mode}" "${GTK4_DIR}" "gtk/gtk-4.0/hellskitchen-${mode}.css"
+  update_gtk_settings_ini "${mode}" "${GTK3_DIR}" "${gtk_theme}" "${chosen_icon}"
+  update_gtk_settings_ini "${mode}" "${GTK4_DIR}" "${gtk_theme}" "${chosen_icon}"
 
-  # 6. Blur My Shell v81 style sync (avoid mixed light/dark glass surfaces)
+  # 6. Blur My Shell v81 style sync (when blur is enabled)
   local bms_uuid="blur-my-shell@aunetx"
   if schema_exists "${bms_uuid}" "org.gnome.shell.extensions.blur-my-shell.panel"; then
-    # Keep automatic mode aligned when enabled, and update explicit style enum safely
     if [[ "$(gs_ext "${bms_uuid}" get org.gnome.shell.extensions.blur-my-shell.panel pipeline-auto-mode 2>/dev/null || echo false)" == "true" ]]; then
       gs_ext "${bms_uuid}" set org.gnome.shell.extensions.blur-my-shell.panel style-panel "4" 2>/dev/null || true
     else
-      local p_target="pipeline_liquid_glass"
-      gs_ext "${bms_uuid}" set org.gnome.shell.extensions.blur-my-shell.panel pipeline "${p_target}" 2>/dev/null || true
+      gs_ext "${bms_uuid}" set org.gnome.shell.extensions.blur-my-shell.panel pipeline "pipeline_liquid_glass" 2>/dev/null || true
       gs_ext "${bms_uuid}" set org.gnome.shell.extensions.blur-my-shell.panel style-panel "${bms_panel_style}" 2>/dev/null || true
     fi
   fi
@@ -205,7 +286,6 @@ wallpaper-dark : ${wp_d}
 EOF
 }
 
-CMD="${1:-status}"
 case "${CMD}" in
   dark)   apply_theme dark ;;
   light)  apply_theme light ;;
@@ -218,7 +298,7 @@ case "${CMD}" in
     ;;
   status) show_status ;;
   -h|--help)
-    echo "Usage: hk-theme [dark | light | toggle | status]"
+    echo "Usage: hk-theme [dark | light | toggle | status] [--sync]"
     ;;
   *)
     echo "ERROR: Unknown command '${CMD}'. Usage: hk-theme [dark | light | toggle | status]" >&2

@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# HellsKitchen OS 2.0 — Event-Driven Light/Dark Theme Sync Watcher
+# Blocks inside `gsettings monitor` (0.00% idle CPU, <2 MiB RSS).
+# Whenever GNOME Settings or Quick Settings toggles Light/Dark (`color-scheme`),
+# automatically syncs GNOME Shell user-theme, icons, GTK3/GTK4 settings.ini,
+# and wallpapers via `hk-theme <mode> --sync`.
+set -euo pipefail
+
+BIN_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+HK_THEME="${BIN_DIR}/hk-theme"
+[[ -x "${HK_THEME}" ]] || exit 1
+
+sync_now() {
+  local cs
+  cs="$(gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null || echo "'prefer-dark'")"
+  cs="${cs#\'}"; cs="${cs%\'}"
+  if [[ "${cs}" == "prefer-light" || "${cs}" == "default" ]]; then
+    "${HK_THEME}" light --sync >/dev/null 2>&1 || true
+  else
+    "${HK_THEME}" dark --sync >/dev/null 2>&1 || true
+  fi
+}
+
+# Initial reconciliation on session start
+sync_now
+
+# Event-driven loop (zero polling!)
+gsettings monitor org.gnome.desktop.interface color-scheme | while IFS= read -r _line; do
+  # Short debounce lets Ubuntu's accent-color handler settle before restoring HellsKitchen icons/shell theme
+  sleep 0.2
+  sync_now
+done

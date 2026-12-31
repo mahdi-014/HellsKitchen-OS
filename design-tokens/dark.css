@@ -1,21 +1,21 @@
-/* HellsKitchen OS 2.0 — Obsidian Glass Design Tokens (Dark) */
+/* HellsKitchen OS 2.0 — Elevated Midnight Slate Design Tokens (Dark) */
 :root {
-  --hk-canvas: #0E1015;
-  --hk-window-bg: #1C1C1E;
-  --hk-header-bg: #191B20;
-  --hk-surface-elevated: #26282E;
-  --hk-accent: #64A8FF;
-  --hk-accent-hover: #7EB8FF;
-  --hk-accent-active: #4A90F0;
-  --hk-text-primary: #F5F5F7;
-  --hk-text-secondary: #A8B0BE;
-  --hk-panel-glass: rgba(18, 21, 28, 0.58);
-  --hk-dock-glass: rgba(20, 25, 36, 0.62);
-  --hk-popup-glass: rgba(22, 26, 34, 0.82);
-  --hk-border-hairline: rgba(255, 255, 255, 0.14);
-  --hk-border-specular: rgba(255, 255, 255, 0.24);
-  --hk-radius-panel: 14px;
-  --hk-radius-dock: 22px;
-  --hk-radius-popup: 18px;
-  --hk-radius-qs: 26px;
+  --hk-canvas: #11141B;
+  --hk-window-bg: #191D25;
+  --hk-header-bg: #151921;
+  --hk-surface-elevated: #262C38;
+  --hk-accent: #6BA8FF;
+  --hk-accent-hover: #80B6FF;
+  --hk-accent-active: #4E96F5;
+  --hk-text-primary: #ECEFF4;
+  --hk-text-secondary: #9AA4B4;
+  --hk-panel-solid: #181C24;
+  --hk-dock-solid: #181C24;
+  --hk-popup-solid: #1E232D;
+  --hk-border-hairline: #323A49;
+  --hk-border-strong: #3C4658;
+  --hk-radius-panel: 9px;
+  --hk-radius-dock: 15px;
+  --hk-radius-popup: 12px;
+  --hk-radius-qs: 14px;
 }

@@ -306,11 +306,33 @@ if should_run wallpapers; then
   done
 fi
 
-# 5. Native zero-daemon utilities (hk-mode, hk-theme)
+# 5. Native utilities (hk-mode, hk-theme, hk-theme-watch)
 if should_run bin; then
   echo "--- Component: bin ---"
   record_and_copy "${REPO_ROOT}/bin/hk-mode" "${BIN_DIR}/hk-mode" 0755
   record_and_copy "${REPO_ROOT}/bin/hk-theme" "${BIN_DIR}/hk-theme" 0755
+  record_and_copy "${REPO_ROOT}/bin/hk-theme-watch" "${BIN_DIR}/hk-theme-watch" 0755
+  if [[ "${DO_APPLY}" -eq 1 ]] && command -v systemctl >/dev/null 2>&1 && [[ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ]]; then
+    WATCH_UNIT="${XDG_CONFIG_HOME}/systemd/user/hk-theme-watch.service"
+    mkdir -p "$(dirname "${WATCH_UNIT}")"
+    cat > "${WATCH_UNIT}" <<EOF
+[Unit]
+Description=HellsKitchen OS 2.0 Event-Driven Light/Dark Theme Sync
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=${BIN_DIR}/hk-theme-watch
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target
+EOF
+    systemctl --user daemon-reload >/dev/null 2>&1 || true
+    systemctl --user enable --now hk-theme-watch.service >/dev/null 2>&1 || true
+    echo "[OK] Enabled hk-theme-watch.service (event-driven theme sync)"
+  fi
 fi
 
 # 6. Desktop launchers (substitute absolute user BIN_DIR so GNOME finds them without custom PATH)

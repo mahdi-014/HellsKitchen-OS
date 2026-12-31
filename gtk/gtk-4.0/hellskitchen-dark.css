@@ -1,34 +1,69 @@
 /*
- * HellsKitchen OS 2.0 — Minimal GTK4 / Libadwaita Layer (Obsidian Glass / Dark)
- * Uses official Libadwaita named colors so Nautilus, Settings & Ptyxis keep
- * 100% solid readable interiors and intact layouts (zero forced transparency).
+ * HellsKitchen OS 2.0 — Adaptive GTK4 / Libadwaita Classy Matte Layer
+ * Soft warm-mist Light (zero glare!) & elevated Midnight Slate Dark.
  */
-@define-color accent_color #64A8FF;
-@define-color accent_bg_color #64A8FF;
-@define-color accent_fg_color #0B1220;
-@define-color window_bg_color #1C1C1E;
-@define-color window_fg_color #F5F5F7;
-@define-color view_bg_color #17181C;
-@define-color view_fg_color #F5F5F7;
-@define-color headerbar_bg_color #191B20;
-@define-color headerbar_fg_color #F5F5F7;
-@define-color headerbar_border_color rgba(255, 255, 255, 0.09);
-@define-color sidebar_bg_color #17191E;
-@define-color sidebar_fg_color #F5F5F7;
-@define-color card_bg_color #24262C;
-@define-color card_fg_color #F5F5F7;
-@define-color popover_bg_color #20232B;
-@define-color popover_fg_color #F5F5F7;
-@define-color dialog_bg_color #20232B;
-@define-color dialog_fg_color #F5F5F7;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent-color: #6BA8FF;
+    --accent-bg-color: #6BA8FF;
+    --accent-fg-color: #0B111C;
+    --window-bg-color: #191D25;
+    --window-fg-color: #ECEFF4;
+    --view-bg-color: #141820;
+    --view-fg-color: #ECEFF4;
+    --headerbar-bg-color: #151921;
+    --headerbar-fg-color: #ECEFF4;
+    --headerbar-border-color: #2B3240;
+    --sidebar-bg-color: #151921;
+    --sidebar-fg-color: #ECEFF4;
+    --card-bg-color: #222834;
+    --card-fg-color: #ECEFF4;
+    --popover-bg-color: #1E232D;
+    --popover-fg-color: #ECEFF4;
+    --dialog-bg-color: #1E232D;
+    --dialog-fg-color: #ECEFF4;
+  }
 
-/* Subtle crisp hairline rim around floating popovers & rounded windows */
-popover > contents {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
+  popover > contents {
+    border: 1px solid #3C4658;
+    border-radius: 12px;
+  }
+
+  window.csd:not(.maximized):not(.fullscreen) {
+    outline: 1px solid #323A49;
+    outline-offset: -1px;
+  }
 }
 
-window.csd:not(.maximized):not(.fullscreen) {
-  outline: 1px solid rgba(255, 255, 255, 0.09);
-  outline-offset: -1px;
+@media (prefers-color-scheme: light) {
+  :root {
+    --accent-color: #3B6FD4;
+    --accent-bg-color: #3B6FD4;
+    --accent-fg-color: #F4F6FA;
+    --window-bg-color: #EAEDF2;
+    --window-fg-color: #1F242E;
+    --view-bg-color: #F0F2F6;
+    --view-fg-color: #1F242E;
+    --headerbar-bg-color: #E2E6ED;
+    --headerbar-fg-color: #1F242E;
+    --headerbar-border-color: #C9D0DC;
+    --sidebar-bg-color: #DFE3EB;
+    --sidebar-fg-color: #1F242E;
+    --card-bg-color: #E2E6ED;
+    --card-fg-color: #1F242E;
+    --popover-bg-color: #EAEDF2;
+    --popover-fg-color: #1F242E;
+    --dialog-bg-color: #EAEDF2;
+    --dialog-fg-color: #1F242E;
+  }
+
+  popover > contents {
+    border: 1px solid #BCC4D2;
+    border-radius: 12px;
+  }
+
+  window.csd:not(.maximized):not(.fullscreen) {
+    outline: 1px solid #C8CFD9;
+    outline-offset: -1px;
+  }
 }

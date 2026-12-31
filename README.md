@@ -76,7 +76,7 @@ Ubuntu-Setup/
 ├── applications/                      # 4 concise .desktop launchers with custom icons
 ├── assets/
 │   └── icons/hellskitchen-facebook.svg# Custom #0866FF icon used by 19b-social-webapps.sh
-├── bin/                               # Zero-daemon CLIs: hk-mode, hk-theme
+├── bin/                               # CLIs: hk-mode, hk-theme, hk-theme-watch (event-driven sync)
 ├── configs/
 │   ├── ai-workspace/Prompts/          # 15 reusable AI engineering & study prompts
 │   ├── git/                           # Global gitignore & project ignore templates
@@ -115,22 +115,22 @@ Gitignored local directories (kept on disk, never pushed): `backups/` and `logs/
 
 ### Design Tokens
 - **Accent:** Soft Blue `#64A8FF` (hover `#7EB8FF`, active `#4A90F0`).
-- **Dark Theme (`HellsKitchen-Glass-Dark` — Obsidian Glass):** Deep charcoal/graphite surfaces (`#0E1015` canvas, `#1C1C1E` solid app interiors, `#F5F5F7` primary text, hairline translucent specular borders).
-- **Light Theme (`HellsKitchen-Glass-Light` — Frosted Pearl):** Crisp light neutral glass panels with readable dark `#1A1E26` foregrounds and subtle `#2563EB` active highlights.
+- **Dark Theme (`HellsKitchen-Glass-Dark` — Elevated Midnight Slate):** Rich matte charcoal/slate surfaces (`#181C24` panel/dock, `#1E232D` popups, `#262C38` cards, `#3A4356` subtle top bevel, `#ECEFF4` primary text, `#6BA8FF` accent).
+- **Light Theme (`HellsKitchen-Glass-Light` — Soft Mist, Zero Glare):** Calm dove-grey/off-white surfaces (`#E2E6ED` panel/dock, `#EAEDF2` popups, `#DFE3EB` cards, `#C8CFD9` borders, `#1F242E` soft charcoal text, `#3B6FD4` accent — engineered to avoid pure `#FFFFFF` eye fatigue).
 - **Typography:** `Inter 11` (UI/docs), `JetBrains Mono 11` (code/terminal), `Noto Sans Bengali` & `Noto Serif Bengali` (Bangla rendering).
 - **Window Controls:** Native right-side `:minimize,maximize,close` (zero fragile GTK traffic-light CSS).
 
 ### Desktop Surfaces
 | Surface | Implementation |
 | :--- | :--- |
-| **Top Panel** | Slim floating glass bar (`26px` height, `3px 8px 0 8px` margin, `11px` radius, `14px` status icons). Uses `!important` overrides to beat Ubuntu's `Yaru` `#131313` dark-panel lock in Light Mode, with Blur My Shell `panel.override-background=true` and `corner-radius=11`. |
-| **Bottom Floating Dock** | Preserves `ubuntu-dock@ubuntu.com` with all 12 pinned apps, rounded glass styling, `#64A8FF` running dots, and tight icon spacing (`!important` overrides scoped under `#dashtodockContainer.bottom #dash` prevent App Grid `.overview-tile` padding from bloating dock gaps). |
+| **Top Panel** | Slim floating matte bar (`28px` height, `4px 8px 0 8px` margin, `9px` radius, `14px` status icons, crisp `1px` border + subtle top bevel). Uses `!important` overrides to beat Ubuntu's `Yaru` `#131313` dark-panel lock in Light Mode. |
+| **Bottom Floating Dock** | Preserves `ubuntu-dock@ubuntu.com` with pinned apps, rounded matte pill (`15px` radius), `#6BA8FF` / `#3B6FD4` running dots, and tight icon spacing (`!important` overrides scoped under `#dashtodockContainer.bottom #dash` prevent App Grid `.overview-tile` padding from bloating dock gaps). |
 | **Quick Settings & Popups** | Rounded glass cards, toggles, sliders, calendar, notification banners, OSDs, and menus with `preserve-shell-theme=true` and readable contrast. |
 | **Overview, Search & App Grid** | Glass cached-wallpaper Overview blur (replacing flat grey), Spotlight-style rounded `.search-entry`, glass `.app-folder` / `.app-folder-dialog` cards, and rounded `.workspace-background`. |
 | **Lock Screen (`Super+L`)** | `.unlock-dialog` glass styling + Blur My Shell `lockscreen` blur enabled in `balanced` and `premium` modes (disabled in `performance` mode or via `rollback.sh --lockscreen-only`). |
-| **GTK3 / GTK4 / Libadwaita** | Minimal managed import files (`~/.config/gtk-{3,4}.0/gtk.css`) protected by `/* hellskitchen-v2-managed */` — refuses to overwrite unmanaged user CSS. Coding, terminal, and app interiors stay solid and opaque. |
+| **GTK3 / GTK4 / Libadwaita** | Adaptive GTK 4.22 + Libadwaita 1.9 `@media (prefers-color-scheme)` CSS (`~/.config/gtk-{3,4}.0/gtk.css`) + managed `settings.ini` (`# hellskitchen-v2-managed` guard). Already-open Nautilus, Settings & Ptyxis switch Light ↔ Dark instantaneously with zero reopen. |
 | **Qt Policy** | Keeps system `qt5-gtk-platformtheme` and `qt6-gtk-platformtheme` untouched with zero forced `QT_QPA_PLATFORMTHEME` overrides (`qt5ct`/`qt6ct`/`Kvantum` deferred unless a concrete Qt app defect appears). |
-| **Original 4K Wallpapers** | `wallpapers/hellskitchen-obsidian-glass-4k.png` and `wallpapers/hellskitchen-frosted-pearl-4k.png`, mathematically synthesized by `wallpapers/generate-wallpapers.py`. |
+| **Original 4K Wallpapers** | `wallpapers/hellskitchen-obsidian-glass-4k.png` (Midnight Charcoal + Sapphire Rim) and `wallpapers/hellskitchen-frosted-pearl-4k.png` (Soft Dove-Grey Mist), synthesized by `wallpapers/generate-wallpapers.py` (NumPy + Pillow, layered sculptural silk ribbons with fine anti-banding grain). |
 
 ### Unified Icon System & Desktop Overrides
 - **Themes:** `icons/HellsKitchen-Icons-Dark` and `icons/HellsKitchen-Icons-Light` (`index.theme` inherits `WhiteSur-dark`/`WhiteSur-light` → `Papirus-Dark` → `hicolor`).
@@ -145,32 +145,34 @@ Gitignored local directories (kept on disk, never pushed): `backups/` and `logs/
 
 Both tools are pure Bash scripts installed to `~/.local/bin/` with **zero background daemons** and desktop launchers in `applications/`:
 
-### `hk-theme`
+### `hk-theme` + `hk-theme-watch.service`
+Switch from **anywhere** — GNOME **Settings → Appearance**, **Quick Settings → Dark Style**, or **`hk-theme toggle`**:
 ```bash
-hk-theme dark      # Obsidian Glass (prefer-dark, HellsKitchen-Glass-Dark, HellsKitchen-Icons-Dark, Obsidian 4K, GTK dark)
-hk-theme light     # Frosted Pearl  (prefer-light, HellsKitchen-Glass-Light, HellsKitchen-Icons-Light, Pearl 4K, GTK light)
+hk-theme dark      # Midnight Slate Dark (prefer-dark, Yaru-blue-dark, HellsKitchen-Icons-Dark, GTK3/4/Shell + silk wallpaper)
+hk-theme light     # Soft Mist Light     (prefer-light, Yaru-blue, HellsKitchen-Icons-Light, GTK3/4/Shell + silk wallpaper)
 hk-theme toggle    # Atomically switch Dark <-> Light
 hk-theme status    # Show current color-scheme, gtk/icon/shell themes & wallpaper URIs
 ```
+Event-driven `bin/hk-theme-watch` (`hk-theme-watch.service`, `gsettings monitor`, **`~1.4M` RAM**, zero polling) automatically keeps GNOME Shell, icons, GTK3/4 `settings.ini`, and wallpapers synchronized whenever GNOME's native Light/Dark toggle is clicked.
 
 ### `hk-mode`
 ```bash
-hk-mode balanced     # DEFAULT: static blur on panel/dock/popups/overview/lockscreen; smooth animations
-hk-mode premium      # Full Liquid Glass (pipeline_liquid_glass refraction/noise, dynamic popup blur)
+hk-mode balanced     # DEFAULT: zero blur shaders (solid matte), smooth animations, lowest GPU/battery overhead
+hk-mode premium      # Optional Liquid Glass (pipeline_liquid_glass refraction/noise, dynamic popup blur)
 hk-mode performance  # Gaming/heavy tasks: disables blur & animations + Tiling Shell preview blur
 hk-mode restore      # Restores pre-mode visual baseline recorded in ~/.local/state/hellskitchen-v2/
 hk-mode status       # Shows live mode, blur flags & untouched power-profile state
 ```
 
-| Setting | `balanced` *(default)* | `premium` | `performance` |
+| Setting | `balanced` *(default — Matte)* | `premium` *(optional Glass)* | `performance` |
 | :--- | :---: | :---: | :---: |
 | `enable-animations` | `true` | `true` | `false` |
-| `tilingshell` preview blur | `true` | `true` | `false` |
-| Panel blur / pipeline | static (`pipeline_default*`) | static (`pipeline_liquid_glass`) | `false` |
-| Dock blur / pipeline | static (`pipeline_dock*`) | static (`pipeline_liquid_glass`) | `false` |
-| Popup blur / `static-blur` | `true` (`static=true`) | `true` (`static=false`) | `false` |
-| Overview / Appfolder blur | `true` | `true` | `false` |
-| Lockscreen blur | `true` | `true` | `false` |
+| `tilingshell` preview blur | `false` | `true` | `false` |
+| Panel blur / pipeline | `false` (matte) | static (`pipeline_liquid_glass`) | `false` |
+| Dock blur / pipeline | `false` (matte) | static (`pipeline_liquid_glass`) | `false` |
+| Popup blur / `static-blur` | `false` (matte) | `true` (`static=false`) | `false` |
+| Overview / Appfolder blur | `false` (matte) | `true` | `false` |
+| Lockscreen blur | `false` (matte) | `true` | `false` |
 | App interior blur | `false` | `false` | `false` |
 | `power-profiles-daemon` | **Untouched** | **Untouched** | **Untouched** |
 
@@ -181,17 +183,19 @@ All three profiles declare every overlapping Blur My Shell v81 key explicitly so
 ## 6. Preserved Extensions, Services & Features
 
 - **Active GNOME Extensions (6):**
-  - `ubuntu-dock@ubuntu.com` (bottom floating Glass Dock, 12 favorites: Files, WhatsApp, Facebook, YouTube, Brave, Firefox, Chrome, ChatGPT, Gemini, Antigravity IDE, Antigravity App, Ptyxis)
+  - `ubuntu-dock@ubuntu.com` (bottom floating matte dock, 9 favorites: Files, WhatsApp, Facebook, YouTube, Firefox, Brave, Chrome, Antigravity IDE, Ptyxis)
   - `blur-my-shell@aunetx` (v81)
   - `tilingshell@ferrarodomenico.com` (v18.0 — replaces disabled `tiling-assistant@ubuntu.com`)
   - `hk-placement@local` (per-app geometry restore via `~/.local/share/hk-desktop-v1/positions.json`)
   - `clipboard-history@manouchehr` (`Super+V`, max 25 items, cache never backed up)
   - `user-theme@gnome-shell-extensions.gcampax.github.com` (`50.0-1`, official Ubuntu package)
 - **Disabled Extensions:** `ding@rastersoft.com`, `tiling-assistant@ubuntu.com`
-- **User Service:** `hk-display-switch.service` (`~/.local/share/hk-desktop-v1/watch.py` — automatic AC dual-monitor `100 Hz + 60 Hz` ↔ battery `eDP-1` switching)
+- **User Services:**
+  - `hk-display-switch.service` (`~/.local/share/hk-desktop-v1/watch.py` — automatic AC dual-monitor `100 Hz + 60 Hz` ↔ battery `eDP-1` switching)
+  - `hk-theme-watch.service` (`~/.local/bin/hk-theme-watch` — event-driven Light/Dark sync across Shell, icons, GTK3/4 & wallpapers, `~1.4M` RAM)
 - **Wi-Fi Tuning (`scripts/wifi-optimize.sh`):** Disabled Intel AC 9462 power save (`wifi.powersave = 2` + `iwlmvm power_scheme = 1`), verified `433.3 MBit/s` link rate and `84.40 Mbps` down / `60.14 Mbps` up / `13 ms` ping on a ~40 Mbps line.
 - **Terminal & Git:** `Ptyxis 50.1` (Graphite palette) + `Zsh 5.9` (`69.1 ms`) + `Starship 1.22.1`, `zoxide`, `fzf`, `ripgrep`, `bat`, `btop` (`Bash` kept as login `$SHELL`), `git 2.53.0` + `gh 2.46.0-4`.
-- **AI, Browsers & PWAs:** Brave (default), Google Chrome, Firefox, ChatGPT Desktop, Antigravity App, Antigravity Standalone IDE (`/opt/antigravity-ide`, AppArmor `userns`, `chrome-sandbox` `0755` — no setuid), native Brave `--app-id=` PWAs for WhatsApp, Gemini, YouTube, and Facebook (`assets/icons/hellskitchen-facebook.svg`).
+- **AI, Browsers & PWAs:** Brave (default), Google Chrome, Firefox, Antigravity Standalone IDE (`/opt/antigravity-ide`, AppArmor `userns`, `chrome-sandbox` `0755` — no setuid), native Brave `--app-id=` PWAs for WhatsApp, Gemini, YouTube, and Facebook (`assets/icons/hellskitchen-facebook.svg`). *(ChatGPT Desktop and Antigravity App removed — IDE kept standalone.)*
 - **Daily Apps & Language:** ONLYOFFICE, Obsidian (+ `configs/obsidian-vault/`), VLC, LocalSend, Telegram Desktop, GNOME Sushi, `ibus-avro` phonetic Bangla (`Super+Space`), `Noto Sans/Serif Bengali`.
 - **Zero-Clutter LaTeX (`scripts/22-latex-clean-setup.sh`):** `texlive-full` + `configs/latex/latexmkrc` routes all aux files to `/tmp/latex-aux-$uid/$proj_hash` so project folders keep only `.tex`, `.bib`, and `.pdf` (TeXstudio removed; runs in Antigravity IDE).
 - **Gaming:** Steam snap (`1.0.0.87`), `gaming-graphics-core26`, `gamemode 1.8.2`.
@@ -216,9 +220,7 @@ Verified directly from live `dconf`:
 | **`Alt + F4`** | Close Window | Keeps `Super + Q` free for dock overlay |
 | **`Super + Tab` / `Alt + Tab`** | Switch Apps / Windows | Native GNOME |
 | **`Print`** | Flameshot GUI | `hk-flameshot` (`/usr/bin/flameshot gui`) |
-| **`Super + Shift + A`** | Antigravity App | `/opt/Antigravity/antigravity-app` |
 | **`Super + Shift + I`** | Antigravity IDE | `/opt/antigravity-ide/antigravity-ide` |
-| **`Super + Shift + C`** | ChatGPT Desktop | `/usr/bin/chatgpt` |
 | **`Super + Shift + G`** | Gemini PWA | Brave `--app-id=gdfaincndogidkdcdkhapmbffkckdkhn` |
 | **`Super + Shift + H`** | GitHub | `xdg-open https://github.com` |
 | **`Super + Shift + O`** | Obsidian | `/usr/bin/obsidian` |

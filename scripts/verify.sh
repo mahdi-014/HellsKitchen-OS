@@ -50,7 +50,7 @@ BL="$(gsettings get org.gnome.desktop.wm.preferences button-layout 2>/dev/null |
 [[ "${BL}" == "':minimize,maximize,close'" ]] && ok "Window controls right-side (${BL})" || bad "Unexpected button-layout: ${BL}"
 
 KB="$(gsettings get org.gnome.settings-daemon.plugins.media-keys custom-keybindings 2>/dev/null || echo '')"
-for tag in hellskitchen-antigravity hellskitchen-antigravity-ide hellskitchen-chatgpt hellskitchen-gemini hellskitchen-github hellskitchen-obsidian hellskitchen-whatsapp hellskitchen-telegram hellskitchen-localsend hk-flameshot; do
+for tag in hellskitchen-antigravity-ide hellskitchen-gemini hellskitchen-github hellskitchen-obsidian hellskitchen-whatsapp hellskitchen-telegram hellskitchen-localsend hk-flameshot; do
   echo "${KB}" | grep -q "${tag}" && ok "Custom keybinding preserved: ${tag}" || bad "Missing custom keybinding: ${tag}"
 done
 

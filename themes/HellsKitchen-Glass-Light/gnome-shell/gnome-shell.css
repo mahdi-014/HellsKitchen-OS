@@ -1,10 +1,10 @@
 /*
- * HellsKitchen OS 2.0 — Frosted Pearl (Light)
+ * HellsKitchen OS 2.0 — Alabaster Solid (Light)
  * Native GNOME Shell 50.1 User Theme
  *
- * Visual direction: Liquid Glass inspired by GleamOS (MIT).
+ * Visual direction: Crisp Porcelain, zero blur, hairline 1px borders, #3B6FD4 accent.
  * Keeps upstream GNOME Shell 50 light base via @import for full widget/a11y parity.
- * Does NOT modify GDM3 (.login-dialog untouched) or force unsupported St properties.
+ * Does NOT modify GDM3 (.login-dialog untouched).
  */
 @import url("resource:///org/gnome/shell/theme/gnome-shell-light.css");
 
@@ -13,102 +13,71 @@
 /* -------------------------------------------------------------------------- */
 stage {
   font-family: "Inter", "Noto Sans Bengali", sans-serif;
-  color: #1A1E26;
+  color: #1F242E;
 }
 
 /* -------------------------------------------------------------------------- */
-/* A. Top Panel — Floating Frosted Pearl Bar                                  */
+/* A. Top Panel — Solid Matte Floating Bar (28px, 9px radius)                 */
 /* -------------------------------------------------------------------------- */
 #panelBox {
   background-color: transparent;
 }
 
-#panel {
-  height: 26px;
-  margin: 3px 8px 0 8px;
-  padding: 0 4px;
-  border-radius: 11px;
-  background-color: rgba(244, 248, 254, 0.78) !important;
-  border: 1px solid rgba(20, 32, 54, 0.12);
-  border-top: 1px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 0 3px 14px 0 rgba(18, 28, 46, 0.12) !important;
+#panel,
+#panel.solid,
+#panel.transparent-panel,
+#panel:overview {
+  height: 28px;
+  margin: 4px 8px 0 8px;
+  padding: 0 6px;
+  border-radius: 9px;
+  background-color: #F6F8FC !important;
+  border: 1px solid #C9D0DC !important;
+  box-shadow: 0 2px 10px rgba(17, 24, 39, 0.08) !important;
   font-size: 0.92em;
   font-weight: 500;
-  color: #1A1E26 !important;
-  transition-duration: 180ms;
-}
-
-#panel.solid {
-  background-color: rgba(244, 248, 254, 0.94) !important;
-  border-color: rgba(20, 32, 54, 0.14);
-}
-
-#panel.transparent-panel {
-  background-color: rgba(246, 249, 255, 0.42) !important;
-  border: 1px solid rgba(20, 32, 54, 0.12);
-  border-top: 1px solid rgba(255, 255, 255, 0.90);
-  box-shadow: 0 3px 14px 0 rgba(18, 28, 46, 0.10) !important;
-}
-
-#panel:overview {
-  background-color: rgba(24, 30, 42, 0.46) !important;
-  border-color: rgba(255, 255, 255, 0.16);
-  box-shadow: none !important;
-  color: #F5F5F7 !important;
-}
-
-#panel:overview .panel-button,
-#panel:overview .system-status-icon {
-  color: #F5F5F7 !important;
-}
-
-#panel:overview .panel-button:hover,
-#panel:overview .panel-button:focus {
-  background-color: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.16);
-}
-
-#panel:overview .panel-button#panelActivities .workspace-dot {
-  background-color: rgba(245, 245, 247, 0.80) !important;
+  color: #1F242E !important;
+  transition-duration: 140ms;
 }
 
 #panel.unlock-screen,
 #panel.login-screen {
   margin: 0;
   border-radius: 0;
-  background-color: transparent;
-  border: none;
-  box-shadow: none;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 #panel .panel-button {
-  margin: 2px 1px;
-  padding: 0 7px;
-  border-radius: 999px;
+  margin: 3px 1px;
+  padding: 0 8px;
+  border-radius: 6px;
   border: 1px solid transparent;
-  color: #1A1E26 !important;
+  color: #1F242E !important;
   font-weight: 500;
   box-shadow: none;
-  transition-duration: 140ms;
+  transition-duration: 120ms;
 }
 
 #panel .panel-button:hover,
 #panel .panel-button:focus {
-  background-color: rgba(20, 32, 54, 0.08);
-  border-color: rgba(20, 32, 54, 0.09);
+  background-color: #DFE3EB;
+  border-color: #C8CFD9;
   box-shadow: none;
 }
 
 #panel .panel-button:active,
 #panel .panel-button:checked {
-  background-color: rgba(59, 130, 246, 0.16);
-  border-color: rgba(59, 130, 246, 0.30);
+  background-color: #DCE6F7;
+  border-color: #9EB8E8;
+  color: #3B6FD4 !important;
   box-shadow: none;
 }
 
 #panel .panel-button:active:hover,
 #panel .panel-button:checked:hover {
-  background-color: rgba(59, 130, 246, 0.24);
+  background-color: #DCE8FF;
 }
 
 #panel .panel-button.clock-display {
@@ -119,66 +88,66 @@ stage {
 
 #panel .panel-button.clock-display .clock {
   padding: 0 12px;
-  border-radius: 999px;
-  transition-duration: 140ms;
+  border-radius: 6px;
+  color: #1F242E !important;
+  transition-duration: 120ms;
 }
 
 #panel .panel-button.clock-display:hover .clock,
 #panel .panel-button.clock-display:focus .clock {
-  background-color: rgba(20, 32, 54, 0.08);
+  background-color: #DFE3EB;
   box-shadow: none;
 }
 
 #panel .panel-button.clock-display:active .clock,
 #panel .panel-button.clock-display:checked .clock {
-  background-color: rgba(59, 130, 246, 0.16);
+  background-color: #DCE6F7;
+  color: #3B6FD4 !important;
   box-shadow: none;
 }
 
 #panel .panel-button#panelActivities .workspace-dot {
-  background-color: rgba(26, 30, 38, 0.72) !important;
+  background-color: #9AA3B2 !important;
   border-radius: 999px;
 }
 
 #panel .panel-button#panelActivities:checked .workspace-dot,
 #panel .panel-button#panelActivities:hover .workspace-dot {
-  background-color: #2563EB !important;
+  background-color: #3B6FD4 !important;
 }
 
 #panel .system-status-icon {
   icon-size: 14px;
-  color: #1A1E26 !important;
+  color: #1F242E !important;
 }
 
-/* Keep screen recording / sharing badges clear */
 #panel .panel-button.screen-recording-indicator {
-  background-color: rgba(220, 38, 38, 0.90);
-  border-color: rgba(255, 255, 255, 0.35);
-  color: #FFFFFF;
+  background-color: #DC2626;
+  border-color: #B91C1C;
+  color: #F6F8FC !important;
 }
 
 #panel .panel-button.screen-sharing-indicator {
-  background-color: rgba(234, 88, 12, 0.90);
-  border-color: rgba(255, 255, 255, 0.35);
-  color: #FFFFFF;
+  background-color: #EA580C;
+  border-color: #C2410C;
+  color: #F6F8FC !important;
 }
 
 /* -------------------------------------------------------------------------- */
-/* B. Dock — Floating Frosted Pearl Pill (Ubuntu Dock compatible)             */
+/* B. Dock — Solid Matte Floating Pill (Ubuntu Dock compatible, tight gaps)   */
 /* -------------------------------------------------------------------------- */
 #dashtodockContainer.bottom #dash .dash-background {
-  background-color: rgba(242, 246, 252, 0.70);
-  border: 1px solid rgba(20, 32, 54, 0.12);
-  border-top: 1px solid rgba(255, 255, 255, 0.88);
-  border-radius: 20px;
+  background-color: #F6F8FC !important;
+  border: 1px solid #C9D0DC !important;
+  border-radius: 15px !important;
   padding: 3px 6px !important;
   margin-bottom: 6px;
   spacing: 2px;
-  box-shadow: 0 10px 28px 0 rgba(18, 28, 46, 0.14);
+  box-shadow: 0 10px 24px rgba(17, 24, 39, 0.12) !important;
 }
 
 #dashtodockContainer.bottom #dash .dash-separator {
-  background-color: rgba(20, 32, 54, 0.16);
+  background-color: #C8CFD9;
   width: 1px;
   margin: 6px 3px 10px 3px !important;
 }
@@ -194,42 +163,44 @@ stage {
   margin: 0 !important;
   border: none !important;
   background-color: transparent !important;
-  transition-duration: 140ms;
+  transition-duration: 120ms;
 }
 
 #dashtodockContainer.bottom #dash .dash-item-container .overview-tile .overview-icon,
 #dashtodockContainer.bottom #dash .dash-item-container .app-well-app .overview-icon,
 #dashtodockContainer.bottom #dash .dash-item-container .show-apps .overview-icon {
-  border-radius: 12px;
+  border-radius: 10px;
   padding: 2px !important;
-  transition-duration: 140ms;
+  border: 1px solid transparent;
+  transition-duration: 120ms;
 }
 
 #dashtodockContainer.bottom #dash .dash-item-container .overview-tile:hover .overview-icon,
 #dashtodockContainer.bottom #dash .dash-item-container .app-well-app:hover .overview-icon,
 #dashtodockContainer.bottom #dash .dash-item-container .show-apps:hover .overview-icon {
-  background-color: rgba(20, 32, 54, 0.08);
+  background-color: #DFE3EB;
+  border-color: #C8CFD9;
 }
 
 #dashtodockContainer.bottom #dash .dash-item-container .overview-tile.focused .overview-icon,
 #dashtodockContainer.bottom #dash .dash-item-container .app-well-app.focused .overview-icon {
-  background-color: rgba(59, 130, 246, 0.16);
-  border: 1px solid rgba(59, 130, 246, 0.28);
+  background-color: #DCE6F7;
+  border: 1px solid #9EB8E8;
 }
 
 #dashtodockContainer.bottom #dash .app-well-app-running-dot,
 #dashtodockContainer.bottom #dash .app-grid-running-dot {
-  background-color: #2563EB;
+  background-color: #3B6FD4;
   border-radius: 999px;
 }
 
 .dash-label {
-  background-color: rgba(248, 250, 253, 0.92);
-  border: 1px solid rgba(20, 32, 54, 0.12);
-  border-radius: 10px;
-  color: #1A1E26;
+  background-color: #F6F8FC;
+  border: 1px solid #BCC4D2;
+  border-radius: 8px;
+  color: #1F242E;
   padding: 5px 10px;
-  box-shadow: 0 6px 18px rgba(18, 28, 46, 0.14);
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.14);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -237,126 +208,124 @@ stage {
 /* -------------------------------------------------------------------------- */
 .popup-menu-content,
 .candidate-popup-content {
-  background-color: rgba(247, 249, 253, 0.86);
-  border: 1px solid rgba(20, 32, 54, 0.12);
-  border-top: 1px solid rgba(255, 255, 255, 0.90);
-  border-radius: 18px;
-  box-shadow: 0 10px 30px 0 rgba(18, 28, 46, 0.14);
+  background-color: #F6F8FC !important;
+  border: 1px solid #BCC4D2 !important;
+  border-radius: 12px;
+  box-shadow: 0 14px 32px rgba(17, 24, 39, 0.14);
   padding: 6px;
-  color: #1A1E26;
+  color: #1F242E;
 }
 
 .popup-menu-item {
-  border-radius: 12px;
+  border-radius: 8px;
   padding: 7px 12px;
   margin: 1px 0;
-  color: #1A1E26;
-  transition-duration: 120ms;
+  color: #1F242E;
+  transition-duration: 100ms;
 }
 
 .popup-menu-item:hover,
 .popup-menu-item:selected,
 .popup-menu-item:focus {
-  background-color: rgba(20, 32, 54, 0.09) !important;
+  background-color: #DFE3EB;
 }
 
 .popup-menu-item:active {
-  background-color: rgba(59, 130, 246, 0.16);
+  background-color: #DCE6F7;
+  color: #3B6FD4;
 }
 
 .popup-separator-menu-item .popup-separator-menu-item-separator {
-  background-color: rgba(20, 32, 54, 0.10);
+  background-color: #C8CFD9;
 }
 
 .quick-settings {
-  background-color: rgba(245, 248, 253, 0.84);
-  border: 1px solid rgba(20, 32, 54, 0.12);
-  border-top: 1px solid rgba(255, 255, 255, 0.92);
-  border-radius: 26px;
+  background-color: #F6F8FC !important;
+  border: 1px solid #BCC4D2 !important;
+  border-radius: 14px;
   padding: 16px;
-  color: #1A1E26;
-  box-shadow: 0 14px 36px 0 rgba(18, 28, 46, 0.16);
+  box-shadow: 0 16px 36px rgba(17, 24, 39, 0.14);
 }
 
 .quick-settings-grid {
-  spacing-rows: 10px;
-  spacing-columns: 10px;
+  spacing-rows: 8px;
+  spacing-columns: 8px;
 }
 
 .quick-toggle,
 .quick-toggle-has-menu {
-  border-radius: 16px;
+  border-radius: 10px;
 }
 
 .quick-toggle {
-  background-color: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(20, 32, 54, 0.09);
-  color: #1A1E26;
-  transition-duration: 140ms;
+  background-color: #DFE3EB;
+  border: 1px solid #C8CFD9;
+  color: #1F242E;
+  transition-duration: 120ms;
 }
 
 .quick-toggle:hover {
-  background-color: rgba(255, 255, 255, 0.92);
-  border-color: rgba(20, 32, 54, 0.14);
+  background-color: #D4DAE4;
+  border-color: #BCC4D2;
 }
 
 .quick-toggle:checked {
-  background-color: #3B82F6;
-  border-color: rgba(37, 99, 235, 0.50);
-  color: #FFFFFF;
+  background-color: #3B6FD4;
+  border-color: #3B6FD4;
+  color: #F6F8FC;
 }
 
 .quick-toggle:checked:hover {
-  background-color: #2563EB;
+  background-color: #315DB5;
 }
 
 .quick-toggle-has-menu .quick-toggle:ltr {
-  border-radius: 16px 0 0 16px;
+  border-radius: 10px 0 0 10px;
 }
 
 .quick-toggle-has-menu .quick-toggle:rtl {
-  border-radius: 0 16px 16px 0;
+  border-radius: 0 10px 10px 0;
 }
 
 .quick-toggle-has-menu .quick-toggle:ltr:last-child,
 .quick-toggle-has-menu .quick-toggle:rtl:last-child {
-  border-radius: 16px;
+  border-radius: 10px;
 }
 
 .quick-toggle-has-menu .quick-toggle-menu-button:ltr {
-  border-radius: 0 16px 16px 0;
-  border-left: 1px solid rgba(20, 32, 54, 0.08);
+  border-radius: 0 10px 10px 0;
+  border-left: 1px solid #C8CFD9;
 }
 
 .quick-toggle-has-menu .quick-toggle-menu-button:rtl {
-  border-radius: 16px 0 0 16px;
-  border-right: 1px solid rgba(20, 32, 54, 0.08);
+  border-radius: 10px 0 0 10px;
+  border-right: 1px solid #C8CFD9;
 }
 
 .quick-toggle-has-menu .quick-toggle-menu-button {
-  background-color: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(20, 32, 54, 0.09);
-  color: #1A1E26;
+  background-color: #DFE3EB;
+  border: 1px solid #C8CFD9;
+  color: #1F242E;
 }
 
 .quick-toggle-has-menu .quick-toggle-menu-button:checked {
-  background-color: #2563EB;
-  border-color: rgba(29, 78, 216, 0.48);
-  color: #FFFFFF;
+  background-color: #315DB5;
+  border-color: #315DB5;
+  color: #F6F8FC;
 }
 
 .quick-toggle-has-menu .quick-toggle-menu-button:hover {
-  background-color: rgba(255, 255, 255, 0.92);
+  background-color: #D4DAE4;
 }
 
 .quick-toggle-has-menu .quick-toggle-menu-button:checked:hover {
-  background-color: #1D4ED8;
+  background-color: #284E99;
 }
 
 .quick-toggle-menu {
-  background-color: rgba(250, 252, 255, 0.92);
-  border: 1px solid rgba(20, 32, 54, 0.12);
-  border-radius: 18px;
+  background-color: #E4E8EF;
+  border: 1px solid #C9D0DC;
+  border-radius: 12px;
   padding: 12px;
   margin-top: 8px;
 }
@@ -364,36 +333,35 @@ stage {
 .quick-slider .slider,
 .slider {
   -barlevel-height: 6px;
-  -barlevel-background-color: rgba(20, 32, 54, 0.14);
-  -barlevel-active-background-color: #3B82F6;
+  -barlevel-background-color: #D4DAE4;
+  -barlevel-active-background-color: #3B6FD4;
   -barlevel-overdrive-color: #DC2626;
-  -slider-handle-radius: 9px;
+  -slider-handle-radius: 8px;
 }
 
 .quick-settings-system-item .icon-button,
 .quick-settings-system-item .power-item {
-  background-color: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(20, 32, 54, 0.10);
-  border-radius: 999px;
-  color: #1A1E26;
+  background-color: #DFE3EB;
+  border: 1px solid #C8CFD9;
+  border-radius: 8px;
+  color: #1F242E;
 }
 
 .quick-settings-system-item .icon-button:hover,
 .quick-settings-system-item .power-item:hover {
-  background-color: rgba(255, 255, 255, 0.95);
+  background-color: #D4DAE4;
+  border-color: #BCC4D2;
 }
 
 /* -------------------------------------------------------------------------- */
 /* D. Notification Center, Calendar & Media Controls                          */
 /* -------------------------------------------------------------------------- */
 .datemenu-popover {
-  background-color: rgba(245, 248, 253, 0.84);
-  border: 1px solid rgba(20, 32, 54, 0.12);
-  border-top: 1px solid rgba(255, 255, 255, 0.92);
-  border-radius: 22px;
+  background-color: #F6F8FC !important;
+  border: 1px solid #BCC4D2 !important;
+  border-radius: 14px;
   padding: 12px;
-  color: #1A1E26;
-  box-shadow: 0 14px 36px 0 rgba(18, 28, 46, 0.16);
+  box-shadow: 0 16px 36px rgba(17, 24, 39, 0.14);
 }
 
 .calendar,
@@ -401,9 +369,9 @@ stage {
 .events-button,
 .world-clocks-button,
 .weather-button {
-  background-color: rgba(255, 255, 255, 0.68);
-  border: 1px solid rgba(20, 32, 54, 0.09);
-  border-radius: 16px;
+  background-color: #DFE3EB;
+  border: 1px solid #C8CFD9;
+  border-radius: 10px;
   padding: 10px;
 }
 
@@ -411,56 +379,56 @@ stage {
 .events-button:hover,
 .world-clocks-button:hover,
 .weather-button:hover {
-  background-color: rgba(255, 255, 255, 0.90);
+  background-color: #D4DAE4;
 }
 
 .calendar .calendar-day.calendar-today {
-  background-color: #3B82F6;
-  color: #FFFFFF;
+  background-color: #3B6FD4;
+  color: #F6F8FC;
   font-weight: 700;
-  border-radius: 999px;
+  border-radius: 6px;
 }
 
 .calendar .calendar-day:hover {
-  background-color: rgba(20, 32, 54, 0.08);
-  border-radius: 999px;
+  background-color: #D4DAE4;
+  border-radius: 6px;
 }
 
 .message {
-  background-color: rgba(255, 255, 255, 0.76);
-  border: 1px solid rgba(20, 32, 54, 0.10);
-  border-top: 1px solid rgba(255, 255, 255, 0.92);
-  border-radius: 18px;
-  color: #1A1E26;
-  box-shadow: 0 4px 14px rgba(18, 28, 46, 0.08);
+  background-color: #DFE3EB;
+  border: 1px solid #C8CFD9;
+  border-radius: 10px;
+  color: #1F242E;
+  box-shadow: none;
 }
 
 .message:hover {
-  background-color: rgba(255, 255, 255, 0.92);
+  background-color: #EAEDF2;
+  border-color: #BCC4D2;
 }
 
 .notification-banner {
-  background-color: rgba(248, 250, 253, 0.88);
-  border: 1px solid rgba(20, 32, 54, 0.12);
-  border-top: 1px solid rgba(255, 255, 255, 0.94);
-  border-radius: 18px;
-  color: #1A1E26;
-  box-shadow: 0 12px 30px rgba(18, 28, 46, 0.16);
+  background-color: #F6F8FC;
+  border: 1px solid #BCC4D2;
+  border-radius: 12px;
+  color: #1F242E;
+  box-shadow: 0 14px 30px rgba(17, 24, 39, 0.14);
 }
 
 .message-media-control {
-  border-radius: 999px;
-  background-color: rgba(20, 32, 54, 0.07);
-  color: #1A1E26;
+  border-radius: 8px;
+  background-color: #D4DAE4;
+  color: #1F242E;
 }
 
 .message-media-control:hover {
-  background-color: rgba(59, 130, 246, 0.18);
+  background-color: #DCE6F7;
+  color: #3B6FD4;
 }
 
 .message-list-clear-button,
 .dnd-button {
-  border-radius: 999px;
+  border-radius: 8px;
 }
 
 .toggle-switch {
@@ -468,7 +436,7 @@ stage {
 }
 
 .toggle-switch:checked {
-  background-color: #3B82F6;
+  background-color: #3B6FD4;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -476,222 +444,217 @@ stage {
 /* -------------------------------------------------------------------------- */
 .search-entry {
   width: 32em;
-  padding: 9px 16px;
-  border-radius: 999px;
-  background-color: rgba(248, 250, 253, 0.82);
-  border: 1px solid rgba(20, 32, 54, 0.14);
-  border-top: 1px solid rgba(255, 255, 255, 0.92);
-  color: #1A1E26;
-  font-size: 1.05em;
-  box-shadow: 0 10px 28px rgba(18, 28, 46, 0.14);
-  transition-duration: 160ms;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background-color: #F6F8FC;
+  border: 1px solid #BCC4D2;
+  color: #1F242E;
+  font-size: 1.03em;
+  box-shadow: 0 6px 18px rgba(17, 24, 39, 0.10);
+  transition-duration: 140ms;
 }
 
 .search-entry:hover {
-  background-color: rgba(255, 255, 255, 0.92);
+  border-color: #9AA3B2;
 }
 
 .search-entry:focus {
-  background-color: #FFFFFF;
-  border: 1px solid rgba(59, 130, 246, 0.78);
-  box-shadow: 0 12px 32px rgba(18, 28, 46, 0.18), 0 0 0 3px rgba(59, 130, 246, 0.18);
+  border: 1px solid #3B6FD4;
+  box-shadow: 0 8px 22px rgba(17, 24, 39, 0.12), 0 0 0 2px #DCE6F7;
 }
 
 .search-section-content {
-  background-color: rgba(248, 250, 253, 0.82);
-  border: 1px solid rgba(20, 32, 54, 0.10);
-  border-radius: 20px;
+  background-color: #F6F8FC;
+  border: 1px solid #C9D0DC;
+  border-radius: 12px;
   padding: 12px;
-  color: #1A1E26;
-  box-shadow: 0 8px 24px rgba(18, 28, 46, 0.12);
+  box-shadow: 0 8px 22px rgba(17, 24, 39, 0.10);
 }
 
 .list-search-result {
-  border-radius: 12px;
+  border-radius: 8px;
 }
 
 .list-search-result:hover,
 .list-search-result:selected,
 .list-search-result:focus {
-  background-color: rgba(59, 130, 246, 0.14);
+  background-color: #DCE6F7;
+  color: #3B6FD4;
 }
 
 /* -------------------------------------------------------------------------- */
-/* F. App Grid, Folders & Workspace Previews                                  */
+/* F. Overview, App Grid, Folders & Workspaces                                */
 /* -------------------------------------------------------------------------- */
+#overviewGroup {
+  background-color: #DCE1EA;
+}
+
 .overview-tile,
 .grid-search-result {
   padding: 10px 8px;
-  border-radius: 20px;
+  border-radius: 12px;
   border: 1px solid transparent;
-  transition-duration: 140ms;
+  color: #1F242E;
+  transition-duration: 120ms;
 }
 
 .overview-tile:hover,
 .overview-tile:focus,
 .grid-search-result:hover,
 .grid-search-result:focus {
-  background-color: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.20);
+  background-color: #F6F8FC;
+  border-color: #C9D0DC;
 }
 
 .overview-tile:selected,
 .grid-search-result:selected {
-  background-color: rgba(100, 168, 255, 0.26);
-  border-color: rgba(100, 168, 255, 0.38);
+  background-color: #DCE6F7;
+  border-color: #9EB8E8;
 }
 
 .app-folder {
-  background-color: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-top: 1px solid rgba(255, 255, 255, 0.34);
-  border-radius: 22px;
-  box-shadow: 0 6px 18px rgba(18, 28, 46, 0.18);
+  background-color: #F6F8FC;
+  border: 1px solid #C9D0DC;
+  border-radius: 14px;
+  box-shadow: none;
 }
 
 .app-folder:hover,
 .app-folder:focus {
-  background-color: rgba(255, 255, 255, 0.22);
-  border-color: rgba(100, 168, 255, 0.42);
+  background-color: #E4E8EF;
+  border-color: #3B6FD4;
 }
 
 .app-folder-dialog {
-  background-color: rgba(246, 249, 254, 0.88);
-  border: 1px solid rgba(20, 32, 54, 0.12);
-  border-top: 1px solid rgba(255, 255, 255, 0.94);
-  border-radius: 28px;
+  background-color: #F6F8FC;
+  border: 1px solid #BCC4D2;
+  border-radius: 16px;
   padding: 18px;
-  color: #1A1E26;
-  box-shadow: 0 20px 50px rgba(18, 28, 46, 0.22);
+  box-shadow: 0 20px 48px rgba(17, 24, 39, 0.16);
 }
 
 .app-folder-dialog .folder-name-container .folder-name-entry {
-  background-color: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(20, 32, 54, 0.14);
-  border-radius: 999px;
-  color: #1A1E26;
+  background-color: #DFE3EB;
+  border: 1px solid #C8CFD9;
+  border-radius: 8px;
+  color: #1F242E;
   padding: 6px 14px;
 }
 
 .workspace-background {
-  border-radius: 24px;
-  box-shadow: 0 12px 32px rgba(18, 28, 46, 0.22);
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(17, 24, 39, 0.14);
 }
 
 .workspace-thumbnail-indicator {
-  border: 2px solid #3B82F6;
-  border-radius: 10px;
+  border: 2px solid #3B6FD4;
+  border-radius: 8px;
 }
 
 .page-navigation-arrow {
-  background-color: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 999px;
+  background-color: #F6F8FC;
+  border: 1px solid #C9D0DC;
+  border-radius: 8px;
+  color: #1F242E;
 }
 
 .page-navigation-arrow:hover {
-  background-color: rgba(100, 168, 255, 0.28);
+  background-color: #DCE6F7;
+  border-color: #9EB8E8;
 }
 
 /* -------------------------------------------------------------------------- */
 /* G. OSDs, Switchers & Modal Dialogs                                         */
 /* -------------------------------------------------------------------------- */
 .osd-window {
-  background-color: rgba(248, 250, 253, 0.86);
-  border: 1px solid rgba(20, 32, 54, 0.12);
-  border-top: 1px solid rgba(255, 255, 255, 0.92);
-  border-radius: 22px;
-  color: #1A1E26;
-  box-shadow: 0 12px 30px rgba(18, 28, 46, 0.16);
+  background-color: #F6F8FC;
+  border: 1px solid #BCC4D2;
+  border-radius: 12px;
+  color: #1F242E;
+  box-shadow: 0 12px 28px rgba(17, 24, 39, 0.14);
 }
 
 .osd-window .level {
-  -barlevel-background-color: rgba(20, 32, 54, 0.14);
-  -barlevel-active-background-color: #3B82F6;
+  -barlevel-background-color: #D4DAE4;
+  -barlevel-active-background-color: #3B6FD4;
   -barlevel-overdrive-color: #DC2626;
 }
 
 .switcher-popup .switcher-list {
-  background-color: rgba(248, 250, 253, 0.88);
-  border: 1px solid rgba(20, 32, 54, 0.12);
-  border-radius: 22px;
-  color: #1A1E26;
-  box-shadow: 0 12px 34px rgba(18, 28, 46, 0.18);
+  background-color: #F6F8FC;
+  border: 1px solid #BCC4D2;
+  border-radius: 14px;
+  box-shadow: 0 16px 36px rgba(17, 24, 39, 0.16);
 }
 
 .switcher-list .item-box:selected {
-  background-color: rgba(59, 130, 246, 0.18);
-  border: 1px solid rgba(59, 130, 246, 0.34);
-  border-radius: 14px;
+  background-color: #DCE6F7;
+  border: 1px solid #9EB8E8;
+  border-radius: 10px;
 }
 
 .modal-dialog {
-  background-color: rgba(248, 250, 253, 0.92);
-  border: 1px solid rgba(20, 32, 54, 0.12);
-  border-top: 1px solid rgba(255, 255, 255, 0.96);
-  border-radius: 22px;
-  color: #1A1E26;
-  box-shadow: 0 18px 48px rgba(18, 28, 46, 0.22);
+  background-color: #F6F8FC;
+  border: 1px solid #BCC4D2;
+  border-radius: 14px;
+  color: #1F242E;
+  box-shadow: 0 20px 50px rgba(17, 24, 39, 0.18);
 }
 
 .modal-dialog .modal-dialog-button-box .modal-dialog-button {
-  border-radius: 12px;
+  border-radius: 8px;
 }
 
 .modal-dialog .modal-dialog-button-box .modal-dialog-button.default {
-  background-color: #3B82F6;
-  color: #FFFFFF;
+  background-color: #3B6FD4;
+  color: #F6F8FC;
   font-weight: 600;
 }
 
 .modal-dialog .modal-dialog-button-box .modal-dialog-button.default:hover {
-  background-color: #2563EB;
+  background-color: #315DB5;
 }
 
 /* -------------------------------------------------------------------------- */
 /* H. Lock Screen ONLY (.unlock-dialog) — GDM3 .login-dialog UNTOUCHED        */
-/*    Keep crisp light text over blurred lockscreen wallpaper                 */
 /* -------------------------------------------------------------------------- */
+.unlock-dialog {
+  background-color: #DCE1EA !important;
+}
+
 .unlock-dialog-clock .unlock-dialog-clock-time {
-  color: #182235 !important;
+  color: #1F242E !important;
   font-weight: 600 !important;
-  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.55);
 }
 
 .unlock-dialog-clock .unlock-dialog-clock-date {
-  color: rgba(24, 34, 53, 0.85) !important;
+  color: #4E5666 !important;
   font-weight: 500 !important;
 }
 
 .unlock-dialog StEntry,
 .unlock-dialog .login-dialog-prompt-entry {
-  background-color: rgba(255, 255, 255, 0.80) !important;
-  border: 1px solid rgba(255, 255, 255, 0.92) !important;
-  border-radius: 999px !important;
-  color: #1A1E26 !important;
-  padding: 9px 18px !important;
-  box-shadow: 0 8px 24px rgba(18, 28, 46, 0.16) !important;
+  background-color: #F6F8FC !important;
+  border: 1px solid #BCC4D2 !important;
+  border-radius: 10px !important;
+  color: #1F242E !important;
+  padding: 9px 16px !important;
+  box-shadow: 0 6px 18px rgba(17, 24, 39, 0.10) !important;
 }
 
 .unlock-dialog StEntry:focus,
 .unlock-dialog .login-dialog-prompt-entry:focus {
-  background-color: #FFFFFF !important;
-  border-color: rgba(59, 130, 246, 0.88) !important;
-  box-shadow: 0 8px 24px rgba(18, 28, 46, 0.18), 0 0 0 3px rgba(59, 130, 246, 0.24) !important;
-}
-
-.unlock-dialog StEntry StLabel.hint-text {
-  color: rgba(26, 30, 38, 0.55) !important;
+  border-color: #3B6FD4 !important;
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.12), 0 0 0 2px #DCE6F7 !important;
 }
 
 .unlock-dialog .cancel-button,
 .unlock-dialog .switch-user-button,
 .unlock-dialog .login-dialog-session-list-button {
-  background-color: rgba(255, 255, 255, 0.72) !important;
-  border: 1px solid rgba(255, 255, 255, 0.88) !important;
-  color: #1A1E26 !important;
-  border-radius: 999px !important;
-  box-shadow: 0 4px 12px rgba(18, 28, 46, 0.12) !important;
+  background-color: #DFE3EB !important;
+  border: 1px solid #C8CFD9 !important;
+  color: #1F242E !important;
+  border-radius: 8px !important;
 }
 
 .unlock-dialog .cancel-button:hover,
@@ -700,12 +663,12 @@ stage {
 .unlock-dialog .switch-user-button:focus,
 .unlock-dialog .login-dialog-session-list-button:hover,
 .unlock-dialog .login-dialog-session-list-button:focus {
-  background-color: rgba(255, 255, 255, 0.94) !important;
+  background-color: #DCE6F7 !important;
+  border-color: #9EB8E8 !important;
 }
 
 .unlock-dialog-notifications-container .message {
-  background-color: rgba(255, 255, 255, 0.76) !important;
-  border: 1px solid rgba(20, 32, 54, 0.12) !important;
-  border-radius: 18px !important;
-  color: #1A1E26 !important;
+  background-color: #F6F8FC !important;
+  border: 1px solid #C9D0DC !important;
+  border-radius: 10px !important;
 }

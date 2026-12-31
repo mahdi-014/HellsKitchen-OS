@@ -1,30 +1,32 @@
 /*
- * HellsKitchen OS 2.0 — Minimal GTK3 Theme Layer (Obsidian Glass / Dark)
- * Solid readable application interiors; subtle accent & border polish only.
+ * HellsKitchen OS 2.0 — Minimal GTK3 Theme Layer (Obsidian Solid / Dark)
+ * Matte opaque application interiors with crisp 1px borders.
  */
 @define-color hk_accent #64A8FF;
-@define-color hk_border rgba(255, 255, 255, 0.10);
+@define-color hk_border #2B2F39;
 
 headerbar {
-  background-color: #191B20;
+  background-color: #14161A;
   border-bottom: 1px solid @hk_border;
   box-shadow: none;
 }
 
 window.csd > decoration {
   border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(255, 255, 255, 0.10);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.44), 0 0 0 1px #373C48;
 }
 
 popover.background,
 menu {
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: #191B20;
+  border-radius: 10px;
+  border: 1px solid #373C48;
 }
 
 menuitem:hover,
 row:selected {
-  background-color: rgba(100, 168, 255, 0.22);
+  background-color: #1B2B44;
+  color: #64A8FF;
 }
 
 switch:checked {

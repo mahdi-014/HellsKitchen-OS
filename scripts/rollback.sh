@@ -134,9 +134,9 @@ if [[ "${MODE}" == "scoped" ]]; then
     restore_dconf_tsv "${DCONF_BASELINE}"
   fi
 
-  # 3. Remove managed GTK3/GTK4 import files only if created by hk-theme
-  for gtk_css in "${GTK3_CSS}" "${GTK4_CSS}"; do
-    if [[ -f "${gtk_css}" ]] && grep -qF "/* hellskitchen-v2-managed */" "${gtk_css}"; then
+  # 3. Remove managed GTK3/GTK4 import & settings.ini files only if created by hk-theme
+  for gtk_css in "${GTK3_CSS}" "${GTK4_CSS}" "${XDG_CONFIG_HOME}/gtk-3.0/settings.ini" "${XDG_CONFIG_HOME}/gtk-4.0/settings.ini"; do
+    if [[ -f "${gtk_css}" ]] && grep -qE "hellskitchen-v2-managed" "${gtk_css}"; then
       if [[ "${DRY_RUN}" -eq 1 ]]; then
         echo "[DRY-RUN] REMOVE managed file: ${gtk_css}"
       else
@@ -145,6 +145,19 @@ if [[ "${MODE}" == "scoped" ]]; then
       fi
     fi
   done
+
+  # 3b. Stop & remove hk-theme-watch.service if present
+  WATCH_UNIT="${XDG_CONFIG_HOME}/systemd/user/hk-theme-watch.service"
+  if [[ -f "${WATCH_UNIT}" ]]; then
+    if [[ "${DRY_RUN}" -eq 1 ]]; then
+      echo "[DRY-RUN] Disable & remove ${WATCH_UNIT}"
+    else
+      systemctl --user disable --now hk-theme-watch.service 2>/dev/null || true
+      rm -f "${WATCH_UNIT}"
+      systemctl --user daemon-reload 2>/dev/null || true
+      echo "[OK] Removed ${WATCH_UNIT}"
+    fi
+  fi
 
   # 4. Revert every file recorded in install-manifest.tsv (reverse order)
   if [[ -f "${MANIFEST}" ]]; then
