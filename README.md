@@ -53,14 +53,16 @@ HellsKitchen OS 2.0 is a **UI-first, user-level upgrade** on top of the existing
 | **CPU** | Intel Core `i7-10510U` (4 cores / 8 threads, Comet Lake `06-8e-0c`) |
 | **GPU / Stack** | Intel UHD Comet Lake GT2 (`i915`, Mesa `26.2.4`, Vulkan `1.4.341`, VA-API `iHD 26.1.2`) |
 | **RAM / Swap** | `15,168 MiB` usable RAM · `4,095 MiB` `/swap.img` (`0 MiB` used; no ZRAM) |
-| **Displays** | `HDMI-2` `1920×1080 @ 100.003 Hz` (`scale=1.0`, primary) + `eDP-1` `1920×1080 @ 60.008 Hz` (`scale=1.25`) |
+| **Displays** | `HDMI-2` `1920×1080 @ 100.003 Hz` (`scale=1.0`, primary) + `eDP-1` `1920×1080 @ 60.008 Hz` (`scale=1.0`) |
 | **OS / Kernel** | Ubuntu `26.04.1 LTS` (`resolute`) · Kernel `7.0.0-56-generic` |
 | **Desktop / Login** | GNOME Shell `50.1` · Mutter `50.1` (native Wayland) · `gdm3 50.3` |
 | **Memory Tuning** | MGLRU enabled (`0x0007`) · `power-profiles-daemon` (`balanced`, untouched by `hk-mode`) |
 | **Wi-Fi** | Intel Wireless-AC 9462 (`wlp0s20f3`), `wifi.powersave = 2`, `iwlmvm power_scheme = 1` |
 | **Audio** | PipeWire `1.6.2` + WirePlumber `0.5.13` |
-| **Battery** | `73.76%` capacity (`26.699 Wh / 36.195 Wh`), `fstrim.timer` active |
-| **Gaming** | Steam snap (`1.0.0.87`), `gaming-graphics-core26`, `gamemode 1.8.2` |
+| **Battery** | `57.98%` capacity (`20.9874 Wh / 36.195 Wh`), `fstrim.timer` active *(updated 2027-01-02)* |
+| **Storage** | `468G` ext4 `/` (`89G` used, `355G` free, `20%`) · `1.1G` `/boot/efi` (`1%`) |
+| **Packages** | `2,420` dpkg total · `81` manual APT · `19` Snap packages |
+| **Gaming** | Steam, `gaming-graphics-core26`, `gamemode 1.8.2` |
 | **Security** | UFW active (deny incoming / allow outgoing) · AppArmor enforcing |
 
 ---
@@ -451,3 +453,52 @@ SOFTWARE.
 
 ### Original HellsKitchen OS 2.0 Assets
 All files under `themes/`, `icons/`, `gtk/`, `wallpapers/`, `design-tokens/`, `profiles/`, `bin/`, `applications/`, `configs/`, `recovery/`, `scripts/`, `templates/`, and `assets/icons/hellskitchen-facebook.svg` are original workstation configuration files created for HellsKitchen OS.
+
+---
+
+## 16. Live System & Home Folder Layout Snapshot (2027-01-02)
+
+Privacy-safe map of the current live workstation organization (no personal file contents, credentials, or tokens recorded).
+
+### Home Directory Layout (`~`)
+```text
+~/
+├── AI-Workspace/                # Experiments, Notes, Templates, Prompts/{Academic,Automation,Debugging,Programming,Research,Software-Engineering,UI-UX}
+├── Applications/                # arduino-ide_2.3.11_Linux_64bit.AppImage
+├── Desktop/                     # 3 Brave PWA .desktop launchers (YouTube, WhatsApp, Facebook)
+├── Development/                 # Academic/, AI/, OpenSource/, Personal/, Playground/, Practice/, Python/, Web/
+├── Documents/
+│   ├── Mahdi-Knowledge-Base/    # Obsidian vault (00-Inbox .. 12-Archive, Home.md)
+│   ├── Obsidian Vault/          # Default starter vault
+│   └── Codex/                   # Dated archives (2026-12-27, 2026-12-28, 2026-12-30)
+├── Downloads/                   # Local installers, PDFs, archives & helper scripts
+├── Pictures/                    # Graphite-Blue-4K.png + Screenshots/
+├── Music/, Public/, Templates/  # Empty
+├── Videos/                      # Media storage
+├── Ubuntu-Setup/                # This Git repository (main)
+├── snap/                        # Snap user data
+├── .local/
+│   ├── bin/                     # hk-mode, hk-theme, hk-theme-watch, obscura, python -> /usr/bin/python3
+│   ├── opt/                     # telegram (active), antigravity-ide (stale leftover; active IDE is /opt/antigravity-ide)
+│   ├── share/
+│   │   ├── applications/        # 33 .desktop entries (IDE, Brave PWAs, hk-*, Steam, Wine, icon/label overrides)
+│   │   ├── gnome-shell/extensions/  # blur-my-shell@aunetx, clipboard-history@manouchehr, hk-placement@local, tilingshell@ferrarodomenico.com
+│   │   ├── hellskitchen-v2/     # design-tokens/, gtk/, profiles/, wallpapers/
+│   │   ├── hk-desktop-v1/       # before.json, dual, positions.json, watch.py
+│   │   ├── icons/               # HellsKitchen-Icons-{Dark,Light}, We10XOS-cursors, WhiteSur*, hicolor
+│   │   └── themes/              # HellsKitchen-Glass-{Dark,Light}
+│   └── state/hellskitchen-v2/   # current-mode, current-theme, install-backups/, install-manifest.tsv, pre-install-dconf.tsv, pre-mode-state.tsv
+└── .config/systemd/user/        # hk-display-switch.service, hk-theme-watch.service (both enabled & running)
+```
+
+### Nautilus Sidebar Bookmarks
+`Documents` · `Music` · `Pictures` · `Videos` · `Downloads` · `AI Workspace` · `Development` · `Academic` · `Personal Projects` · `Knowledge Base`
+
+### System App Locations & Health
+- **`/opt/`:** `Obsidian`, `antigravity-ide`, `brave.com`, `google` (Chrome), `localsend_app`, `onlyoffice`
+- **Removed (Verified Absent):** `chatgpt`, `antigravity-app` (APT sources removed)
+- **`/etc/apt/sources.list.d/`:** `brave-browser-release.sources`, `google-chrome.sources`, `ubuntu.sources`, `ubuntu.sources.curtin.orig`
+- **`/usr/share/gdm/dconf/`:** `00-upstream-settings`, `90-debian-settings`, `95-hellskitchen-gdm`
+- **Snaps (`19`):** `arduino` (`1.8.19`), `bare`, `core24`, `core26`, `desktop-security-center`, `firefox` (`162.0.2-1`), `firmware-updater`, `gaming-graphics-core26`, `gnome-46-2404`, `gnome-core26`, `gtk-common-themes`, `hwctl`, `icon-theme-papirus`, `mesa-2404`, `mesa-2604`, `prompting-client`, `snap-store`, `snapd` (`2.78`), `snapd-desktop-integration`
+- **Live State:** `dark` / `balanced` (zero blur) · `We10XOS-cursors` (`24px`) · `0` failed systemd/user units
+- **Optional Cleanup Notes:** Stale `~/.local/opt/antigravity-ide`, old installers in `~/Downloads/`, duplicate `arduino` snap vs AppImage, and unused `~/.codex/` / `~/Documents/Codex/` / starter `Obsidian Vault/`. Monitor `BAT0` health (`57.98%`).
